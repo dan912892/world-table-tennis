@@ -340,7 +340,7 @@
     <button class="skip-btn" id="btn-skip-rp">PULAR REPLAY</button>
   </div>
 
-  <!-- MEDIDOR DE FORÇA SEM LIMITE (0% - 500%+) & HABILIDADE ASSINATURA -->
+  <!-- MEDIDOR DE FORÇA SEM LIMITE & HABILIDADE ASSINATURA -->
   <div id="power-meter">
     <div id="pm-val">FORÇA: 100%</div>
     <div id="pm-risk">ACERTO ZONA VERDE: 100%</div>
@@ -468,7 +468,7 @@
     </div>
   </div>
 
-  <!-- MODAL: CRIAR MEU ATLETA (+32 CORTES DE CABELO, ROUPAS, TÊNIS, ATRIBUTOS E FINTA) -->
+  <!-- MODAL: CRIAR MEU ATLETA -->
   <div class="modal" id="modal-creator">
     <div class="card" style="max-width:620px;">
       <div class="card-hd"><h2 style="color:var(--gold);">CRIAR MEU ATLETA PRO</h2><button class="x-btn" id="close-creator">X</button></div>
@@ -585,6 +585,29 @@
     </div>
   </div>
 
+  <!-- MODAL: ABA DE TREINO & MUSCULAÇÃO (+5 TREINOS PARA EVOLUÇÃO) -->
+  <div class="modal" id="modal-training">
+    <div class="card" style="max-width:580px;">
+      <div class="card-hd"><h2 style="color:var(--accent);">CENTRAL DE TREINO & MUSCULAÇÃO</h2><button class="x-btn" id="close-training">X</button></div>
+      <div class="card-bd">
+        <div class="menu-section">
+          <div class="sec-lbl">Bônus Acumulados de Condicionamento Físico do Atleta</div>
+          <div class="grid-3" id="tr-bonus-summary" style="font-size:10.5px;font-weight:800;color:#e2e8f0;">
+            <div>Força: <span id="tr-b-forca" style="color:var(--gold);">+0</span></div>
+            <div>Velocidade: <span id="tr-b-vel" style="color:var(--gold);">+0</span></div>
+            <div>Agilidade: <span id="tr-b-agi" style="color:var(--gold);">+0</span></div>
+            <div>Spin: <span id="tr-b-spin" style="color:var(--gold);">+0</span></div>
+            <div>Controle: <span id="tr-b-ctl" style="color:var(--gold);">+0</span></div>
+            <div>Reflexo: <span id="tr-b-ref" style="color:var(--gold);">+0</span></div>
+          </div>
+          <button class="pri-btn" id="btn-launch-robot-from-tr" style="padding:10px;margin-top:4px;">ABRIR ROBÔ LANÇADOR 3D NA MESA</button>
+        </div>
+        <div class="sec-lbl">Programas de Musculação & Evolução Física (5 Treinos)</div>
+        <div id="training-workouts-list" style="display:flex;flex-direction:column;gap:7px;"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL: MENU PRINCIPAL APRIMORADO -->
   <div class="modal" id="modal-menu">
     <div class="card">
@@ -596,7 +619,6 @@
         </div>
       </div>
       <div class="card-bd">
-        <!-- DESEMPENHO / ANTI-TRAVAMENTO (MOTO G7 PLAY LITE GPU) -->
         <div class="menu-section" style="border-color:rgba(34,197,94,0.35);">
           <label class="dev-chk">
             <span>Modo Anti-Travamento (Lite GPU — Celulares Básicos)</span>
@@ -604,12 +626,12 @@
           </label>
         </div>
 
-        <!-- MODOS DE JOGO -->
         <div class="menu-section">
-          <div class="sec-lbl">Modos de Jogo Rápido</div>
-          <div class="grid-2">
-            <button class="pill" id="open-career" style="border-color:var(--gold);color:var(--gold);">Circuito Carreira WTT</button>
-            <button class="pill" id="start-robot-btn" style="border-color:var(--accent);color:var(--accent);">Treino Robô Lançador</button>
+          <div class="sec-lbl">Modos de Jogo & Treinamento</div>
+          <div class="grid-3">
+            <button class="pill" id="open-career" style="border-color:var(--gold);color:var(--gold);">Carreira WTT</button>
+            <button class="pill" id="open-training" style="border-color:var(--green);color:#bbf7d0;">Treino & Musculação</button>
+            <button class="pill" id="start-robot-btn" style="border-color:var(--accent);color:var(--accent);">Robô Lançador</button>
           </div>
         </div>
 
@@ -632,7 +654,6 @@
           </div>
         </div>
 
-        <!-- DOIS MODOS SEPARADOS DE OPONENTE -->
         <div class="menu-section">
           <div class="sec-lbl">Modo de Oponente</div>
           <div class="pill-row" id="opp-mode-pills">
@@ -645,7 +666,7 @@
               <select id="menu-diff" style="margin-top:3px;"></select>
             </div>
             <div id="opp-athlete-box" style="display:none;">
-              <div class="sec-lbl">Atleta Adversário</div>
+              <div class="sec-lbl">Atleta Adversário (31 Atletas)</div>
               <select id="menu-opp-char" style="margin-top:3px;"></select>
             </div>
           </div>
@@ -672,12 +693,23 @@
           </div>
 
           <div style="margin-top:4px;">
-            <div class="sec-lbl">Velocidade de Carga do Botão (0% a 500%+ Força)</div>
+            <div class="sec-lbl">Velocidade de Carga do Botão (0.05s até 0.75s)</div>
             <div class="pill-row" id="charge-pills" style="margin-top:4px;">
-              <button class="pill" data-ms="140">Ultra (0.14s)</button>
-              <button class="pill active" data-ms="250">Rápido (0.25s)</button>
-              <button class="pill" data-ms="450">Médio (0.45s)</button>
-              <button class="pill" data-ms="750">Clássico (0.75s)</button>
+              <button class="pill" data-ms="50" style="min-width:44px;padding:6px 4px;font-size:9.5px;">0.05</button>
+              <button class="pill" data-ms="100" style="min-width:44px;padding:6px 4px;font-size:9.5px;">0.10</button>
+              <button class="pill" data-ms="150" style="min-width:44px;padding:6px 4px;font-size:9.5px;">0.15</button>
+              <button class="pill" data-ms="200" style="min-width:44px;padding:6px 4px;font-size:9.5px;">0.20</button>
+              <button class="pill active" data-ms="250" style="min-width:44px;padding:6px 4px;font-size:9.5px;">0.25</button>
+              <button class="pill" data-ms="300" style="min-width:44px;padding:6px 4px;font-size:9.5px;">0.30</button>
+              <button class="pill" data-ms="350" style="min-width:44px;padding:6px 4px;font-size:9.5px;">0.35</button>
+              <button class="pill" data-ms="400" style="min-width:44px;padding:6px 4px;font-size:9.5px;">0.40</button>
+              <button class="pill" data-ms="450" style="min-width:44px;padding:6px 4px;font-size:9.5px;">0.45</button>
+              <button class="pill" data-ms="500" style="min-width:44px;padding:6px 4px;font-size:9.5px;">0.50</button>
+              <button class="pill" data-ms="550" style="min-width:44px;padding:6px 4px;font-size:9.5px;">0.55</button>
+              <button class="pill" data-ms="600" style="min-width:44px;padding:6px 4px;font-size:9.5px;">0.60</button>
+              <button class="pill" data-ms="650" style="min-width:44px;padding:6px 4px;font-size:9.5px;">0.65</button>
+              <button class="pill" data-ms="700" style="min-width:44px;padding:6px 4px;font-size:9.5px;">0.70</button>
+              <button class="pill" data-ms="750" style="min-width:44px;padding:6px 4px;font-size:9.5px;">0.75</button>
             </div>
           </div>
         </div>
@@ -703,7 +735,7 @@
 
         <div class="grid-3">
           <button class="pill" id="open-creator" style="border-color:var(--green);color:#bbf7d0;">Criar Atleta</button>
-          <button class="pill" id="open-chars">Atletas (27+)</button>
+          <button class="pill" id="open-chars">Atletas (31+)</button>
           <button class="pill" id="open-rubbers">Equipamentos</button>
         </div>
 
@@ -849,25 +881,22 @@
       </div>
       <div class="card-bd">
         <div class="ulog-sec">
-          <h4>1. Golpes Contextuais na Mesa (HARAN, CHIQUITA & SIDE FLICK)</h4>
+          <h4>1. Robô Lançador Corrigido & Central de Treino/Musculação (+5 Treinos)</h4>
           <ul>
-            <li>Quando a bola vem curta sobre a mesa, os botões mudam automaticamente para <strong>HARAN</strong> (Forehand sobre a mesa) e <strong>CHIQUITA</strong> (Backhand explosivo), e <strong>SIDE FLICK</strong> para efeito lateral. Ao sair da mesa, voltam sozinhos para <strong>FOREHAND</strong>, <strong>BACKHAND</strong>, <strong>SIDESPIN ESQ</strong> e <strong>SIDESPIN DIR</strong>.</li>
-            <li>Segurar <strong>FOREHAND + BACKHAND</strong> ao mesmo tempo dispara um golpe duplo ultra-potente com curva acentuada.</li>
+            <li>Cadência exata do Robô Lançador em tempo real até 90 bolas por minuto (1 bola a cada 0.66s).</li>
+            <li>Nova aba <strong>Treino & Musculação</strong> com 5 treinos (2 fáceis, 1 médio e 2 difíceis) que evoluem os atributos do atleta.</li>
           </ul>
         </div>
         <div class="ulog-sec">
-          <h4>2. Cutscene Completa de Saque, Ghost Serve & Around the Net</h4>
+          <h4>2. Movimentação Natural, Antecipação, Mãos no Saque & Preparação de Golpe</h4>
           <ul>
-            <li>Cutscene cinematográfica no seu saque: o atleta caminha até a mesa, quica a bola 2x no chão, agacha dobrando o joelho, aproxima a bola da mesa, lança alto e saca.</li>
-            <li><strong>Ghost Serve:</strong> quica na mesa adversária e volta para trás na direção da rede (~97% defesa da IA com esticada sobre a mesa).</li>
-            <li><strong>Sidespin Around:</strong> bolas abertas nas laterais passam por fora da rede fazendo curva de volta na mesa rival.</li>
+            <li>Deslocamento mais natural, posicionamento antecipado offline antes da resposta inimiga, mãos alternadas na cutscene de saque (Destro: raquete na direita / bola na esquerda; Canhoto: invertido) e backswing realista abaixando o braço perto da perna antes do Forehand e Backhand.</li>
           </ul>
         </div>
         <div class="ulog-sec">
-          <h4>3. Criador de Atleta Salvo, Robô 3D Corrigido & Anti-Travamento</h4>
+          <h4>3. Topspin & Sidespin por Fora da Rede, Haran Rápido, Falta no Saque & +4 Atletas</h4>
           <ul>
-            <li>Atletas criados ficam salvos permanentemente na lista de Atletas (com +32 cortes de cabelo, roupas e atributos).</li>
-            <li>Modo Anti-Travamento (Lite GPU) para celulares como Moto G7 Play e Robô Lançador 3D contínuo sem travamentos.</li>
+            <li>Topspin por fora da rede (1.7x velocidade), Sidespin por fora da rede com curva e velocidade extras, Haran mais rápido e com mais curva, ~10% de chance de queimar saque, passos de 0.05s a 0.75s no botão e 4 novos adversários: <strong>Danilo</strong>, <strong>Bruno</strong>, <strong>Diogo Augusto</strong> e <strong>Flávio</strong>.</li>
           </ul>
         </div>
         <div class="grid-2" style="margin-top:4px;">
@@ -942,7 +971,7 @@
       </div>
       <div class="dev-row">
         <label><span>Tempo de Carga do Botão</span><span id="val-chg">250ms</span></label>
-        <input type="range" id="dev-chg" min="100" max="800" step="20" value="250">
+        <input type="range" id="dev-chg" min="50" max="800" step="10" value="250">
       </div>
 
       <div class="dev-sec-title">Visual, Câmera & Controle de Partida</div>
@@ -1085,6 +1114,14 @@
     { id: 'finals',    name: '6. WTT Finals Championship',    rankReq: '#2',   rewardRank: '#1',  sets: 4, diff: 'nv12',opp: 'wcq',         desc: 'A grande final pelo trono de Número 1 do Ranking Mundial!' }
   ];
 
+  const WORKOUTS = [
+    { id: 'wk_easy_1', name: '1. Aquecimento Footwork Lateral', diff: 'Fácil', badgeCol: '#22c55e', gains: { agi: 2, vel: 1 }, desc: 'Deslocamento lateral leve e ajuste de base na mesa (+2 Agilidade, +1 Velocidade).' },
+    { id: 'wk_easy_2', name: '2. Coordenação de Punho & Saque Curto', diff: 'Fácil', badgeCol: '#22c55e', gains: { ctl: 2, spin: 1 }, desc: 'Toque fino para cozinhar e controle de efeito no saque (+2 Controle, +1 Spin).' },
+    { id: 'wk_med_1',  name: '3. Circuito Explosão & Agachamento Pliométrico', diff: 'Médio', badgeCol: '#fbbf24', gains: { vel: 3, forca: 2, agi: 2 }, desc: 'Saltos laterais e arranque rápido para contra-ataques (+3 Vel, +2 Força, +2 Agi).' },
+    { id: 'wk_hard_1', name: '4. Hipertrofia & Potência de Topspin Pesado', diff: 'Difícil', badgeCol: '#f43f5e', gains: { forca: 5, spin: 4 }, desc: 'Musculação pesada de ombro, core e antebraço para loops demolidores (+5 Força, +4 Spin).' },
+    { id: 'wk_hard_2', name: '5. Resistência Olímpica WTT & Reflexo Extremo', diff: 'Difícil', badgeCol: '#f43f5e', gains: { ref: 5, vel: 3, ctl: 3 }, desc: 'Treino exaustivo de multibolas em altíssima cadência (+5 Reflexo, +3 Vel, +3 Controle).' }
+  ];
+
   const DIFF_LEVELS = [
     { id: 'nv1',  lvl: 1,  name: '1. Iniciante (Fácil)',       short: 'INICIANTE',  ballSpeed: 0.84, footSpd: 9.2,  minRally: 10, spinRead: 0.78, serveRead: 0.92,  errBase: 0.055, attackProb: 0.76, powerProb: 0.34, snakeProb: 0.12, flickProb: 0.66, smartAim: 0.45, desc: 'Ritmo acessível, lê saques e mantém trocas de 10-15 bolas sem erros bobos.' },
     { id: 'nv2',  lvl: 2,  name: '2. Amador (Médio)',          short: 'AMADOR',     ballSpeed: 0.90, footSpd: 10.2, minRally: 16, spinRead: 0.84, serveRead: 0.95,  errBase: 0.038, attackProb: 0.82, powerProb: 0.45, snakeProb: 0.18, flickProb: 0.74, smartAim: 0.58, desc: 'Rallies firmes de 16-24 bolas, variação tática e recepção segura.' },
@@ -1101,7 +1138,7 @@
     { id: 'adaptive', lvl: 6, name: '13. IA Adaptativa',       short: 'ADAPTATIVA', ballSpeed: 1.12, footSpd: 16.5, minRally: 40, spinRead: 0.975,serveRead: 0.997, errBase: 0.006, attackProb: 0.96, powerProb: 0.84, snakeProb: 0.48, flickProb: 0.96, smartAim: 0.93, desc: 'Aprende seu lado mais fraco e seus padrões táticos em tempo real.' }
   ];
 
-  // 27 ATLETAS JOGÁVEIS + SLOTS CRIADOS PELO USUÁRIO
+  // 31 ATLETAS JOGÁVEIS (27 ANTERIORES + DANILO, BRUNO, DIOGO AUGUSTO E FLÁVIO)
   const CHARACTERS = [
     {
       id: 'malong', name: 'Ma Long', shirt: 0xdc2626, skin: 0xf1c27d, hair: 0x111827, hairStyle: 'short_classic',
@@ -1118,6 +1155,38 @@
       grip: 'shakehand', lefty: false, hex: false, fhBuff: 1.38, bhBuff: 1.50, thirdBall: 1.38, antiChop: false, orangeBuff: 0.32, perfBuff: 1.28, style: 'twohand',
       desc: 'Especialista em Backhand Explosivo e Backhand de Duas Mãos (+50% BH).',
       sig: { name: 'Canhão Backhand de 2 Mãos', varA: { name: 'Var A: Impacto Pesado', desc: 'Backhand de 2 mãos com +70% potência.' }, varB: { name: 'Var B: Ângulo Curto Aberto', desc: 'Quebra angular curta na quina.' } }
+    },
+    {
+      id: 'danilo', name: 'Danilo', shirt: 0x0ea5e9, skin: 0xe0ac69, hair: 0x111827, hairStyle: 'degrade_mid',
+      heightM: 1.79, headScale: 1.00, bodyScale: 1.02, armScale: 1.02,
+      bladeId: 'viscaria', fhRubId: 'dignics09', bhRubId: 'dignics05', fhCol: '#e11d48', bhCol: '#111827',
+      grip: 'shakehand', lefty: false, hex: false, fhBuff: 1.44, bhBuff: 1.46, thirdBall: 1.52, antiChop: true, orangeBuff: 0.36, perfBuff: 1.27, style: 'danilo_pro',
+      desc: 'Saque com topspin muito forte; após 5 trocas de topspin dispara Snake ultra-curvo; usa Backhand Strawberry com curva.',
+      sig: { name: 'Snake & Strawberry Pro', varA: { name: 'Var A: Snake Ultra Curvo', desc: 'Curva lateral fechada após rally.' }, varB: { name: 'Var B: Strawberry Curvo', desc: 'Backhand com efeito lateral na mesa.' } }
+    },
+    {
+      id: 'bruno', name: 'Bruno', shirt: 0x16a34a, skin: 0xf1c27d, hair: 0x3b2f2f, hairStyle: 'short_classic',
+      heightM: 1.77, headScale: 1.00, bodyScale: 1.00, armScale: 1.01,
+      bladeId: 'tbalc', fhRubId: 'tenergy05', bhRubId: 'rakza7', fhCol: '#e11d48', bhCol: '#111827',
+      grip: 'shakehand', lefty: false, hex: false, fhBuff: 1.48, bhBuff: 1.34, thirdBall: 1.42, antiChop: false, orangeBuff: 0.35, perfBuff: 1.25, style: 'bruno_pro',
+      desc: 'Jogo equilibrado: cozinha curto na recepção de saque e dispara topspin forte sempre que a bola cai na direita (FH).',
+      sig: { name: 'Topspin de Direita Bruno', varA: { name: 'Var A: Direita Pesada', desc: 'Topspin forte na direita.' }, varB: { name: 'Var B: Cozinhada Curta', desc: 'Amortece na rede.' } }
+    },
+    {
+      id: 'diogo_augusto', name: 'Diogo Augusto', shirt: 0xdc2626, skin: 0xe0ac69, hair: 0x111827, hairStyle: 'spiky',
+      heightM: 1.81, headScale: 1.00, bodyScale: 1.06, armScale: 1.04,
+      bladeId: 'szlc', fhRubId: 'speedglue', bhRubId: 'dignics05', fhCol: '#e11d48', bhCol: '#111827',
+      grip: 'shakehand', lefty: false, hex: false, fhBuff: 1.56, bhBuff: 1.48, thirdBall: 1.65, antiChop: false, orangeBuff: 0.30, perfBuff: 1.30, style: 'diogo_smash',
+      desc: 'Estilo ultra-ofensivo implacável: ataca praticamente todas as bolas com Smash direto de alta velocidade.',
+      sig: { name: 'Bombardeio Smash', varA: { name: 'Var A: Smash Nuclear', desc: 'Pancada reta de altíssima velocidade.' }, varB: { name: 'Var B: Smash Diagonal', desc: 'Cravada na quina aberta.' } }
+    },
+    {
+      id: 'flavio', name: 'Flávio', shirt: 0xf59e0b, skin: 0xfad7b8, hair: 0x78350f, hairStyle: 'social',
+      heightM: 1.75, headScale: 1.00, bodyScale: 0.98, armScale: 0.99,
+      bladeId: 'sweden', fhRubId: 'glayzer', bhRubId: 'antispin', fhCol: '#e11d48', bhCol: '#111827',
+      grip: 'shakehand', lefty: false, hex: false, fhBuff: 1.15, bhBuff: 1.15, thirdBall: 1.10, antiChop: false, orangeBuff: 0.25, perfBuff: 1.15, style: 'flavio_lob',
+      desc: 'Nível fácil/defensivo: devolve quase todas as bolas com Lobing (balão alto) e tem 20% de chance de errar o lob.',
+      sig: { name: 'Balão Defensivo', varA: { name: 'Var A: Lob Alto', desc: 'Defesa alta no fundo da mesa.' }, varB: { name: 'Var B: Lob Curto', desc: 'Balão alto no meio.' } }
     },
     {
       id: 'moregard', name: 'Truls Möregårdh', shirt: 0x2563eb, skin: 0xfad7b8, hair: 0xd97706, hairStyle: 'curtain',
@@ -1377,7 +1446,7 @@
     { id: 'fastarc_g1',  name: 'Nittaku Fastarc G-1',       stamp: 'FASTARC G-1',      spd: 93, spn: 96, ctl: 93, type: 'smooth', banned: false, desc: 'Consistência japonesa com pegada firme na bola.' }
   ];
 
-  // 17 SAQUES REAIS (12 ORIGINAIS + 5 NOVOS TÉCNICOS)
+  // 17 SAQUES REAIS
   const SERVES = [
     { id: 'pendulum',    name: 'Saque do Pêndulo',      tag: 'Back + Side Esq',  desc: 'Clássico de torneio com curva elegante para a esquerda.', ax: -2.4, ay: -8.5, sTop: -22, sSide: -26, sCork: 10, tFlight: 0.57, highToss: false },
     { id: 'rev_pend',    name: 'Pêndulo Inverso',       tag: 'Back + Side Dir',  desc: 'Curva limpa para a direita enganando a recepção.',        ax: 2.5,  ay: -8.6, sTop: -20, sSide: 28,  sCork: -10,tFlight: 0.57, highToss: false },
@@ -1458,7 +1527,7 @@
       ];
       this.bgmTimer = setInterval(() => {
         if (this.muted || !this.bgmEnabled || !this.bgmPlaying) return;
-        const inLobby = els.modalMenu.classList.contains('open') || els.modalChars.classList.contains('open') || els.modalRubs.classList.contains('open') || els.modalUlog.classList.contains('open') || document.getElementById('modal-creator').classList.contains('open') || document.getElementById('modal-career').classList.contains('open');
+        const inLobby = els.modalMenu.classList.contains('open') || els.modalChars.classList.contains('open') || els.modalRubs.classList.contains('open') || els.modalUlog.classList.contains('open') || document.getElementById('modal-creator').classList.contains('open') || document.getElementById('modal-career').classList.contains('open') || document.getElementById('modal-training').classList.contains('open');
         if (!inLobby) { this.stopLobbyMusic(); return; }
         if (!this.ctx || this.ctx.state !== 'running') return;
         const t = this.ctx.currentTime;
@@ -1596,20 +1665,17 @@
     srvTarget: 'short_m',
     serveHidden: false, serveFeint: false,
 
-    // Mão dominante (right = destro, left = canhoto, ambi = ambidestro)
     handMode: 'right',
     useFeint: true,
 
-    // Mira circular roxa na mesa & Contra-pé
     tacticalZone: { enabled: false, x: 0.45, z: -0.95 },
     wrongFootMode: false,
 
-    // Desgaste & Booster
     wearFH: 100, wearBH: 100, boosterPointsLeft: 0,
 
-    // Modos de Jogo: Robô Lançador & Carreira WTT
     robot: { active: false, timer: 0, freq: 45, speedPct: 90, spinType: 'topspin', dir: 'alt', altIdx: 0 },
     career: { rank: 120, titles: 0, activeStageId: null },
+    trainingBonuses: { forca: 0, vel: 0, agi: 0, spin: 0, ctl: 0, ref: 0 },
 
     skinMode: 'real', customShirtCol: '#dc2626', customLefty: false,
     bodyProps: { heightM: 1.75, headScale: 1.0, bodyScale: 1.0, armScale: 1.0 },
@@ -1643,8 +1709,8 @@
       squashTimer: 0, reticleFade: 0, lastShotName: 'Topspin', lastAnimName: 'fh_topspin', lastZoneName: 'Z65', lastPowerPct: 80, trail: []
     },
 
-    player: { x: 0.22, y: 0, z: 1.78, vx: 0, vz: 0, animName: 'idle_ready', animT: 0, animDur: 0.35, stepPhase: 0, strideDir: 0, lastSide: 'fh' },
-    ai:     { x: -0.22, y: 0, z: -1.78, vx: 0, vz: 0, animName: 'idle_ready', animT: 0, animDur: 0.35, stepPhase: 0, strideDir: 0, hasHit: false, charId: 'calderano', lastSide: 'fh', lastAiTactic: '' },
+    player: { x: 0.22, y: 0, z: 1.78, vx: 0, vz: 0, animName: 'idle_ready', animT: 0, animDur: 0.35, stepPhase: 0, strideDir: 0, lastSide: 'fh', predReturnX: 0, predReturnZ: 1.80 },
+    ai:     { x: -0.22, y: 0, z: -1.78, vx: 0, vz: 0, animName: 'idle_ready', animT: 0, animDur: 0.35, stepPhase: 0, strideDir: 0, hasHit: false, charId: 'calderano', lastSide: 'fh', lastAiTactic: '', topspinStreak: 0 },
 
     timing: { active: false, progress: 0, zone: 'red' },
     pendingShot: null,
@@ -1692,6 +1758,10 @@
     const rallyRetreat = Math.min(5.8, 1.80 + steps * 0.38);
 
     if (!isIncoming) {
+      if (side === 1 && !state.online.active && !state.robot.active && state.rallyCount > 0) {
+        const readyZ = Math.max(1.78, Math.min(rallyRetreat, 2.35));
+        return { x: clamp(state.player.predReturnX, -1.35, 1.35), z: readyZ };
+      }
       const readyZ = side * Math.max(1.76, Math.min(rallyRetreat, 2.35));
       return { x: clamp(b.x * 0.42, -1.05, 1.05), z: readyZ };
     }
@@ -1736,7 +1806,6 @@
     const yt = TABLE_H + BALL_R;
     const gMul = state.dev.gravMul || 1.0;
     const sMul = state.dev.spinMul || 1.0;
-    // Efeito Magnus vertical acentuado no Topspin bem executado (mergulha na linha de fundo)
     const magnusDrop = spinTop > 18 ? -(spinTop - 18) * 0.045 : 0;
     const sol = solveCurvedBallistic(x0, y0, z0, xt, yt, zt, flightT, ax * sMul, (ay + magnusDrop) * gMul, minNetClearance, aroundNet);
     const b = state.ball;
@@ -2367,7 +2436,6 @@
     const indexFinger = new THREE.Mesh(new THREE.BoxGeometry(0.020, 0.020, 0.066), skinMat); indexFinger.position.set(0.034, 0.024, 0.048); handGrp.add(indexFinger);
     const fingers = new THREE.Mesh(new THREE.BoxGeometry(0.064, 0.036, 0.046), skinMat); fingers.position.set(0.008, -0.022, 0.044); handGrp.add(fingers);
 
-    // Raquete detalhada e sempre visível na mão dominante
     const racketGrp = new THREE.Group(); racketGrp.position.set(0, 0.01, 0.085); handGrp.add(racketGrp);
     const handleMat = new THREE.MeshStandardMaterial({ color: 0xb45309, roughness: 0.55 });
     const handle = new THREE.Mesh(handleOrganicGeo, handleMat);
@@ -2444,7 +2512,6 @@
     if (ch.shoeCol) rig.shoeMat.color.setHex(ch.shoeCol);
     else rig.shoeMat.color.setHex(0xf8fafc);
 
-    // Regata (sem manga) vs Com Manga
     const isSleeveless = !!ch.sleeveless;
     rig.rShoulder.material = isSleeveless ? rig.skinMat : rig.shirtMat;
     rig.lShoulder.material = isSleeveless ? rig.skinMat : rig.shirtMat;
@@ -2454,7 +2521,7 @@
     if (rig.isPlayer) {
       if (state.handMode === 'left') rig.lefty = true;
       else if (state.handMode === 'right') rig.lefty = false;
-      else rig.lefty = state.ball.x < -0.04; // Ambidestro troca automaticamente conforme o lado da bola!
+      else rig.lefty = state.ball.x < -0.04;
     } else {
       rig.lefty = ch.lefty;
     }
@@ -2485,14 +2552,13 @@
     setRigOpacity(rig, (rig.isPlayer && state.playerTransparent) ? 0.34 : 1.0);
   }
 
-  // MOTOR DE +100 ANIMAÇÕES PROCEDURAIS E FOOTWORK NATURAL
+  // MOTOR DE ANIMAÇÕES PROCEDURAIS E PREPARAÇÃO REALISTA DE FOREHAND/BACKHAND (ABAÍXA O BRAÇO PERTO DA PERNA E LEVANTA NO GOLPE)
   const CELEBRATIONS = ['celebrate_cho', 'celebrate_fist', 'celebrate_jump', 'celebrate_roar', 'celebrate_point_sky', 'celebrate_bow', 'celebrate_hand_up'];
   function updateCharacterPose(rig, actor, dt) {
     clampCharacterOutsideTable(actor, rig.isPlayer ? 1 : -1);
     rig.root.position.set(actor.x, 0, actor.z);
 
     const b = state.ball;
-    // Se modo Ambidestro estiver ativo no jogador, troca a mão da raquete dinamicamente conforme a bola vem na esquerda ou direita
     if (rig.isPlayer && state.handMode === 'ambi' && state.phase === 'RALLY' && b.vz > 0) {
       const wantLeft = b.x < -0.04;
       if (rig.lefty !== wantLeft) {
@@ -2565,16 +2631,40 @@
 
       if (a === 'split_step') { kneeDrop -= 0.10 * sw; kneeBend += 0.28 * sw; legLZ = 0.22 * sw; legRZ = -0.22 * sw; }
       else if (a === 'fh_topspin_feint' || a === 'bh_topspin_feint') {
-        // Finta antes do topspin: recua um pouco, gira a raquete e dispara o topspin
         const isBH = a.startsWith('bh_');
         kneeDrop -= 0.14 * sw; kneeBend += 0.32 * sw;
         torsoYaw = (isBH ? 0.55 - p * 1.15 : -0.62 + p * 1.28) * s;
-        rX = -0.75 + p * 1.55;
+        rX = p < 0.42 ? (0.48 * (p / 0.42)) : (0.48 - ((p - 0.42) / 0.58) * 1.15);
         rZ = Math.sin(p * Math.PI * 2) * 0.65 * s;
       }
-      else if (a === 'fh_drive') { torsoYaw = (-0.36 + p * 0.78) * s; rX = -0.35 + p * 0.85; rY = -0.15 * s; }
-      else if (a === 'fh_topspin') { kneeDrop -= 0.12 * (1 - p); kneeBend += 0.28 * (1 - p); torsoYaw = (-0.54 + p * 1.14) * s; torsoPitch = 0.24 - p * 0.10; rX = -0.68 + p * 1.44; rZ = 0.24 * s; rElbowX = -0.45 + p * 0.25; }
-      else if (a === 'fh_power_topspin') { kneeDrop += -0.16 * (1 - p) + 0.08 * sw; kneeBend += 0.34 * (1 - p); torsoYaw = (-0.72 + p * 1.52) * s; torsoPitch = 0.28 - p * 0.14; rX = -0.82 + p * 1.65; rY = -0.35 * s; }
+      else if (a === 'fh_drive') {
+        torsoYaw = (-0.36 + p * 0.78) * s;
+        rX = p < 0.40 ? (0.42 * (p / 0.40)) : (0.42 - ((p - 0.40) / 0.60) * 0.95);
+        rY = -0.15 * s;
+      }
+      else if (a === 'fh_topspin') {
+        // Abaixa o braço perto da perna na preparação e levanta para golpear
+        kneeDrop -= 0.12 * (1 - p); kneeBend += 0.28 * (1 - p);
+        torsoYaw = (-0.54 + p * 1.14) * s; torsoPitch = 0.24 - p * 0.10;
+        if (p < 0.42) {
+          const bp = p / 0.42;
+          rX = 0.54 * bp; rElbowX = -0.12; rZ = -0.18 * s * bp;
+        } else {
+          const fp = (p - 0.42) / 0.58;
+          rX = 0.54 - fp * 1.28; rElbowX = -0.12 - fp * 0.38; rZ = 0.24 * s * fp;
+        }
+      }
+      else if (a === 'fh_power_topspin') {
+        kneeDrop += -0.16 * (1 - p) + 0.08 * sw; kneeBend += 0.34 * (1 - p);
+        torsoYaw = (-0.72 + p * 1.52) * s; torsoPitch = 0.28 - p * 0.14;
+        if (p < 0.42) {
+          const bp = p / 0.42;
+          rX = 0.62 * bp; rElbowX = -0.10; rY = -0.35 * s;
+        } else {
+          const fp = (p - 0.42) / 0.58;
+          rX = 0.62 - fp * 1.48; rElbowX = -0.10 - fp * 0.42; rY = -0.35 * s;
+        }
+      }
       else if (a === 'fh_smash') { torsoYaw = (-0.48 + p * 1.05) * s; torsoPitch = 0.12 + p * 0.22; rX = 0.75 - p * 1.45; }
       else if (a === 'fh_chop') { kneeDrop -= 0.13 * sw; kneeBend += 0.32 * sw; torsoYaw = (-0.32 + p * 0.42) * s; torsoPitch = 0.28; rX = 0.65 - p * 1.25; }
       else if (a === 'fh_cozinhar' || a === 'fh_push_short') { kneeDrop -= 0.13 * sw; kneeBend += 0.30 * sw; torsoPitch = 0.38 * sw; rX = -0.05 + p * 0.36; rElbowX = -0.22; legLZ = 0.26 * sw; }
@@ -2594,9 +2684,32 @@
         if (state.useFeint) rZ = Math.sin(p * Math.PI * 2) * 0.55 * d;
         rElbowX = -0.18; legLZ = 0.24 * sw; legRZ = -0.24 * sw;
       }
-      else if (a === 'bh_drive') { torsoYaw = (0.34 - p * 0.68) * s; rX = -0.32 + p * 0.82; rY = 0.32 * s; }
-      else if (a === 'bh_topspin') { kneeDrop -= 0.10 * (1 - p); kneeBend += 0.24 * (1 - p); torsoYaw = (0.44 - p * 0.88) * s; rX = -0.55 + p * 1.22; rY = 0.45 * s; }
-      else if (a === 'bh_power_topspin') { kneeDrop -= 0.14 * (1 - p); kneeBend += 0.30 * (1 - p); torsoYaw = (0.58 - p * 1.18) * s; rX = -0.68 + p * 1.48; rY = 0.55 * s; }
+      else if (a === 'bh_drive') {
+        torsoYaw = (0.34 - p * 0.68) * s;
+        rX = p < 0.40 ? (0.40 * (p / 0.40)) : (0.40 - ((p - 0.40) / 0.60) * 0.90);
+        rY = 0.32 * s;
+      }
+      else if (a === 'bh_topspin') {
+        // Abaixa o braço perto da perna na preparação do Backhand e levanta no golpe
+        kneeDrop -= 0.10 * (1 - p); kneeBend += 0.24 * (1 - p); torsoYaw = (0.44 - p * 0.88) * s;
+        if (p < 0.42) {
+          const bp = p / 0.42;
+          rX = 0.48 * bp; rElbowX = -0.14; rY = 0.45 * s;
+        } else {
+          const fp = (p - 0.42) / 0.58;
+          rX = 0.48 - fp * 1.15; rElbowX = -0.14 - fp * 0.34; rY = 0.45 * s;
+        }
+      }
+      else if (a === 'bh_power_topspin') {
+        kneeDrop -= 0.14 * (1 - p); kneeBend += 0.30 * (1 - p); torsoYaw = (0.58 - p * 1.18) * s;
+        if (p < 0.42) {
+          const bp = p / 0.42;
+          rX = 0.56 * bp; rElbowX = -0.12; rY = 0.55 * s;
+        } else {
+          const fp = (p - 0.42) / 0.58;
+          rX = 0.56 - fp * 1.32; rElbowX = -0.12 - fp * 0.38; rY = 0.55 * s;
+        }
+      }
       else if (a === 'bh_smash') { torsoYaw = (0.38 - p * 0.76) * s; rX = 0.45 - p * 1.05; rY = 0.38 * s; }
       else if (a === 'bh_chop') { kneeDrop -= 0.12 * sw; kneeBend += 0.28 * sw; torsoPitch = 0.28; rX = 0.62 - p * 1.18; rY = 0.36 * s; }
       else if (a === 'bh_cozinhar' || a === 'bh_push_short') { kneeDrop -= 0.12 * sw; kneeBend += 0.28 * sw; torsoPitch = 0.36 * sw; rX = -0.04 + p * 0.34; rY = 0.32 * s; legRZ = -0.24 * sw; }
@@ -2612,14 +2725,9 @@
       else if (a === 'around_net') { torsoRoll = 0.32 * s * sw; torsoPitch = 0.32; rX = -0.55 + p * 1.15; rY = -0.65 * s; }
       else if (a === 'behind_back') { torsoYaw = -0.92 * s * sw; rY = -1.32 * s * sw; rX = -0.38 * sw; }
       else if (a === 'over_table_reach') {
-        // Estica o braço e inclina o tronco por cima da mesa sem deixar pernas ou quadril invadirem a mesa
-        kneeDrop -= 0.16 * sw;
-        kneeBend += 0.36 * sw;
-        torsoPitch = 0.56 * sw;
-        torsoYaw = -0.25 * s * sw;
-        rX = -0.62 * sw;
-        rElbowX = -0.06;
-        lX = 0.32 * sw;
+        kneeDrop -= 0.16 * sw; kneeBend += 0.36 * sw;
+        torsoPitch = 0.56 * sw; torsoYaw = -0.25 * s * sw;
+        rX = -0.62 * sw; rElbowX = -0.06; lX = 0.32 * sw;
       }
       else if (a === 'celebrate_cho') { kneeDrop = 0.08 * sw; rX = 1.25 * sw; lX = 1.15 * sw; torsoPitch = -0.10 * sw; }
       else if (a === 'celebrate_fist') { kneeDrop = -0.06 * sw; rX = 0.95 * sw; rElbowX = -0.85 * sw; torsoYaw = 0.35 * s * sw; }
@@ -2780,7 +2888,6 @@
     fillEl.style.width = `${clamp((pct / 500) * 100, 4, 100)}%`;
   }
 
-  // CUTSCENE APENAS NO SEU SAQUE (CAMINHANDO AO LADO DA MESA, 2 QUICKS NO CHÃO, AGACHA COM JOELHO, COLOCA PERTO DA MESA, LANÇA ALTO E SACA)
   function startServeSequence(who, serveObj) {
     els.modalServe.classList.remove('open');
     state.rallyCount = 0; state.replayBuf = [];
@@ -2802,6 +2909,10 @@
   function launchServeBall(who, serveObj) {
     els.csBar.classList.remove('show'); sparkMesh.visible = false; setControlsVisible(true);
     const isP = who === 'player', dir = isP ? -1 : 1;
+
+    // ~10% de chance de queimar/errar o saque na hora de sacar
+    const burnServe = !state.robot.active && !(isP && state.dev.godLuck) && Math.random() < 0.10;
+
     const zoneMap = {
       short_l: [1, 3], short_m: [4, 3], short_r: [8, 3],
       long_l:  [1, 9], long_m:  [5, 10], long_r:  [8, 9]
@@ -2811,6 +2922,10 @@
     if (serveObj.isGhost && tk.startsWith('long_')) tk = tk.replace('long_', 'short_');
     const [zCol, zRow] = zoneMap[tk] || [4, 3];
     const zPick = pickTableZone(dir, zCol + (Math.random() - 0.5) * 1.1, serveObj.isGhost ? 2.2 : (zRow + (Math.random() - 0.5) * 1.3));
+    if (burnServe) {
+      if (Math.random() < 0.55) zPick.z = dir * (HALF_L + 0.22);
+      else zPick.z = dir * 0.02;
+    }
 
     const startX = isP ? -0.22 : 0.20;
     const startZ = isP ? 1.38 : -1.38;
@@ -2832,15 +2947,18 @@
 
     const b = state.ball;
     b.lastHitter = who; b.bouncesP = 0; b.bouncesAi = 0; b.floorBounces = 0;
-    b.isServe = true; b.isGhostServe = !!serveObj.isGhost; b.serveStage = 1;
+    b.isServe = true; b.isGhostServe = !!serveObj.isGhost && !burnServe; b.serveStage = 1;
     b.serveTargetX = zPick.x; b.serveTargetZ = zPick.z; b.serveFlightT = serveObj.tFlight;
     b.serveAx = srvAx; b.serveAy = srvAy;
     b.isSmash = serveObj.id === 'fast_long'; b.isPower = false; b.isPerfect = false;
     b.isSnake = 0; b.isTwoHand = false; b.isBehindBack = false; b.isLob = false; b.wobble = false;
     b.lastShotName = `${serveObj.name}${isHidden ? ' (Oculto)' : ''}${isFeint ? ' (Finta)' : ''}`;
     b.lastAnimName = 'serve_cutscene'; b.lastPowerPct = 90; state.ai.hasHit = false;
+    state.ai.topspinStreak = 0;
+    state.player.predReturnX = clamp(-zPick.x * 0.65, -1.1, 1.1);
 
     launchCurvedBall(startX, TABLE_H + 0.24, startZ, firstBounceX, firstBounceZ, 0.22, srvAx * 0.4, srvAy, realTopSpin * spBoost, serveObj.sSide * spBoost * feintInvert, serveObj.sCork, 0.02, 0.84, false);
+    if (burnServe) addFeed(isP ? 'Você queimou o saque!' : 'Adversário queimou o saque!', '#f43f5e');
 
     if (isP) {
       state.player.x = startX; state.player.z = 1.74;
@@ -2861,16 +2979,18 @@
   function animateServeMotion(cs, isP, dt) {
     cs.t += dt;
     const rig = isP ? playerRig : aiRig;
-    const dir = isP ? -1 : 1, srvZ = isP ? 1.74 : -1.74, srvX = isP ? -0.20 : 0.20, s = rig.lefty ? -1 : 1;
+    const dir = isP ? -1 : 1, srvZ = isP ? 1.74 : -1.74, srvX = isP ? -0.20 : 0.20;
+    // s = +1 (Destro: raquete na mão direita, bola na mão esquerda) | s = -1 (Canhoto: raquete na mão esquerda, bola na mão direita)
+    const s = rig.lefty ? -1 : 1;
     const p = cs.t / cs.dur;
 
     rig.racketGrp.visible = true;
     updateGripVisuals(rig, 'fh');
 
-    // Cutscene completa para o jogador: vem andando do lado da mesa -> bate bola 2x no chão -> agacha com o joelho -> aproxima bola da mesa -> lança alto -> saca!
     if (isP) {
       let curX = srvX, curZ = srvZ, kneeDrop = 0, kneeBend = 0.08, stepPhase = 0;
-      let ballX = srvX - 0.24 * s, ballY = TABLE_H + 0.16, ballZ = srvZ + dir * 0.36;
+      const freeHandOffsetX = 0.23 * s;
+      let ballX = srvX + freeHandOffsetX, ballY = TABLE_H + 0.16, ballZ = srvZ + dir * 0.36;
 
       if (p < 0.22) {
         const wp = p / 0.22;
@@ -2878,15 +2998,15 @@
         curZ = 1.98 + (srvZ - 1.98) * wp;
         stepPhase = wp * Math.PI * 4;
         kneeBend = 0.12 + Math.abs(Math.cos(stepPhase)) * 0.18;
-        ballX = curX - 0.22 * s;
+        ballX = curX + freeHandOffsetX;
         ballY = 0.88 + Math.sin(stepPhase) * 0.03;
-        ballZ = curZ + dir * 0.22;
+        ballZ = curZ + dir * 0.32;
         rig.lArm.rotation.set(-0.25, 0, 0);
         rig.rArm.rotation.set(-0.20, -0.25 * s, 0);
       } else if (p < 0.46) {
         const bp = ((p - 0.22) / 0.24) * 2;
-        ballX = srvX - 0.28 * s;
-        ballZ = srvZ + dir * 0.12;
+        ballX = srvX + freeHandOffsetX;
+        ballZ = srvZ + dir * 0.28;
         ballY = BALL_R + Math.abs(Math.sin(bp * Math.PI)) * 0.56;
         if (bp > 0.94 && !cs.bounced1) { cs.bounced1 = true; Sound.playBounce(0.75, 0, true); }
         if (bp > 1.92 && !cs.bounced2) { cs.bounced2 = true; Sound.playBounce(0.75, 0, true); }
@@ -2897,7 +3017,7 @@
         const ease = Math.sin(sp * Math.PI * 0.5);
         kneeDrop = -0.24 * ease;
         kneeBend = 0.12 + 0.68 * ease;
-        ballX = srvX - 0.22 * s;
+        ballX = srvX + freeHandOffsetX;
         ballY = TABLE_H + 0.08;
         ballZ = srvZ + dir * 0.38;
         rig.lArm.rotation.set(0.18 * ease, 0, 0);
@@ -2909,7 +3029,7 @@
         kneeDrop = -0.24 * lift;
         kneeBend = 0.12 + 0.68 * lift;
         const tossH = cs.serveObj.highToss ? 1.65 : 1.05;
-        ballX = srvX - 0.22 * s;
+        ballX = srvX + freeHandOffsetX;
         ballY = TABLE_H + 0.08 + Math.sin(tp * Math.PI) * tossH;
         ballZ = srvZ + dir * 0.38;
         ballMesh.rotation.x += dt * 18;
@@ -2917,7 +3037,7 @@
         rig.rArm.rotation.set(-0.62 + tp * 0.52, -0.35 * s, 0);
       } else {
         const hitP = (p - 0.88) / 0.12;
-        ballX = srvX - 0.22 * s;
+        ballX = srvX + freeHandOffsetX * (1 - hitP);
         ballY = TABLE_H + 0.18;
         ballZ = srvZ + dir * 0.38;
         sparkMesh.position.set(ballX, ballY, ballZ); sparkMesh.visible = true;
@@ -2939,7 +3059,6 @@
       return { srvX: curX, srvZ: curZ, dir };
     }
 
-    // Animação ao vivo do saque do adversário na câmera normal
     rig.root.position.set(srvX, 0, srvZ);
     rig.root.rotation.y = rig.baseYaw;
     rig.torso.position.y = 0.78;
@@ -2997,7 +3116,7 @@
   }
 
   /* =========================================================================
-     7. GOLPES DO JOGADOR (HARAN, CHIQUITA, SIDE FLICK, AROUND NET, DUPLO) & IA
+     7. GOLPES DO JOGADOR & IA (DANILO, BRUNO, DIOGO AUGUSTO, FLÁVIO)
      ========================================================================= */
   function applyPlayerStroke(gData) {
     try {
@@ -3023,7 +3142,7 @@
       if (state.dev.alwaysPerfect) zone = 'perfect';
       else if (state.dev.alwaysGreen && (zone === 'red' || zone === 'orange')) zone = 'green';
 
-      const ctlBonus = (blade.ctl - 90) * 0.0035;
+      const ctlBonus = (blade.ctl - 90) * 0.0035 + ((state.trainingBonuses?.ctl || 0) * 0.004);
       const greenHitChance = state.dev.godLuck ? 1.0 : clamp(1.0 - (Math.max(0, powerPct - 100) / 80) * 0.05 + ctlBonus, 0.12, 1.0);
 
       let hitOk = true;
@@ -3039,10 +3158,15 @@
 
       const wearFactor = (side === 'fh' ? state.wearFH : state.wearBH) / 100;
       const boosterBonus = state.boosterPointsLeft > 0 ? 1.15 : 1.0;
-      const sideBuff = (side === 'fh' ? ch.fhBuff : ch.bhBuff) * (0.85 + wearFactor * 0.15) * boosterBonus;
+      const trB = state.trainingBonuses || { forca: 0, vel: 0, agi: 0, spin: 0, ctl: 0, ref: 0 };
+      const trForcaMul = 1.0 + (trB.forca || 0) * 0.012;
+      const trVelMul = 1.0 + (trB.vel || 0) * 0.012;
+      const trSpinMul = 1.0 + (trB.spin || 0) * 0.014;
+
+      const sideBuff = (side === 'fh' ? ch.fhBuff : ch.bhBuff) * trForcaMul * (0.85 + wearFactor * 0.15) * boosterBonus;
       const rallyPace = getRallySpeedMultiplier();
-      const rubSpd = (0.86 + (rub.spd / 100) * 0.26) * boosterBonus;
-      const rubSpn = (0.85 + (rub.spn / 100) * 0.24) * (0.80 + wearFactor * 0.20) * boosterBonus;
+      const rubSpd = (0.86 + (rub.spd / 100) * 0.26) * trVelMul * boosterBonus;
+      const rubSpn = (0.85 + (rub.spn / 100) * 0.24) * trSpinMul * (0.80 + wearFactor * 0.20) * boosterBonus;
       const bladeSpd = 0.88 + (blade.spd / 100) * 0.20;
       const bladeSpn = 0.88 + (blade.spn / 100) * 0.18;
       const powerSpdFactor = power <= 1.0 ? (0.88 + power * 0.20) : (1.08 + overPower * 0.22);
@@ -3063,8 +3187,23 @@
       let anim = (state.useFeint && Math.random() < 0.45) ? `${effectiveSide}_topspin_feint` : `${effectiveSide}_topspin`;
       let spinMismatchError = '';
 
-      // 1) COMBO DUPLO SIMULTÂNEO (Segurar Forehand + Backhand ao mesmo tempo)
-      if (gData.dualCombo) {
+      // Topspin por fora da rede (Around the Net): 1.7x mais rápido
+      if ((g === 'topspin' || g === 'power_topspin') && Math.abs(b.x) >= 0.44) {
+        const outDir = Math.sign(b.x);
+        aroundNet = true;
+        isPower = true;
+        ax = -outDir * 4.8;
+        ay = -(15.2 + overPower * 2.5);
+        sTop = 58 * rubSpn * bladeSpn;
+        sSide = -outDir * 30 * bladeSpn;
+        sCork = outDir * 18;
+        flightT = baseT / 1.70;
+        rowPref = 10.6;
+        netClear = -0.02;
+        shotName = 'TOPSPIN AROUND THE NET (1.7X)';
+        anim = 'around_net';
+      }
+      else if (gData.dualCombo) {
         const ballOnBH = b.x < -0.05;
         const comboSide = state.handMode === 'ambi' ? 'fh' : (ballOnBH ? 'bh' : 'fh');
         const curveDir = comboSide === 'bh' ? -1 : 1;
@@ -3079,20 +3218,20 @@
         shotName = ballOnBH ? 'Backhand Ultra Duplo' : 'Forehand Ultra Duplo';
         anim = ballOnBH ? 'bh_power_topspin' : 'fh_power_topspin';
       }
-      // 2) HARAN (Forehand sobre a mesa quando a bola vem curta)
+      // HARAN: mais rápido e com mais curva
       else if (g === 'haran') {
         isPower = true;
-        ax = -1.25;
-        ay = -(13.8 + overPower * 2.2);
-        sTop = 48 * rubSpn * bladeSpn;
-        sSide = -14 * bladeSpn;
-        flightT = baseT * 0.80;
-        rowPref = 10.6;
-        netClear = 0.08;
-        shotName = 'HARAN (FH Sobre Mesa)';
+        ax = -2.35;
+        ay = -(14.6 + overPower * 2.4);
+        sTop = 56 * rubSpn * bladeSpn;
+        sSide = -26 * bladeSpn;
+        sCork = -14;
+        flightT = baseT * 0.68;
+        rowPref = 10.9;
+        netClear = 0.075;
+        shotName = 'HARAN (FH Rápido + Curva)';
         anim = 'fh_power_topspin';
       }
-      // 3) CHIQUITA (Backhand sobre a mesa quando a bola vem curta)
       else if (g === 'chiquita') {
         isPower = true;
         ax = 1.95;
@@ -3106,7 +3245,6 @@
         shotName = 'CHIQUITA (BH Sobre Mesa)';
         anim = 'bh_banana_flick';
       }
-      // 4) SIDE FLICK (Sidespin Banana Flick sobre a mesa)
       else if (g === 'side_flick') {
         const fDir = effectiveSide === 'bh' ? -1 : 1;
         isPower = true;
@@ -3160,15 +3298,16 @@
         const isWideLeft = b.x <= -0.44 && sDir === -1;
         if (isWideRight || isWideLeft) {
           aroundNet = true;
-          ax = -sDir * 4.4;
-          ay = -10.2;
-          sTop = 14 * rubSpn * bladeSpn;
-          sSide = -sDir * 32 * bladeSpn;
-          sCork = sDir * 20;
-          flightT = Math.max(0.62, baseT * 1.18);
-          rowPref = 7.8;
+          isPower = true;
+          ax = -sDir * 6.2;
+          ay = -11.6;
+          sTop = 18 * rubSpn * bladeSpn;
+          sSide = -sDir * 42 * bladeSpn;
+          sCork = sDir * 24;
+          flightT = Math.max(0.44, baseT * 0.84);
+          rowPref = 8.2;
           netClear = -0.02;
-          shotName = 'AROUND THE NET (Por Fora da Rede)';
+          shotName = 'SIDESPIN AROUND (Ultra Curva + Vel)';
           anim = 'around_net';
         } else {
           ax = sDir * clamp(2.2 + Math.min(1.6, power * 0.95), 1.9, 3.8);
@@ -3279,7 +3418,14 @@
 
       launchCurvedBall(b.x, Math.max(TABLE_H + 0.12, b.y), b.z, targetX, targetZ, flightT, ax, ay, sTop, sSide, sCork, targetZ === -0.05 ? -0.08 : netClear, rest, aroundNet);
 
-      if (isSnake !== 0 || g === 'sidespin_l' || g === 'sidespin_r') {
+      // Antecipação offline antes do adversário bater
+      if (!state.online.active && !state.robot.active) {
+        state.player.predReturnX = clamp(-targetX * 0.62 + (Math.random() - 0.5) * 0.25, -1.25, 1.25);
+      }
+
+      if (aroundNet) {
+        state.currentKmh = clamp(Math.round(state.currentKmh * 1.25), 78, 134);
+      } else if (isSnake !== 0 || g === 'sidespin_l' || g === 'sidespin_r') {
         state.currentKmh = clamp(state.currentKmh, 48, 92);
       } else if (power > 1.0 && !state.dev.godLuck) {
         state.currentKmh = Math.min(132, Math.round(state.currentKmh * (1 + overPower * 0.12)));
@@ -3365,7 +3511,42 @@
     let anim = aiSide === 'bh' ? 'bh_topspin' : 'fh_topspin';
 
     const roll = Math.random();
-    if (wasServe) {
+    if (oppCh && oppCh.id === 'danilo') {
+      if (wasServe) {
+        isPower = true; ay = -14.8; sTop = 58 * diff.ballSpeed; flightT = baseT * 0.80; anim = 'fh_power_topspin';
+        state.ai.topspinStreak = 1;
+      } else if (state.ai.topspinStreak >= 5) {
+        state.ai.topspinStreak = 0;
+        isSnake = b.x >= 0 ? -1 : 1;
+        ax = isSnake * 5.2; ay = -8.6; sTop = -14; sSide = ax * 8.2; sCork = isSnake * 26;
+        colPref = clamp(colPref, 1.8, 7.2); flightT = Math.max(0.64, baseT * 1.28); netClear = 0.42;
+        anim = isSnake > 0 ? 'fh_snake_r' : 'fh_snake_l';
+      } else if (aiSide === 'bh') {
+        state.ai.topspinStreak++;
+        ax = 2.6; ay = -12.4; sTop = 38; sSide = 28; sCork = 16;
+        flightT = baseT * 0.86; anim = 'bh_banana_flick';
+      } else {
+        state.ai.topspinStreak++;
+        isPower = true; ay = -14.2; sTop = 48 * diff.ballSpeed; flightT = baseT * 0.84; anim = 'fh_power_topspin';
+      }
+    } else if (oppCh && oppCh.id === 'bruno') {
+      if (wasServe) {
+        ax = 0; ay = -9.4; sTop = -16; rowPref = 2.4; flightT = baseT * 1.12; rest = 0.70;
+        anim = aiSide === 'bh' ? 'bh_cozinhar' : 'fh_cozinhar';
+      } else if (b.x <= 0.05) {
+        isPower = true; ay = -14.5; sTop = 50 * diff.ballSpeed; flightT = baseT * 0.83; anim = 'fh_power_topspin';
+      } else {
+        anim = 'bh_topspin';
+      }
+    } else if (oppCh && oppCh.id === 'diogo_augusto') {
+      isSmash = true; ax = (Math.random() - 0.5) * 0.8; ay = -14.6; sTop = 18;
+      flightT = baseT * 0.70; netClear = 0.055; rest = 0.88; anim = aiSide === 'bh' ? 'bh_smash' : 'fh_smash';
+    } else if (oppCh && oppCh.id === 'flavio') {
+      isLob = true; ax = (Math.random() - 0.5) * 1.2; ay = -11.0; sTop = 26;
+      flightT = Math.max(0.88, baseT * 1.95); rowPref = 10.2; netClear = 1.65; rest = 0.85;
+      anim = aiSide === 'bh' ? 'bh_lob' : 'fh_lob';
+      if (Math.random() < 0.20) rowPref = 11.9;
+    } else if (wasServe) {
       if (b.spinTop < -16 && roll < 0.38) {
         ax = 0; ay = -9.5; sTop = -14; rowPref = 2.6; flightT = baseT * 1.12; rest = 0.72; anim = aiSide === 'bh' ? 'bh_cozinhar' : 'fh_cozinhar';
       } else if (b.z > -0.78 && (roll < diff.flickProb || (oppCh && oppCh.style === 'flick'))) {
@@ -3405,7 +3586,11 @@
 
     const zPick = pickTableZone(1, colPref, rowPref);
     let targetX = zPick.x, targetZ = zPick.z;
-    if (willFail) targetX = (Math.random() > 0.5 ? 1 : -1) * 1.12;
+    if (oppCh && oppCh.id === 'flavio' && rowPref > 11.5) {
+      targetZ = HALF_L + 0.22;
+    } else if (willFail) {
+      targetX = (Math.random() > 0.5 ? 1 : -1) * 1.12;
+    }
 
     b.lastHitter = 'ai'; b.bouncesP = 0; b.bouncesAi = 0; b.serveStage = 0;
     b.isServe = false; b.isGhostServe = false; b.isSmash = isSmash; b.isPower = isPower; b.isPerfect = false;
@@ -3422,7 +3607,7 @@
   }
 
   /* =========================================================================
-     8. AUTOPLAY, BOTÕES CONTEXTUAIS (HARAN/CHIQUITA), REGRAS & FÍSICA
+     8. AUTOPLAY, BOTÕES CONTEXTUAIS, REGRAS & LOOP DE FÍSICA
      ========================================================================= */
   function updateDynamicContextButtons() {
     const b = state.ball;
@@ -3489,7 +3674,7 @@
   function awardPoint(winner, reason) {
     if (state.robot.active) {
       state.rallyCount = 0;
-      state.robot.timer = 0.20;
+      state.robot.timer = Math.min(state.robot.timer, 0.20);
       addFeed(`Treino Robô: ${reason}`, '#38bdf8');
       return;
     }
@@ -3545,7 +3730,6 @@
     updateScoreUI();
     Sound.announce(`${state.pPts} a ${state.aiPts}`);
 
-    // Pausa de toalha oficial a cada 6 pontos somados no set
     const totalSetPts = state.pPts + state.aiPts;
     if (totalSetPts > 0 && totalSetPts % 6 === 0 && !state.online.active) {
       state.phase = 'TOWEL_BREAK';
@@ -3567,7 +3751,7 @@
     state.pendingShot = null;
     if (state.robot.active) {
       state.phase = 'RALLY';
-      state.robot.timer = 0.25;
+      state.robot.timer = 0.15;
       return;
     }
     if (state.server === 'player') {
@@ -3669,45 +3853,45 @@
     if (state.phase === 'AI_SERVE_PREP') { if (!state.online.active) { state.aiServeTimer -= dt; if (state.aiServeTimer <= 0) startServeSequence('ai', SERVES[Math.floor(Math.random() * SERVES.length)]); } return; }
     if (state.phase !== 'RALLY') return;
 
-    // Modo Treino Robô Lançador (dispara continuamente sem travar)
+    // Modo Treino Robô Lançador: cadência exata 60 / freq (ex: 90 BPM = 0.66s entre bolas)
     if (state.robot.active) {
-      const ballStoppedOrDone = (b.y <= BALL_R + 0.03 && Math.abs(b.vy) < 0.35) || b.bouncesP >= 2 || b.floorBounces >= 1 || Math.abs(b.x) > 3.2 || Math.abs(b.z) > 4.2 || (b.vz < 0 && b.bouncesAi >= 1) || state.rallyCount === 0;
-      if (ballStoppedOrDone) {
-        state.robot.timer -= dt;
-        if (state.robot.timer <= 0) {
-          const interval = clamp(60 / Math.max(15, state.robot.freq), 0.55, 3.5);
-          state.robot.timer = interval;
-          const dirMode = state.robot.dir;
-          let colPref = 4.5;
-          if (dirMode === 'fh') colPref = 7.5;
-          else if (dirMode === 'bh') colPref = 1.5;
-          else if (dirMode === 'alt') { colPref = (state.robot.altIdx++ % 2 === 0) ? 7.5 : 1.5; }
-          else if (dirMode === 'rand') colPref = 1 + Math.random() * 7.5;
-          const zPick = pickTableZone(1, colPref, 8.2);
-          const sp = state.robot.spinType === 'mixed' ? ['topspin', 'backspin', 'sidespin_l', 'sidespin_r', 'dead'][Math.floor(Math.random() * 5)] : state.robot.spinType;
-          let sTop = 32, sSide = 0, ax = 0;
-          if (sp === 'backspin') { sTop = -28; }
-          else if (sp === 'sidespin_l') { sTop = 10; sSide = -26; ax = -2.2; }
-          else if (sp === 'sidespin_r') { sTop = 10; sSide = 26; ax = 2.2; }
-          else if (sp === 'dead') { sTop = 0; sSide = 0; }
-          const fT = 0.58 / (state.robot.speedPct / 100);
-          state.rallyCount = Math.max(1, state.rallyCount);
-          b.lastHitter = 'ai'; b.bouncesP = 0; b.bouncesAi = 0; b.floorBounces = 0;
-          b.isServe = false; b.isGhostServe = false; b.serveStage = 0;
-          state.pendingShot = null; state.timing.active = false;
-          launchCurvedBall(0, TABLE_H + 0.36, -HALF_L - 0.05, zPick.x, zPick.z, fT, ax, -11.8, sTop, sSide, 0, 0.11, 0.82, false);
-          Sound.playHit('topspin', 'smooth', 25, 0.85);
-          updateSpinWidget();
-        }
+      state.robot.timer -= dt;
+      const ballReadyForNext = (b.y <= BALL_R + 0.04 && Math.abs(b.vy) < 0.45) || b.bouncesP >= 2 || b.floorBounces >= 1 || Math.abs(b.x) > 3.2 || Math.abs(b.z) > 4.2 || state.rallyCount === 0;
+      if (state.robot.timer <= 0 || (ballReadyForNext && state.robot.timer <= 0.18)) {
+        const interval = 60 / Math.max(15, state.robot.freq);
+        state.robot.timer = interval;
+        const dirMode = state.robot.dir;
+        let colPref = 4.5;
+        if (dirMode === 'fh') colPref = 7.5;
+        else if (dirMode === 'bh') colPref = 1.5;
+        else if (dirMode === 'alt') { colPref = (state.robot.altIdx++ % 2 === 0) ? 7.5 : 1.5; }
+        else if (dirMode === 'rand') colPref = 1 + Math.random() * 7.5;
+        const zPick = pickTableZone(1, colPref, 8.2);
+        const sp = state.robot.spinType === 'mixed' ? ['topspin', 'backspin', 'sidespin_l', 'sidespin_r', 'dead'][Math.floor(Math.random() * 5)] : state.robot.spinType;
+        let sTop = 32, sSide = 0, ax = 0;
+        if (sp === 'backspin') { sTop = -28; }
+        else if (sp === 'sidespin_l') { sTop = 10; sSide = -26; ax = -2.2; }
+        else if (sp === 'sidespin_r') { sTop = 10; sSide = 26; ax = 2.2; }
+        else if (sp === 'dead') { sTop = 0; sSide = 0; }
+        const fT = 0.56 / (state.robot.speedPct / 100);
+        state.rallyCount = Math.max(1, state.rallyCount);
+        b.lastHitter = 'ai'; b.bouncesP = 0; b.bouncesAi = 0; b.floorBounces = 0;
+        b.isServe = false; b.isGhostServe = false; b.serveStage = 0;
+        state.pendingShot = null; state.timing.active = false;
+        launchCurvedBall(0, TABLE_H + 0.36, -HALF_L - 0.05, zPick.x, zPick.z, fT, ax, -11.8, sTop, sSide, 0, 0.11, 0.82, false);
+        Sound.playHit('topspin', 'smooth', 25, 0.85);
+        updateSpinWidget();
       }
     }
 
     const diff = getDiff(), rallyPace = getRallySpeedMultiplier();
+    const trAgiBonus = 1.0 + ((state.trainingBonuses?.agi || 0) * 0.012);
 
+    // Velocidade de deslocamento ajustada para movimentação natural
     const pInt = computeInterceptionPoint(1);
     const oldPx = state.player.x, oldPz = state.player.z;
-    const pDampX = 1 - Math.exp(-10.5 * Math.sqrt(rallyPace) * dt);
-    const pDampZ = 1 - Math.exp(-7.5 * Math.sqrt(rallyPace) * dt);
+    const pDampX = 1 - Math.exp(-7.6 * trAgiBonus * Math.sqrt(rallyPace) * dt);
+    const pDampZ = 1 - Math.exp(-5.6 * trAgiBonus * Math.sqrt(rallyPace) * dt);
     state.player.x += (pInt.x - state.player.x) * pDampX;
     state.player.z += (pInt.z - state.player.z) * pDampZ;
     clampCharacterOutsideTable(state.player, 1);
@@ -3718,8 +3902,8 @@
       const aiInt = computeInterceptionPoint(-1);
       const oldAx = state.ai.x, oldAz = state.ai.z;
       const extremeLag = (b.vz < 0 && (b.lastPowerPct || 100) >= 350) ? clamp(1.0 - ((b.lastPowerPct - 350) / 550), 0.58, 0.85) : 1.0;
-      const aiDampX = 1 - Math.exp(-diff.footSpd * 0.92 * Math.sqrt(rallyPace) * extremeLag * dt);
-      const aiDampZ = 1 - Math.exp(-8.2 * Math.sqrt(rallyPace) * extremeLag * dt);
+      const aiDampX = 1 - Math.exp(-diff.footSpd * 0.72 * Math.sqrt(rallyPace) * extremeLag * dt);
+      const aiDampZ = 1 - Math.exp(-6.2 * Math.sqrt(rallyPace) * extremeLag * dt);
       state.ai.x += (aiInt.x - state.ai.x) * aiDampX;
       state.ai.z += (aiInt.z - state.ai.z) * aiDampZ;
       clampCharacterOutsideTable(state.ai, -1);
@@ -3744,7 +3928,6 @@
       ballMesh.rotation.y += b.spinSide * sDt * 1.15;
       ballMesh.rotation.z += b.spinCork * sDt * 0.85;
 
-      // Colisão com a rede (ignorada se for Around-the-Net passando por fora dos postes)
       if ((prevZ > 0 && b.z <= 0) || (prevZ < 0 && b.z >= 0)) {
         const outsideNetPosts = b.isAroundNet && Math.abs(b.x) > HALF_W + 0.12;
         if (!outsideNetPosts && b.y < TABLE_H + NET_H + BALL_R + 0.025 && Math.abs(b.x) <= HALF_W + 0.14) {
@@ -3760,7 +3943,6 @@
         }
       }
 
-      // Quique na mesa WTT
       if (b.y <= TABLE_H + BALL_R && prevY >= TABLE_H + BALL_R - 0.06 && b.vy < 0) {
         if (Math.abs(b.x) <= HALF_W + 0.06 && Math.abs(b.z) <= HALF_L + 0.06) {
           b.y = TABLE_H + BALL_R;
@@ -3779,7 +3961,6 @@
             break;
           }
 
-          // Ghost Serve: ao quicar na mesa do adversário, o backspin pesado puxa a bola de volta para a rede
           if (b.isGhostServe && b.z < 0 && b.bouncesAi === 0) {
             b.vy = Math.abs(b.vy) * 0.72;
             b.vz = 0.95;
@@ -3801,7 +3982,6 @@
         }
       }
 
-      // Física de quique no chão da arena quando a bola cai fora da mesa
       if (b.y <= BALL_R && b.vy < 0) {
         b.y = BALL_R;
         b.vy = Math.abs(b.vy) * 0.68;
@@ -3899,7 +4079,7 @@
   }
 
   /* =========================================================================
-     9. CONTROLES (ANALÓGICO DUPLO + BOTÕES PRO COM COMBO DUPLO SIMULTÂNEO)
+     9. CONTROLES (ANALÓGICO DUPLO + BOTÕES PRO)
      ========================================================================= */
   const joyState = { bh: false, fh: false };
   function setupJoy(baseId, knobId, trId, side) {
@@ -4110,7 +4290,7 @@
   });
 
   /* =========================================================================
-     11. UI, ANTI-TRAVAMENTO, CRIADOR DE ATLETA SALVO, CARREIRA & ROBÔ
+     11. UI, ANTI-TRAVAMENTO, TREINO & MUSCULAÇÃO, CRIADOR DE ATLETA & ROBÔ
      ========================================================================= */
   function setAntiLagMode(enabled) {
     state.antiLag = !!enabled;
@@ -4299,7 +4479,7 @@
         hairStyle: c.hairStyle, sleeveless: c.sleeveless, grip: c.grip, lefty: c.lefty, handMode: c.handMode,
         useFeint: c.useFeint, fhBuff: c.fhBuff, bhBuff: c.bhBuff, stats: c.stats
       }));
-      localStorage.setItem('wtt3d_v11_studio', JSON.stringify({
+      localStorage.setItem('wtt3d_v12_studio', JSON.stringify({
         charId: state.charId, opponentMode: state.opponentMode, oppCharId: state.oppCharId, grip: state.grip,
         arenaId: state.arenaId, fhRubId: state.fhRubId, bhRubId: state.bhRubId, bladeId: state.bladeId,
         sigVariant: state.sigVariant, fhCol: state.fhCol, bhCol: state.bhCol,
@@ -4313,6 +4493,7 @@
         bodyProps: state.bodyProps, playerTransparent: state.playerTransparent,
         bgmEnabled: Sound.bgmEnabled, narratorEnabled: Sound.narratorEnabled, hideUpdateLog: state.hideUpdateLog,
         career: state.career,
+        trainingBonuses: state.trainingBonuses,
         customAthletes: customList
       }));
     } catch (_) {}
@@ -4320,7 +4501,7 @@
 
   function loadPrefs() {
     try {
-      const p = JSON.parse(localStorage.getItem('wtt3d_v11_studio') || 'null');
+      const p = JSON.parse(localStorage.getItem('wtt3d_v12_studio') || 'null');
       if (!p) return;
       if (Array.isArray(p.customAthletes)) {
         p.customAthletes.forEach(ca => {
@@ -4342,6 +4523,7 @@
         else if (k === 'bodyProps' && p[k]) Object.assign(state.bodyProps, p[k]);
         else if (k === 'tacticalZone' && p[k]) Object.assign(state.tacticalZone, p[k]);
         else if (k === 'career' && p[k]) Object.assign(state.career, p[k]);
+        else if (k === 'trainingBonuses' && p[k]) Object.assign(state.trainingBonuses, p[k]);
         else if (k !== 'customAthletes' && p[k] !== undefined) state[k] = p[k];
       });
     } catch (_) {}
@@ -4448,7 +4630,7 @@
     state.phase = 'POINT_OVER'; state.pointTimer = 0.25;
   });
 
-  // CRIADOR COMPLETO DE ATLETA (SALVA PERMANENTEMENTE NA LISTA OFICIAL)
+  // CRIADOR COMPLETO DE ATLETA
   const creatorDraft = {
     hairStyle: 'mullet', hair: '#111827', skin: '#f1c27d', shirt: '#dc2626', shortCol: '#0f172a', shoeCol: '#f8fafc',
     sleeveless: false, stats: { forca: 85, vel: 85, agi: 85, spin: 88, ctl: 86, ref: 86 }
@@ -4572,8 +4754,56 @@
   document.getElementById('open-career').addEventListener('click', () => { renderCareer(); document.getElementById('modal-career').classList.add('open'); });
   document.getElementById('close-career').addEventListener('click', () => document.getElementById('modal-career').classList.remove('open'));
 
-  // MODO TREINO ROBÔ LANÇADOR (INICIA LIMPO E CONTÍNUO)
-  document.getElementById('rb-freq').addEventListener('input', e => { state.robot.freq = +e.target.value; document.getElementById('rb-freq-lbl').textContent = `${state.robot.freq}/min`; });
+  // ABA DE TREINO & MUSCULAÇÃO (+5 TREINOS PARA EVOLUÇÃO)
+  function renderTrainingModal() {
+    const tb = state.trainingBonuses;
+    document.getElementById('tr-b-forca').textContent = `+${tb.forca}`;
+    document.getElementById('tr-b-vel').textContent = `+${tb.vel}`;
+    document.getElementById('tr-b-agi').textContent = `+${tb.agi}`;
+    document.getElementById('tr-b-spin').textContent = `+${tb.spin}`;
+    document.getElementById('tr-b-ctl').textContent = `+${tb.ctl}`;
+    document.getElementById('tr-b-ref').textContent = `+${tb.ref}`;
+
+    const box = document.getElementById('training-workouts-list'); box.innerHTML = '';
+    WORKOUTS.forEach(wk => {
+      const d = document.createElement('div'); d.className = 'item-card';
+      d.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong>${wk.name}</strong>
+          <span class="badge" style="background:rgba(255,255,255,0.1);color:${wk.badgeCol};border:1px solid ${wk.badgeCol};">${wk.diff.toUpperCase()}</span>
+        </div>
+        <div style="font-size:10px;color:var(--muted);margin-top:3px;">${wk.desc}</div>
+        <button class="pill" style="margin-top:6px;padding:6px;width:100%;border-color:${wk.badgeCol};">EXECUTAR TREINO & EVOLUIR ATRIBUTOS</button>
+      `;
+      d.querySelector('button').addEventListener('click', () => {
+        Object.keys(wk.gains).forEach(statKey => {
+          state.trainingBonuses[statKey] = Math.min(35, (state.trainingBonuses[statKey] || 0) + wk.gains[statKey]);
+        });
+        savePrefs();
+        renderTrainingModal();
+        Sound.playApplause(0.8);
+        addFeed(`Treino concluído: ${wk.name}!`, wk.badgeCol);
+      });
+      box.appendChild(d);
+    });
+  }
+
+  document.getElementById('open-training').addEventListener('click', () => {
+    renderTrainingModal();
+    document.getElementById('modal-training').classList.add('open');
+  });
+  document.getElementById('close-training').addEventListener('click', () => document.getElementById('modal-training').classList.remove('open'));
+  document.getElementById('btn-launch-robot-from-tr').addEventListener('click', () => {
+    document.getElementById('modal-training').classList.remove('open');
+    document.getElementById('start-robot-btn').click();
+  });
+
+  // MODO TREINO ROBÔ LANÇADOR (CADÊNCIA EM TEMPO REAL)
+  document.getElementById('rb-freq').addEventListener('input', e => {
+    state.robot.freq = +e.target.value;
+    document.getElementById('rb-freq-lbl').textContent = `${state.robot.freq}/min`;
+    if (state.robot.active) state.robot.timer = Math.min(state.robot.timer, 60 / Math.max(15, state.robot.freq));
+  });
   document.getElementById('rb-spd').addEventListener('input', e => { state.robot.speedPct = +e.target.value; document.getElementById('rb-spd-lbl').textContent = `${state.robot.speedPct}%`; });
   document.getElementById('rb-spin').addEventListener('change', e => state.robot.spinType = e.target.value);
   document.getElementById('rb-dir').addEventListener('change', e => state.robot.dir = e.target.value);
@@ -4822,7 +5052,7 @@
 
   window.addEventListener('pointerdown', () => {
     Sound.init();
-    const inLobby = els.modalMenu.classList.contains('open') || els.modalChars.classList.contains('open') || els.modalRubs.classList.contains('open') || els.modalUlog.classList.contains('open');
+    const inLobby = els.modalMenu.classList.contains('open') || els.modalChars.classList.contains('open') || els.modalRubs.classList.contains('open') || els.modalUlog.classList.contains('open') || document.getElementById('modal-training').classList.contains('open');
     if (inLobby && Sound.bgmEnabled && !Sound.bgmPlaying) Sound.startLobbyMusic();
   }, { once: false });
 
@@ -4845,7 +5075,7 @@
       els.demoBadge.style.display = 'none';
       updateIntroCutscene(dt);
     } else {
-      const paused = els.modalMenu.classList.contains('open') || els.modalChars.classList.contains('open') || els.modalRubs.classList.contains('open') || els.modalUlog.classList.contains('open') || document.getElementById('modal-creator').classList.contains('open') || document.getElementById('modal-career').classList.contains('open') || els.modalTowel.classList.contains('open');
+      const paused = els.modalMenu.classList.contains('open') || els.modalChars.classList.contains('open') || els.modalRubs.classList.contains('open') || els.modalUlog.classList.contains('open') || document.getElementById('modal-creator').classList.contains('open') || document.getElementById('modal-career').classList.contains('open') || document.getElementById('modal-training').classList.contains('open') || els.modalTowel.classList.contains('open');
       if (!state.matchStarted && paused) {
         els.demoBadge.style.display = 'block';
         updateLobbyDemo(dt, now);
