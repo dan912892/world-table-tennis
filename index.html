@@ -1781,11 +1781,11 @@
     const sideOffset = (hitX * side >= 0 ? -0.22 : 0.22) * handed * side;
     return { x: clamp(hitX + sideOffset, -3.0, 3.0), z: hitZ };
   }
-
-  function solveCurvedBallistic(x0, y0, z0, xt, yt, zt, flightTime, ax, ay, minNetClearance = 0.055, aroundNet = false) {
+  function solveCurvedBallistic(x0, y0, z0, xt, yt, zt, flightTime, ax, ay, minNetClearance = 0.075, aroundNet = false) {
     let T = Math.max(0.16, flightTime);
     let vx0 = 0, vy0 = 0, vz0 = 0;
-    for (let iter = 0; iter < 5; iter++) {
+    const safeClearance = aroundNet ? minNetClearance : Math.max(0.068, minNetClearance);
+    for (let iter = 0; iter < 6; iter++) {
       vx0 = (xt - x0 - 0.5 * ax * T * T) / T;
       vz0 = (zt - z0) / T;
       vy0 = (yt - y0 - 0.5 * ay * T * T) / T;
@@ -1793,8 +1793,8 @@
         const tNet = -z0 / vz0;
         if (tNet > 0 && tNet < T) {
           const yNet = y0 + vy0 * tNet + 0.5 * ay * tNet * tNet;
-          const reqY = TABLE_H + NET_H + BALL_R + minNetClearance;
-          if (yNet < reqY) { T *= 1.12; continue; }
+          const reqY = TABLE_H + NET_H + BALL_R + safeClearance;
+          if (yNet < reqY) { T *= 1.13; continue; }
         }
       }
       break;
@@ -1802,7 +1802,7 @@
     return { vx0, vy0, vz0, ax, ay, T };
   }
 
-  function launchCurvedBall(x0, y0, z0, xt, zt, flightT, ax, ay, spinTop, spinSide, spinCork, minNetClearance = 0.055, restitution = 0.82, aroundNet = false) {
+  function launchCurvedBall(x0, y0, z0, xt, zt, flightT, ax, ay, spinTop, spinSide, spinCork, minNetClearance = 0.075, restitution = 0.82, aroundNet = false) {
     const yt = TABLE_H + BALL_R;
     const gMul = state.dev.gravMul || 1.0;
     const sMul = state.dev.spinMul || 1.0;
@@ -3399,11 +3399,12 @@
 
       let targetX = zPick.x, targetZ = zPick.z;
       if (!hitOk) {
-        if (spinMismatchError && spinMismatchError.includes('rede')) targetZ = -0.05;
-        else if (powerPct > 100 && zone !== 'red') {
+        if (powerPct > 100 && zone !== 'red') {
           if (Math.random() < 0.65) targetZ = -HALF_L - 0.16 - Math.random() * 0.24;
           else targetX = (Math.random() > 0.5 ? 1 : -1) * (HALF_W + 0.14);
-        } else targetX = (Math.random() > 0.5 ? 1 : -1) * 1.08;
+        } else {
+          targetX = (Math.random() > 0.5 ? 1 : -1) * (HALF_W + 0.22);
+        }
       }
 
       state.rallyCount++;
@@ -3416,8 +3417,7 @@
       b.lastShotName = shotName; b.lastAnimName = anim; b.lastPowerPct = Math.round(powerPct);
       state.ai.hasHit = false;
 
-      launchCurvedBall(b.x, Math.max(TABLE_H + 0.12, b.y), b.z, targetX, targetZ, flightT, ax, ay, sTop, sSide, sCork, targetZ === -0.05 ? -0.08 : netClear, rest, aroundNet);
-
+      launchCurvedBall(b.x, Math.max(TABLE_H + 0.12, b.y), b.z, targetX, targetZ, flightT, ax, ay, sTop, sSide, sCork, Math.max(0.068, netClear), rest, aroundNet);
       // Antecipação offline antes do adversário bater
       if (!state.online.active && !state.robot.active) {
         state.player.predReturnX = clamp(-targetX * 0.62 + (Math.random() - 0.5) * 0.25, -1.25, 1.25);
@@ -3933,8 +3933,10 @@
         if (!outsideNetPosts && b.y < TABLE_H + NET_H + BALL_R + 0.025 && Math.abs(b.x) <= HALF_W + 0.14) {
           state.netWobbleVel = Math.sign(b.vz) * 0.65;
           if (b.y < TABLE_H + NET_H + BALL_R) {
-            if (b.isServe || b.y > TABLE_H + NET_H - 0.05) {
-              b.y = Math.max(b.y, TABLE_H + NET_H + BALL_R + 0.015); b.vy = Math.max(b.vy, 1.0);
+            // Chance ultra-baixa (< 1%, apenas 0.7%) de parar na rede durante o rally; em 99.3% passa raspando na fita
+            if (b.isServe || Math.random() >= 0.007) {
+              b.y = Math.max(b.y, TABLE_H + NET_H + BALL_R + 0.015);
+              b.vy = Math.max(b.vy, 1.05);
             } else {
               const w = b.lastHitter === 'player' ? 'ai' : 'player';
               awardPoint(w, w === 'player' ? 'Bola adversária na rede' : 'Bola na rede'); return;
