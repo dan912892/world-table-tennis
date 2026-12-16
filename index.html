@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Tênis de Mesa 3D WTT Pro — Studio Edition</title>
+<title>Tênis de Mesa 3D WTT Pro — Studio 4K Edition</title>
 <style>
   :root {
     --bg: #050811;
@@ -26,12 +26,14 @@
 
   /* HUD SUPERIOR PROFISSIONAL (SEM EMOJIS) */
   #hud-top { position: absolute; top: 8px; left: 8px; right: 8px; display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; pointer-events: none; z-index: 20; }
+  .hud-left-col { display: flex; flex-direction: column; gap: 5px; pointer-events: none; align-items: flex-start; }
   .hud-grp { display: flex; gap: 5px; flex-wrap: wrap; pointer-events: auto; }
   .hud-btn { background: rgba(9, 15, 29, 0.92); border: 1px solid rgba(148, 163, 184, 0.28); color: var(--text); padding: 6px 10px; border-radius: 8px; font-size: 10px; font-weight: 800; letter-spacing: 0.4px; text-transform: uppercase; cursor: pointer; display: flex; align-items: center; gap: 4px; transition: transform 0.08s, border-color 0.15s; }
   .hud-btn:active { transform: scale(0.94); }
   .hud-btn:hover { border-color: var(--accent); }
   .hud-btn.dev { border-color: rgba(168, 85, 247, 0.65); color: #e9d5ff; }
   .hud-btn.online { border-color: rgba(34, 197, 94, 0.65); color: #bbf7d0; }
+  .hud-btn.hand-btn { border-color: rgba(251, 191, 36, 0.65); color: #fde68a; background: rgba(15, 23, 42, 0.94); }
 
   /* PLACAR WTT BROADCAST */
   #scoreboard { pointer-events: auto; background: linear-gradient(180deg, rgba(12, 20, 38, 0.96), rgba(6, 11, 22, 0.96)); border: 1px solid rgba(56, 189, 248, 0.4); border-radius: 10px; padding: 4px 12px; display: flex; align-items: center; gap: 12px; box-shadow: 0 6px 20px rgba(0,0,0,0.45); }
@@ -48,9 +50,9 @@
   .deuce-tag { font-size: 8px; font-weight: 900; background: var(--rose); color: #fff; padding: 1px 6px; border-radius: 4px; display: none; letter-spacing: 0.5px; }
   #ping-tag { font-size: 8px; font-weight: 900; color: #4ade80; display: none; }
 
-  /* INDICADOR TÁTICO COMPACTO CANTO SUPERIOR ESQUERDO (LEITURA DE SPIN + RECOMENDAÇÃO) */
-  #tactical-hud { position: absolute; top: 52px; left: 8px; pointer-events: none; z-index: 19; display: flex; flex-direction: column; gap: 4px; max-width: 215px; }
-  #spin-card { background: rgba(8, 14, 28, 0.88); border: 1px solid rgba(56, 189, 248, 0.36); border-left: 3px solid var(--accent); border-radius: 8px; padding: 5px 8px; display: flex; align-items: center; gap: 7px; opacity: 0.92; transition: border-color 0.15s, opacity 0.15s; }
+  /* INDICADOR TÁTICO COMPACTO CANTO SUPERIOR ESQUERDO (ABAIXO DO BOTAO MAO: DIR/ESQ) */
+  #tactical-hud { position: relative; pointer-events: none; z-index: 19; display: flex; flex-direction: column; gap: 4px; max-width: 225px; margin-top: 2px; }
+  #spin-card { background: rgba(8, 14, 28, 0.88); border: 1px solid rgba(56, 189, 248, 0.36); border-left: 3px solid var(--accent); border-radius: 8px; padding: 5px 8px; display: flex; align-items: center; gap: 7px; opacity: 0.94; transition: border-color 0.15s, opacity 0.15s; }
   #spin-ball-icon { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--accent); position: relative; flex-shrink: 0; }
   #spin-ball-icon::after { content: ''; position: absolute; inset: 2px; border-radius: 50%; border-top: 2px solid #fff; animation: spinRot 0.55s linear infinite; }
   @keyframes spinRot { to { transform: rotate(360deg); } }
@@ -58,8 +60,13 @@
   .spin-lbl-rec { font-size: 8.5px; font-weight: 700; color: #7dd3fc; line-height: 1.2; margin-top: 1px; }
 
   #mini-feed { display: flex; flex-direction: column; gap: 2px; }
-  .feed-item { background: rgba(8, 14, 26, 0.72); border-left: 2.5px solid var(--accent); padding: 2px 7px; border-radius: 5px; font-size: 9px; font-weight: 800; color: rgba(248, 250, 252, 0.92); transition: opacity 0.25s; }
+  .feed-item { background: rgba(8, 14, 26, 0.78); border-left: 2.5px solid var(--accent); padding: 2px 7px; border-radius: 5px; font-size: 9px; font-weight: 800; color: rgba(248, 250, 252, 0.94); transition: opacity 0.25s; }
   #adapt-badge { font-size: 8.5px; font-weight: 800; color: #d8b4fe; background: rgba(15, 23, 42, 0.84); border: 1px solid rgba(168, 85, 247, 0.45); padding: 2px 7px; border-radius: 5px; display: none; }
+
+  /* HUD ROBO LANÇADOR DE TREINO */
+  #robot-hud { position: absolute; top: 56px; right: 8px; z-index: 23; background: rgba(8, 14, 28, 0.94); border: 1px solid rgba(56, 189, 248, 0.5); border-radius: 10px; padding: 8px 10px; width: 215px; display: none; flex-direction: column; gap: 6px; font-size: 10px; }
+  #robot-hud.show { display: flex; }
+  .rb-title { font-size: 9.5px; font-weight: 900; color: var(--accent); letter-spacing: 0.6px; text-transform: uppercase; display: flex; justify-content: space-between; align-items: center; }
 
   /* CUTSCENES, REPLAY & MENSAGENS TÁTICAS ONLINE */
   #intro-bar { position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%); z-index: 45; display: none; align-items: center; gap: 12px; background: rgba(6, 11, 22, 0.94); border: 1px solid rgba(56, 189, 248, 0.55); padding: 8px 16px; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.7); }
@@ -218,12 +225,29 @@
   <canvas id="c2d"></canvas>
   <div id="lobby-demo-badge">ARENA WTT AO VIVO — AQUECIMENTO EM TEMPO REAL</div>
 
-  <!-- HUD TOPO (SEM EMOJIS) -->
+  <!-- HUD TOPO (SEM EMOJIS + BOTAO MAO: DIR/ESQ ABAIXO DE CAM) -->
   <div id="hud-top">
-    <div class="hud-grp">
-      <button class="hud-btn" id="btn-menu">MENU</button>
-      <button class="hud-btn" id="btn-cam">CAM</button>
-      <button class="hud-btn" id="btn-fs">TELA CHEIA</button>
+    <div class="hud-left-col">
+      <div class="hud-grp">
+        <button class="hud-btn" id="btn-menu">MENU</button>
+        <button class="hud-btn" id="btn-cam">CAM</button>
+        <button class="hud-btn" id="btn-fs">TELA CHEIA</button>
+      </div>
+      <div class="hud-grp">
+        <button class="hud-btn hand-btn" id="btn-hand-toggle">MAO: DIR</button>
+      </div>
+      <!-- INDICADOR TÁTICO COMPACTO SUPERIOR ESQUERDO (POSICIONADO ABAIXO DE MAO: DIR/ESQ) -->
+      <div id="tactical-hud">
+        <div id="spin-card">
+          <div id="spin-ball-icon"></div>
+          <div>
+            <div class="spin-lbl-top" id="spin-main">AGUARDANDO SAQUE</div>
+            <div class="spin-lbl-rec" id="spin-tip">Pronto para iniciar o ponto</div>
+          </div>
+        </div>
+        <div id="adapt-badge">IA ADAPTATIVA: ANALISANDO</div>
+        <div id="mini-feed"></div>
+      </div>
     </div>
 
     <div id="scoreboard">
@@ -253,17 +277,38 @@
     </div>
   </div>
 
-  <!-- INDICADOR TÁTICO SUPERIOR ESQUERDO (LEITURA DE EFEITO + RECOMENDAÇÃO DE GOLPE) -->
-  <div id="tactical-hud">
-    <div id="spin-card">
-      <div id="spin-ball-icon"></div>
-      <div>
-        <div class="spin-lbl-top" id="spin-main">AGUARDANDO SAQUE</div>
-        <div class="spin-lbl-rec" id="spin-tip">Pronto para iniciar o ponto</div>
-      </div>
+  <!-- HUD ROBÔ LANÇADOR (MODO TREINO) -->
+  <div id="robot-hud">
+    <div class="rb-title"><span>ROBO LANCADOR WTT</span><button class="x-btn" id="btn-stop-robot" style="width:20px;height:20px;font-size:10px;">X</button></div>
+    <div>
+      <div class="sec-lbl">Efeito da Bola</div>
+      <select id="rb-spin" style="padding:4px 6px;font-size:10px;margin-top:2px;">
+        <option value="topspin">Topspin Pesado</option>
+        <option value="backspin">Backspin (Corte)</option>
+        <option value="sidespin_l">Sidespin Esquerda</option>
+        <option value="sidespin_r">Sidespin Direita</option>
+        <option value="dead">Bola Morta (Sem Spin)</option>
+        <option value="mixed">Misto Aleatorio</option>
+      </select>
     </div>
-    <div id="adapt-badge">IA ADAPTATIVA: ANALISANDO</div>
-    <div id="mini-feed"></div>
+    <div>
+      <div class="sec-lbl">Direcao na Mesa</div>
+      <select id="rb-dir" style="padding:4px 6px;font-size:10px;margin-top:2px;">
+        <option value="alt">Alternado (FH / BH)</option>
+        <option value="fh">Forehand (Direita)</option>
+        <option value="bh">Backhand (Esquerda)</option>
+        <option value="mid">Meio da Mesa</option>
+        <option value="rand">Aleatorio Total</option>
+      </select>
+    </div>
+    <div class="prop-row">
+      <label><span>Cadencia</span><span id="rb-freq-lbl">45 bolas/min</span></label>
+      <input type="range" id="rb-freq" min="20" max="90" step="5" value="45">
+    </div>
+    <div class="prop-row">
+      <label><span>Velocidade</span><span id="rb-spd-lbl">100%</span></label>
+      <input type="range" id="rb-spd" min="65" max="145" step="5" value="100">
+    </div>
   </div>
 
   <!-- BARRA DE CUTSCENE DE INTRODUÇÃO AO ABRIR O APLICATIVO -->
@@ -361,7 +406,7 @@
     </div>
   </div>
 
-  <!-- MODAL: ESCOLHER SAQUE -->
+  <!-- MODAL: ESCOLHER SAQUE (+5 NOVOS SAQUES, SAQUE OCULTO & SAQUE COM FINTA) -->
   <div class="modal" id="modal-serve">
     <div class="card" style="max-width:650px;">
       <div class="card-hd">
@@ -380,10 +425,49 @@
             <button class="pill" data-t="long_r">Longo Dir</button>
           </div>
         </div>
+        <div class="grid-2">
+          <label class="dev-chk">
+            <span>Saque Oculto (Disfarca Efeito)</span>
+            <input type="checkbox" id="srv-hidden">
+          </label>
+          <label class="dev-chk">
+            <span>Saque com Finta (Engana Leitura)</span>
+            <input type="checkbox" id="srv-feint">
+          </label>
+        </div>
         <div>
-          <div class="sec-lbl">2. Selecione a Técnica de Saque (12 Saques Reais)</div>
+          <div class="sec-lbl">2. Selecione a Técnica de Saque (17 Saques Reais)</div>
           <div class="srv-grid" id="srv-grid" style="margin-top:5px;"></div>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: PAUSA DA TOALHA (A CADA 6 PONTOS) + DESGASTE E BOOSTER -->
+  <div class="modal" id="modal-towel">
+    <div class="card" style="max-width:460px;">
+      <div class="card-hd">
+        <h2 style="color:var(--gold);">PAUSA DE TOALHA WTT (6 PONTOS)</h2>
+        <button class="x-btn" id="close-towel">X</button>
+      </div>
+      <div class="card-bd">
+        <p style="font-size:11px;color:#cbd5e1;line-height:1.4;">Intervalo oficial a cada 6 pontos somados no set. Aproveite para secar o suor, verificar o desgaste das borrachas e aplicar Booster.</p>
+        <div class="prop-box">
+          <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:800;">
+            <span>Integridade Borracha FH:</span>
+            <span id="tw-wear-fh" style="color:var(--green);">100%</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:800;">
+            <span>Integridade Borracha BH:</span>
+            <span id="tw-wear-bh" style="color:var(--green);">100%</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:800;color:var(--accent);">
+            <span>Status Booster Ativo:</span>
+            <span id="tw-booster-st">Inativo</span>
+          </div>
+        </div>
+        <button class="pri-btn green" id="btn-apply-booster">APLICAR BOOSTER (+15% SPIN/VEL & RESTAURA BORRACHA)</button>
+        <button class="pri-btn" id="btn-resume-towel">VOLTAR PARA A MESA</button>
       </div>
     </div>
   </div>
@@ -400,6 +484,15 @@
       </div>
       <div class="card-bd">
         <div class="menu-section">
+          <div class="sec-lbl">Modo de Jogo</div>
+          <div class="grid-3">
+            <button class="pill active" id="mode-match-btn">Partida Rapida</button>
+            <button class="pill" id="open-career">Carreira WTT</button>
+            <button class="pill" id="start-robot-btn">Treino Robo</button>
+          </div>
+        </div>
+
+        <div class="menu-section">
           <div class="sec-lbl">Formato da Partida (Sets de 11 Pontos + Vai-a-Dois)</div>
           <div class="pill-row" id="fmt-pills">
             <button class="pill" data-s="1">1 Set</button>
@@ -414,20 +507,26 @@
         <div class="menu-section">
           <div class="sec-lbl">Modo de Oponente</div>
           <div class="pill-row" id="opp-mode-pills">
-            <button class="pill active" data-om="pure_ai">Modo IA Pura (Nível Técnico)</button>
+            <button class="pill active" data-om="pure_ai">Modo IA Pura (Nivel Tecnico)</button>
             <button class="pill" data-om="athlete">Modo Contra Atleta (Estilo Real)</button>
           </div>
           <div class="grid-2" style="margin-top:4px;">
             <div>
-              <div class="sec-lbl">Nível / Dificuldade da IA (13 Níveis)</div>
+              <div class="sec-lbl">Nivel / Dificuldade da IA (13 Niveis)</div>
               <select id="menu-diff" style="margin-top:3px;"></select>
             </div>
             <div id="opp-athlete-box" style="display:none;">
-              <div class="sec-lbl">Atleta Adversário (27 Atletas)</div>
+              <div class="sec-lbl">Atleta Adversario (28 Atletas)</div>
               <select id="menu-opp-char" style="margin-top:3px;"></select>
             </div>
           </div>
           <div id="menu-diff-desc" style="font-size:10px;color:var(--muted);line-height:1.3;"></div>
+        </div>
+
+        <!-- ARENA CUSTOMIZAVEL (10 ARENAS) -->
+        <div class="menu-section">
+          <div class="sec-lbl">Arena Oficial WTT (10 Arenas Tematicas)</div>
+          <select id="menu-arena"></select>
         </div>
 
         <div class="menu-section">
@@ -435,14 +534,14 @@
             <div>
               <div class="sec-lbl">Sistema de Controle</div>
               <div class="pill-row" id="ctrl-pills" style="margin-top:4px;">
-                <button class="pill active" data-c="analog">Analógico Duplo</button>
-                <button class="pill" data-c="buttons">Botões Pro</button>
+                <button class="pill active" data-c="analog">Analogico Duplo</button>
+                <button class="pill" data-c="buttons">Botoes Pro</button>
               </div>
             </div>
             <div>
               <div class="sec-lbl">Empunhadura</div>
               <div class="pill-row" id="grip-pills" style="margin-top:4px;">
-                <button class="pill active" data-g="shakehand">Clássica</button>
+                <button class="pill active" data-g="shakehand">Classica</button>
                 <button class="pill" data-g="penhold">Caneta</button>
                 <button class="pill" data-g="rpb">Classineta</button>
               </div>
@@ -450,34 +549,39 @@
           </div>
 
           <div style="margin-top:4px;">
-            <div class="sec-lbl">Velocidade de Carga do Botão (0% a 500%+ Força)</div>
+            <div class="sec-lbl">Velocidade de Carga do Botao (0% a 500%+ Forca)</div>
             <div class="pill-row" id="charge-pills" style="margin-top:4px;">
               <button class="pill" data-ms="140">Ultra (0.14s)</button>
-              <button class="pill active" data-ms="250">Rápido (0.25s)</button>
-              <button class="pill" data-ms="450">Médio (0.45s)</button>
-              <button class="pill" data-ms="750">Clássico (0.75s)</button>
+              <button class="pill active" data-ms="250">Rapido (0.25s)</button>
+              <button class="pill" data-ms="450">Medio (0.45s)</button>
+              <button class="pill" data-ms="750">Classico (0.75s)</button>
             </div>
           </div>
         </div>
 
         <div class="menu-section">
           <label class="dev-chk">
-            <span>Linha de Trajetória, Curva e Quique (120 Zonas)</span>
+            <span>Narracao de Arbitro & Audio Dinamico de Ginasio</span>
+            <input type="checkbox" id="menu-narrator" checked>
+          </label>
+          <label class="dev-chk">
+            <span>Linha de Trajetoria, Curva e Quique (120 Zonas)</span>
             <input type="checkbox" id="menu-traj" checked>
           </label>
           <label class="dev-chk">
-            <span>Atleta Transparente na Partida (Visão Livre da Mesa)</span>
+            <span>Atleta Transparente na Partida (Visao Livre da Mesa)</span>
             <input type="checkbox" id="menu-ghost">
           </label>
           <label class="dev-chk">
-            <span>Trilha Sonora Eletrônica no Lobby</span>
+            <span>Trilha Sonora Eletronica no Lobby</span>
             <input type="checkbox" id="menu-bgm" checked>
           </label>
         </div>
 
-        <div class="grid-2">
-          <button class="pill" id="open-chars">Atletas & Corpo (27)</button>
-          <button class="pill" id="open-rubbers">Borrachas & Madeiras</button>
+        <div class="grid-3">
+          <button class="pill" id="open-creator" style="border-color:var(--gold);color:#fef08a;">Criar Atleta</button>
+          <button class="pill" id="open-chars">Atletas (28)</button>
+          <button class="pill" id="open-rubbers">Raquetes</button>
         </div>
 
         <button class="pri-btn" id="btn-start">INICIAR PARTIDA</button>
@@ -485,10 +589,123 @@
     </div>
   </div>
 
+  <!-- MODAL: CRIADOR COMPLETO DE PERSONAGEM (+32 CORTES DE CABELO, ATRIBUTOS & ROUPAS) -->
+  <div class="modal" id="modal-creator">
+    <div class="card" style="max-width:620px;">
+      <div class="card-hd"><h2 style="color:var(--gold);">CRIAR MEU ATLETA PRO</h2><button class="x-btn" id="close-creator">X</button></div>
+      <div class="card-bd">
+        <div class="prop-box">
+          <div class="grid-2">
+            <div>
+              <div class="sec-lbl">Nome do Atleta</div>
+              <input type="text" id="cr-name" maxlength="20" value="Meu Atleta Pro" style="margin-top:3px;">
+            </div>
+            <div>
+              <div class="sec-lbl">Mao Dominante</div>
+              <div class="pill-row" id="cr-hand-pills" style="margin-top:3px;">
+                <button class="pill active" data-h="right">Mao Direita</button>
+                <button class="pill" data-h="left">Mao Esquerda</button>
+              </div>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div>
+              <div class="sec-lbl">Empunhadura Preferida</div>
+              <select id="cr-grip" style="margin-top:3px;">
+                <option value="shakehand">Classica (Shakehand)</option>
+                <option value="penhold">Caneta (Penhold)</option>
+                <option value="rpb">Classineta (RPB)</option>
+              </select>
+            </div>
+            <div>
+              <div class="sec-lbl">Corte de Cabelo (32 Estilos)</div>
+              <select id="cr-hair-style" style="margin-top:3px;"></select>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div>
+              <div class="sec-lbl">Cor do Cabelo</div>
+              <div class="swatch-row" id="cr-sw-hair" style="margin-top:4px;"></div>
+            </div>
+            <div>
+              <div class="sec-lbl">Tom de Pele</div>
+              <div class="swatch-row" id="cr-sw-skin" style="margin-top:4px;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="prop-box">
+          <div class="sec-lbl">Uniforme & Calcado</div>
+          <div class="grid-2">
+            <div>
+              <div class="sec-lbl">Modelo da Camisa</div>
+              <div class="pill-row" id="cr-sleeve-pills" style="margin-top:3px;">
+                <button class="pill active" data-sl="sleeved">Com Manga</button>
+                <button class="pill" data-sl="sleeveless">Sem Manga (Regata)</button>
+              </div>
+            </div>
+            <div>
+              <div class="sec-lbl">Cor da Camisa</div>
+              <div class="swatch-row" id="cr-sw-shirt" style="margin-top:4px;"></div>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div>
+              <div class="sec-lbl">Cor do Short</div>
+              <div class="swatch-row" id="cr-sw-short" style="margin-top:4px;"></div>
+            </div>
+            <div>
+              <div class="sec-lbl">Cor do Tenis (10 Cores)</div>
+              <div class="swatch-row" id="cr-sw-shoe" style="margin-top:4px;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="prop-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="sec-lbl" style="color:var(--accent);">Distribuicao de Atributos Tecnicos</span>
+            <span id="cr-pts-rem" style="font-size:10px;font-weight:900;color:var(--gold);">Pontos Livres: 20</span>
+          </div>
+          <div class="grid-2">
+            <div class="prop-row"><label><span>Forca (Potencia)</span><span id="cr-v-forca">80</span></label><input type="range" class="cr-stat" data-k="forca" min="60" max="99" value="80"></div>
+            <div class="prop-row"><label><span>Velocidade (Bola)</span><span id="cr-v-vel">80</span></label><input type="range" class="cr-stat" data-k="vel" min="60" max="99" value="80"></div>
+            <div class="prop-row"><label><span>Agilidade (Footwork)</span><span id="cr-v-agi">80</span></label><input type="range" class="cr-stat" data-k="agi" min="60" max="99" value="80"></div>
+            <div class="prop-row"><label><span>Efeito (Spin)</span><span id="cr-v-spin">80</span></label><input type="range" class="cr-stat" data-k="spin" min="60" max="99" value="80"></div>
+            <div class="prop-row"><label><span>Controle (Precisao)</span><span id="cr-v-ctl">80</span></label><input type="range" class="cr-stat" data-k="ctl" min="60" max="99" value="80"></div>
+            <div class="prop-row"><label><span>Reflexo (Bloqueio/Flick)</span><span id="cr-v-ref">80</span></label><input type="range" class="cr-stat" data-k="ref" min="60" max="99" value="80"></div>
+          </div>
+        </div>
+
+        <button class="pri-btn green" id="btn-save-custom-char">SALVAR E EQUIPAR MEU ATLETA</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: MODO CARREIRA WTT (TUDO DESBLOQUEADO) -->
+  <div class="modal" id="modal-career">
+    <div class="card" style="max-width:560px;">
+      <div class="card-hd"><h2 style="color:var(--gold);">CIRCUITO MUNDIAL CARREIRA WTT</h2><button class="x-btn" id="close-career">X</button></div>
+      <div class="card-bd">
+        <div class="prop-box" style="flex-direction:row;justify-content:space-between;align-items:center;">
+          <div>
+            <div style="font-size:10px;color:var(--muted);font-weight:800;">RANKING MUNDIAL ATUAL</div>
+            <div id="car-rank" style="font-size:22px;font-weight:900;color:var(--gold);">#120 WTT</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:10px;color:var(--muted);font-weight:800;">TITULOS CONQUISTADOS</div>
+            <div id="car-titles" style="font-size:16px;font-weight:900;color:var(--accent);">0 Trofeus</div>
+          </div>
+        </div>
+        <div style="font-size:10px;color:#86efac;font-weight:800;">Todas as 24 madeiras, 24 borrachas, 10 arenas e customizacoes estao 100% desbloqueadas!</div>
+        <div id="career-list" style="display:flex;flex-direction:column;gap:7px;"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL: PERSONAGENS & PERSONALIZAÇÃO CORPORAL -->
   <div class="modal" id="modal-chars">
     <div class="card">
-      <div class="card-hd"><h2>ATLETAS, SKIN REAL & PROPORÇÕES (27)</h2><button class="x-btn" id="close-chars">X</button></div>
+      <div class="card-hd"><h2>ATLETAS, SKIN REAL & PROPORÇÕES (28)</h2><button class="x-btn" id="close-chars">X</button></div>
       <div class="card-bd">
         <div class="prop-box">
           <div style="font-size:10.5px;font-weight:900;color:var(--accent);text-transform:uppercase;">Personalização Corporal do Seu Atleta</div>
@@ -616,36 +833,35 @@
   <div class="modal" id="modal-ulog">
     <div class="card" style="max-width:540px;">
       <div class="card-hd">
-        <h2 style="color:var(--gold);">STUDIO UPDATE — RELATÓRIO TÉCNICO</h2>
+        <h2 style="color:var(--gold);">STUDIO 4K UPDATE — NOVIDADES</h2>
         <button class="x-btn" id="close-ulog">X</button>
       </div>
       <div class="card-bd">
         <div class="ulog-sec">
-          <h4>1. Gráficos 3D Orgânicos, Arena WTT, Telão Ao Vivo & Cutscene</h4>
+          <h4>1. Correcao do Saque, Troca de Mao no HUD & Visual 4K</h4>
           <ul>
-            <li>Modelagem articulada com cabeça esculpida, tronco anatômico, cotovelos, mãos com 5 dedos, joelhos e tênis esportivos.</li>
-            <li>Arena WTT com piso Taraflex texturizado, holofotes volumétricos, arquibancadas com espectadores, barreiras LED e <strong>Telão 3D ao vivo</strong> exibindo o placar e velocidade em tempo real.</li>
-            <li>Cutscene cinematográfica de abertura apresentando o ginásio antes do menu.</li>
+            <li>Raquete corrigida na cutscene de saque: agora empunhada firmemente com impacto real na bola.</li>
+            <li>Novo botao <strong>MAO: DIR / MAO: ESQ</strong> logo abaixo de <strong>CAM</strong> para alternar mao dominante ao vivo.</li>
+            <li>Renderizacao Ultra HD 4K com sombras suaves, raquetes detalhadas com fita de borda e bola 3 estrelas realista.</li>
           </ul>
         </div>
         <div class="ulog-sec">
-          <h4>2. Física de Spin Realista, Sistema "Cozinhar" & Indicador Tático</h4>
+          <h4>2. Criador de Atleta (+32 Cortes de Cabelo) & 10 Arenas</h4>
           <ul>
-            <li>Bola 3★ com giro visível em tempo real e física fiel de devolução: Smash direto contra backspin pesado puxa a bola na rede se não houver compensação.</li>
-            <li>Novo comando <strong>COZINHAR</strong> (botões e analógico) para amortecer e neutralizar saques com muito efeito.</li>
-            <li>Indicador tático superior esquerdo exibindo o spin atual e o golpe recomendado.</li>
+            <li>Crie seu atleta com Nome, Forca, Velocidade, Agilidade, Spin, Controle, Reflexo, camisa com ou sem manga, short, 10 cores de tenis e <strong>32 cortes de cabelo</strong> (Mullet, Degrade, Social, Moicano, Undercut, Topknot, Afro, Dreadlocks, Wolf Cut, etc.).</li>
+            <li>10 Arenas tematicas jogaveis + Narracao de Arbitro e acustica dinamica de ginasio.</li>
           </ul>
         </div>
         <div class="ulog-sec">
-          <h4>3. Controles Profissionais, +100 Animações & 27 Atletas</h4>
+          <h4>3. +5 Saques, Saque Oculto/Finta, Toalha/Booster, Robo & Carreira</h4>
           <ul>
-            <li>Visual limpo sem emojis, com <strong>Curva Esq / Snake Esq</strong> na esquerda e <strong>Curva Dir / Snake Dir</strong> na direita.</li>
-            <li>Footwork natural sem teleporte + mais de 100 variações de animação e finta dedicada para o Snake.</li>
-            <li>Dois modos de oponente (<strong>Modo IA Pura</strong> vs <strong>Modo Contra Atleta</strong>) e <strong>+10 novos atletas</strong> (Sun Yingsha, Wang Manyu, Chen Meng, Mima Ito, Hina Hayata, Bruna Takahashi, Darko Jorgić, Patrick Franziska, Dang Qiu e Jang Woojin).</li>
+            <li>17 saques reais + opcoes de <strong>Saque Oculto</strong> e <strong>Saque com Finta</strong>.</li>
+            <li>Pausa de <strong>Toalha a cada 6 pontos</strong> com desgaste de borracha e aplicacao de <strong>Booster</strong>, mais Efeito Magnus no Topspin e Bola na Quina rara.</li>
+            <li>Novos modos: <strong>Treino com Robo Lancador</strong> e <strong>Circuito Carreira WTT</strong> (tudo desbloqueado).</li>
           </ul>
         </div>
         <div class="grid-2" style="margin-top:4px;">
-          <button class="pill" id="btn-ulog-never" style="border-color:var(--rose);color:#fda4af;">Não mostrar novamente</button>
+          <button class="pill" id="btn-ulog-never" style="border-color:var(--rose);color:#fda4af;">Nao mostrar novamente</button>
           <button class="pri-btn" id="btn-ulog-ok" style="padding:9px;">Continuar</button>
         </div>
       </div>
@@ -759,7 +975,7 @@
   'use strict';
 
   /* =========================================================================
-     1. CONSTANTES, GRADE DE 120 ZONAS DE QUIQUE (10x12) E BANCO DE DADOS (27 ATLETAS)
+     1. CONSTANTES, GRADE DE 120 ZONAS DE QUIQUE (10x12) E BANCO DE DADOS
      ========================================================================= */
   const TABLE_H = 0.76, HALF_W = 0.7625, HALF_L = 1.37, NET_H = 0.1525, BALL_R = 0.036, GRAVITY = 9.81;
   const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
@@ -813,8 +1029,23 @@
     { id: 'adaptive', lvl: 6, name: '13. IA Adaptativa',       short: 'ADAPTATIVA', ballSpeed: 1.12, footSpd: 16.5, minRally: 40, spinRead: 0.975,serveRead: 0.997, errBase: 0.006, attackProb: 0.96, powerProb: 0.84, snakeProb: 0.48, flickProb: 0.96, smartAim: 0.93, desc: 'Aprende seu lado mais fraco e seus padrões táticos em tempo real.' }
   ];
 
-  // 27 ATLETAS JOGÁVEIS (17 ANTERIORES + 10 NOVOS)
+  // 27 ATLETAS JOGÁVEIS + SLOT ATLETA CUSTOMIZADO (28 TOTAL)
   const CHARACTERS = [
+    {
+      id: 'custom_pro', name: 'Meu Atleta Pro', shirt: 0x0284c7, shortCol: 0x0f172a, shoeCol: 0xf8fafc, skin: 0xe0ac69, hair: 0x111827,
+      hairStyle: 'fade', sleeveless: false, isCustomSlot: true,
+      stats: { forca: 84, vel: 84, agi: 84, spin: 84, ctl: 84, ref: 84 },
+      heightM: 1.78, headScale: 1.00, bodyScale: 1.00, armScale: 1.00,
+      bladeId: 'viscaria', fhRubId: 'dignics09', bhRubId: 'dignics05', fhCol: '#e11d48', bhCol: '#111827',
+      grip: 'shakehand', lefty: false, hex: false, fhBuff: 1.44, bhBuff: 1.44, thirdBall: 1.50, antiChop: true, orangeBuff: 0.36, perfBuff: 1.26, style: 'power',
+      desc: 'Atleta personalizado! Atributos, corte de cabelo, uniforme e mao configuraveis no Criador.',
+      sig: {
+        name: 'Assinatura Personalizada Pro',
+        howTo: 'Carrega em 5 ralis/saques. Toque em [ASSINATURA] durante o ponto para disparar.',
+        varA: { name: 'Var A: Ataque Total Pro', desc: 'Topspin de alta rotacao e velocidade maxima na diagonal.' },
+        varB: { name: 'Var B: Precisao Cirurgica', desc: 'Colocacao rapida na linha paralela com controle absoluto.' }
+      }
+    },
     {
       id: 'malong', name: 'Ma Long', shirt: 0xdc2626, skin: 0xf1c27d, hair: 0x111827,
       heightM: 1.75, headScale: 1.00, bodyScale: 1.00, armScale: 1.00,
@@ -1036,7 +1267,6 @@
         varB: { name: 'Var B: Corte Fantasma Curto', desc: 'Bola curtíssima com backspin intenso perto da rede.' }
       }
     },
-    // +10 NOVOS PERSONAGENS JOGÁVEIS
     {
       id: 'sunyingsha', name: 'Sun Yingsha', shirt: 0xe11d48, skin: 0xf1c27d, hair: 0x111827,
       heightM: 1.62, headScale: 1.02, bodyScale: 0.96, armScale: 0.96,
@@ -1225,7 +1455,7 @@
     { id: 'fastarc_g1',  name: 'Nittaku Fastarc G-1',       stamp: 'FASTARC G-1',      spd: 93, spn: 96, ctl: 93, type: 'smooth', banned: false, desc: 'Consistência japonesa com pegada firme na bola.' }
   ];
 
-  // 12 SAQUES REAIS COM CURVA FISICAMENTE PLAUSÍVEL E HUMANAMENTE DEFENSÁVEL
+  // 17 SAQUES REAIS (+5 NOVOS TÉCNICOS)
   const SERVES = [
     { id: 'pendulum',    name: 'Saque do Pêndulo',      tag: 'Back + Side Esq',  desc: 'Clássico de torneio com curva elegante para a esquerda.', ax: -2.4, ay: -8.5, sTop: -22, sSide: -26, sCork: 10, tFlight: 0.57, highToss: false },
     { id: 'rev_pend',    name: 'Pêndulo Inverso',       tag: 'Back + Side Dir',  desc: 'Curva limpa para a direita enganando a recepção.',        ax: 2.5,  ay: -8.6, sTop: -20, sSide: 28,  sCork: -10,tFlight: 0.57, highToss: false },
@@ -1238,11 +1468,80 @@
     { id: 'high_toss',   name: 'High Toss (Alto)',      tag: 'Lançamento 3m',    desc: 'Lançamento altíssimo gerando efeito consistente.',        ax: -2.2, ay: -8.2, sTop: -26, sSide: -22, sCork: 10, tFlight: 0.56, highToss: true },
     { id: 'sidespin_p',  name: 'Sidespin Puro',         tag: 'Curva Lateral',    desc: 'Curva lateral limpa e defensável.',                       ax: 2.8,  ay: -9.8, sTop: 4,   sSide: 30,  sCork: 14, tFlight: 0.55, highToss: false },
     { id: 'lollipop',    name: 'Saque Lollipop',        tag: 'Alto + Surpresa',  desc: 'Arco alto enganoso com efeito lateral na queda.',         ax: -2.3, ay: -8.6, sTop: -16, sSide: -24, sCork: 10, tFlight: 0.66, highToss: false },
-    { id: 'submarine',   name: 'Saque Submarino',       tag: 'Baixo + Backspin', desc: 'Corte rasante rente à rede com backspin firme.',          ax: -1.5, ay: -8.0, sTop: -28, sSide: -16, sCork: 8,  tFlight: 0.58, highToss: false }
+    { id: 'submarine',   name: 'Saque Submarino',       tag: 'Baixo + Backspin', desc: 'Corte rasante rente à rede com backspin firme.',          ax: -1.5, ay: -8.0, sTop: -28, sSide: -16, sCork: 8,  tFlight: 0.58, highToss: false },
+    { id: 'kenta_squat', name: 'Saque Kenta Agachado',  tag: 'Agachado + Curva', desc: 'Postura baixa estilo Kenta Matsudaira com quebra lateral.',ax: -2.6, ay: -8.8, sTop: -24, sSide: -28, sCork: 14, tFlight: 0.56, highToss: false },
+    { id: 'malin_ghost', name: 'Ma Lin Ghost Duplo',    tag: 'Backspin Maximo',  desc: 'Corte baixissimo que volta em direcao a rede apos quicar.',ax: 0.2,  ay: -7.6, sTop: -36, sSide: 8,   sCork: 0,  tFlight: 0.63, highToss: false },
+    { id: 'rev_short',   name: 'Pendulo Inverso Curto', tag: 'Curto + Side Dir', desc: 'Dois quiques na mesa adversaria com fuga para a direita.', ax: 2.3,  ay: -8.3, sTop: -18, sSide: 26,  sCork: -12,tFlight: 0.59, highToss: false },
+    { id: 'body_punch',  name: 'Saque Punch no Corpo',  tag: 'Rapido no Cotovelo',desc:'Saque veloz direcionado ao quadril/cotovelo do rival.',    ax: -0.6, ay: -11.8,sTop: 20,  sSide: -10, sCork: 6,  tFlight: 0.45, highToss: false, forceLong: true },
+    { id: 'corkscrew',   name: 'Saque Parafuso (Cork)', tag: 'Rotacao Espiral',  desc: 'Eixo de giro inclinado que salta lateralmente no quique.', ax: 2.7,  ay: -9.4, sTop: 12,  sSide: 28,  sCork: 26, tFlight: 0.54, highToss: false }
+  ];
+
+  // 32 CORTES DE CABELO DISTINTOS
+  const HAIR_STYLES = [
+    { id: 'fade',        name: 'Degrade (Mid Fade)' },
+    { id: 'high_fade',   name: 'Degrade Alto (High Fade)' },
+    { id: 'taper_fade',  name: 'Taper Fade Americano' },
+    { id: 'mullet',      name: 'Mullet Moderno' },
+    { id: 'social',      name: 'Social Classico' },
+    { id: 'mohawk',      name: 'Moicano Estilizado' },
+    { id: 'faux_hawk',   name: 'Faux Hawk' },
+    { id: 'undercut',    name: 'Undercut Lateral' },
+    { id: 'topknot',     name: 'Topknot (Coque Samurai)' },
+    { id: 'man_bun',     name: 'Man Bun Alto' },
+    { id: 'fringe',      name: 'Franja Texturizada (Fringe)' },
+    { id: 'curtain',     name: 'Curtain Hair (Repartido Meio)' },
+    { id: 'buzzcut',     name: 'Buzzcut (Raspado Militar)' },
+    { id: 'crew_cut',    name: 'Crew Cut Esportivo' },
+    { id: 'surfer',      name: 'Surfista Medio Repicado' },
+    { id: 'wolf_cut',    name: 'Wolf Cut Moderno' },
+    { id: 'shaggy',      name: 'Shaggy em Camadas' },
+    { id: 'afro',        name: 'Afro Volumoso' },
+    { id: 'flat_top',    name: 'Flat Top (Caixa Alta)' },
+    { id: 'dreadlocks',  name: 'Dreadlocks Medios' },
+    { id: 'braids',      name: 'Trancas Nago / Box Braids' },
+    { id: 'caesar',      name: 'Corte Caesar' },
+    { id: 'pompadour',   name: 'Pompadour Classico' },
+    { id: 'quiff',       name: 'Quiff Moderno' },
+    { id: 'slick_back',  name: 'Slick Back (Penteado Tras)' },
+    { id: 'side_part',   name: 'Side Part Executivo' },
+    { id: 'bowl_cut',    name: 'Bowl Cut (Tigela)' },
+    { id: 'spiky',       name: 'Spiky (Arrepiado)' },
+    { id: 'ponytail',    name: 'Rabo de Cavalo' },
+    { id: 'bob_chanel',  name: 'Chanel Medio' },
+    { id: 'long_straight',name:'Longo Liso' },
+    { id: 'long_wavy',   name: 'Longo Ondulado' }
+  ];
+
+  // 10 ARENAS TEMÁTICAS JOGÁVEIS
+  const ARENAS = [
+    { id: 'wtt_smash',   name: '1. WTT Grand Smash Arena',     bg: 0x04070f, floor: '#4c162b', bar1: '#0284c7', bar2: '#f43f5e', spot1: 0x38bdf8, spot2: 0xf43f5e, banner: 'WTT GRAND SMASH ARENA  ·  OFFICIAL COURT  ·' },
+    { id: 'wtt_neon',    name: '2. WTT Champions Noturno Neon',bg: 0x03030c, floor: '#181038', bar1: '#9333ea', bar2: '#06b6d4', spot1: 0xc084fc, spot2: 0x22d3ee, banner: 'WTT CHAMPIONS NIGHT  ·  NEON EDITION  ·' },
+    { id: 'olympic',     name: '3. Ginasio Olimpico Oficial',  bg: 0x06101e, floor: '#1e3a8a', bar1: '#eab308', bar2: '#2563eb', spot1: 0xfef08a, spot2: 0x60a5fa, banner: 'OLYMPIC GAMES TABLE TENNIS ARENA  ·  FINAL  ·' },
+    { id: 'training_pro',name: '4. Centro de Treinamento Pro', bg: 0x0d131f, floor: '#065f46', bar1: '#10b981', bar2: '#334155', spot1: 0xffffff, spot2: 0xa7f3d0, banner: 'NATIONAL HIGH PERFORMANCE TRAINING CENTER  ·' },
+    { id: 'school_gym',  name: '5. Ginasio Escolar Clasico',   bg: 0x16120e, floor: '#92400e', bar1: '#16a34a', bar2: '#eab308', spot1: 0xfef3c7, spot2: 0xfde68a, banner: 'INTERSCHOOL CHAMPIONSHIP  ·  GYMNASIUM  ·' },
+    { id: 'macau_cup',   name: '6. Copa do Mundo Macau',       bg: 0x12060c, floor: '#7f1d1d', bar1: '#f59e0b', bar2: '#dc2626', spot1: 0xfbbf24, spot2: 0xf87171, banner: 'ITTF WORLD CUP MACAU  ·  GALAXY ARENA  ·' },
+    { id: 'cyber_arena', name: '7. Arena Cyber Futurista',     bg: 0x020617, floor: '#0f172a', bar1: '#22c55e', bar2: '#0ea5e9', spot1: 0x4ade80, spot2: 0x38bdf8, banner: 'CYBER TABLE TENNIS PRO  ·  MATRIX COURT  ·' },
+    { id: 'china_hall',  name: '8. Ginasio Classico Chines',   bg: 0x140505, floor: '#6b141a', bar1: '#dc2626', bar2: '#facc15', spot1: 0xfde047, spot2: 0xfca5a5, banner: 'CHINA SUPER LEAGUE  ·  CHAMPIONS HALL  ·' },
+    { id: 'euro_indoor', name: '9. Arena Europeia Indoor',     bg: 0x070d19, floor: '#1e293b', bar1: '#2563eb', bar2: '#e2e8f0', spot1: 0x93c5fd, spot2: 0xe2e8f0, banner: 'EUROPEAN CHAMPIONSHIPS  ·  INDOOR ARENA  ·' },
+    { id: 'open_stadium',name: '10. Estadio Aberto Coberto',   bg: 0x0c192c, floor: '#0f766e', bar1: '#0284c7', bar2: '#f97316', spot1: 0x7dd3fc, spot2: 0xfdba74, banner: 'WTT STAR CONTENDER  ·  OPEN STADIUM  ·' }
+  ];
+
+  // ETAPAS DO CIRCUITO CARREIRA WTT
+  const CAREER_EVENTS = [
+    { id: 'feeder',    name: 'WTT Feeder Otocec',        tier: 'Feeder',         diffId: 'nv2', oppId: 'brunatak',   rewardRank: 85,  trophy: 'Trofeu Feeder' },
+    { id: 'contender', name: 'WTT Contender Rio',        tier: 'Contender',      diffId: 'nv4', oppId: 'sora',       rewardRank: 45,  trophy: 'Trofeu Contender' },
+    { id: 'star',      name: 'WTT Star Contender Doha',  tier: 'Star Contender', diffId: 'nv6', oppId: 'alebrun',    rewardRank: 20,  trophy: 'Trofeu Star Contender' },
+    { id: 'champions', name: 'WTT Champions Frankfurt',  tier: 'Champions',      diffId: 'nv8', oppId: 'calderano',  rewardRank: 8,   trophy: 'Trofeu WTT Champions' },
+    { id: 'smash',     name: 'WTT Singapore Grand Smash',tier: 'Grand Smash',    diffId: 'nv10',oppId: 'wangmanyu',  rewardRank: 3,   trophy: 'Trofeu Grand Smash' },
+    { id: 'finals',    name: 'WTT Finals Fukuoka',       tier: 'WTT Finals',     diffId: 'nv12',oppId: 'malong',     rewardRank: 1,   trophy: 'Coroa Campeao Mundial WTT' }
   ];
 
   const RUB_COLORS = ['#e11d48', '#111827', '#2563eb', '#16a34a', '#ec4899', '#9333ea'];
   const SHIRT_COLORS = ['#dc2626', '#2563eb', '#eab308', '#16a34a', '#0f172a', '#9333ea', '#f97316', '#06b6d4'];
+  const SHORT_COLORS = ['#0f172a', '#1e293b', '#1d4ed8', '#991b1b', '#f8fafc', '#14532d'];
+  const HAIR_COLORS = ['#111827', '#3b2f2f', '#78350f', '#d97706', '#eab308', '#94a3b8', '#dc2626', '#2563eb'];
+  const SKIN_COLORS = ['#fad7b8', '#f1c27d', '#e0ac69', '#c68642', '#8d5524', '#5c3a21'];
+  const SHOE_COLORS = ['#f8fafc', '#0f172a', '#e11d48', '#2563eb', '#eab308', '#16a34a', '#f97316', '#9333ea', '#06b6d4', '#ec4899'];
   const TBL_COLORS = [
     { name: 'Azul WTT', hex: 0x0e4f96 }, { name: 'Preto WTT', hex: 0x161822 },
     { name: 'Verde Clássico', hex: 0x065f46 }, { name: 'Roxo Cyber', hex: 0x4c1d95 }, { name: 'Vermelho Arena', hex: 0x7f1d1d }
@@ -1259,10 +1558,10 @@
   ];
 
   /* =========================================================================
-     2. ÁUDIO ACÚSTICO HIPER-REALISTA + TORCIDA + TRILHA SONORA LOBBY
+     2. ÁUDIO ACÚSTICO HIPER-REALISTA + NARRAÇÃO DE ÁRBITRO + TORCIDA DINÂMICA
      ========================================================================= */
   const Sound = {
-    ctx: null, muted: false, lastSqueak: 0,
+    ctx: null, muted: false, lastSqueak: 0, narratorEnabled: true,
     bgmEnabled: true, bgmPlaying: false, bgmTimer: null, bgmStep: 0,
     init() {
       if (!this.ctx) {
@@ -1270,6 +1569,20 @@
         if (AC) this.ctx = new AC();
       }
       if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+    },
+    announce(text) {
+      if (this.muted || !this.narratorEnabled) return;
+      try {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = 'pt-BR';
+          u.rate = 1.08;
+          u.pitch = 0.96;
+          u.volume = 0.85;
+          window.speechSynthesis.speak(u);
+        }
+      } catch (_) {}
     },
     startLobbyMusic() {
       if (this.muted || !this.bgmEnabled || this.bgmPlaying) return;
@@ -1290,7 +1603,7 @@
       ];
       this.bgmTimer = setInterval(() => {
         if (this.muted || !this.bgmEnabled || !this.bgmPlaying) return;
-        const inLobby = els.modalMenu.classList.contains('open') || els.modalChars.classList.contains('open') || els.modalRubs.classList.contains('open') || els.modalUlog.classList.contains('open');
+        const inLobby = els.modalMenu.classList.contains('open') || els.modalChars.classList.contains('open') || els.modalRubs.classList.contains('open') || els.modalUlog.classList.contains('open') || document.getElementById('modal-creator').classList.contains('open') || document.getElementById('modal-career').classList.contains('open');
         if (!inLobby) { this.stopLobbyMusic(); return; }
         if (!this.ctx || this.ctx.state !== 'running') return;
         const t = this.ctx.currentTime;
@@ -1417,13 +1730,18 @@
     phase: 'INTRO_CUTSCENE',
     intro: { t: 0, dur: 4.8 },
     setsToWin: 2,
-    opponentMode: 'pure_ai', // 'pure_ai' ou 'athlete'
+    opponentMode: 'pure_ai',
+    arenaId: 'wtt_smash',
     diffId: 'nv2', charId: 'malong', oppCharId: 'calderano', grip: 'shakehand',
     fhRubId: 'h3neo', bhRubId: 'dignics09', bladeId: 'hl5', fhCol: '#e11d48', bhCol: '#111827',
     sigCharge: 0, sigMax: 5, sigArmed: false, sigVariant: 'A',
     tblCol: 0x0e4f96, ballCol: 'white', controlMode: 'analog', btnChargeMs: 250,
     camIndex: 0, rallyPaceMode: 'intense', isPortrait: window.innerHeight > window.innerWidth,
-    srvTarget: 'short_m',
+    srvTarget: 'short_m', serveHidden: false, serveFeint: false,
+
+    wearFH: 100, wearBH: 100, boosterPoints: 0, lastTowelSum: 0,
+    robot: { active: false, timer: 0, freq: 45, speedPct: 100, spinType: 'topspin', dir: 'alt', altIdx: 0 },
+    career: { activeEventId: null, rank: 120, titles: [] },
 
     skinMode: 'real', customShirtCol: '#dc2626', customLefty: false,
     bodyProps: { heightM: 1.75, headScale: 1.0, bodyScale: 1.0, armScale: 1.0 },
@@ -1438,7 +1756,7 @@
 
     adapt: { fhCnt: 0, bhCnt: 0, weakSide: 'bh' },
     dev: {
-      godLuck: false, // 100% acerto em qualquer força (anula erros por excesso de potência)
+      godLuck: false,
       autoplay: false, autoAcc: 'perfect', autoStyle: 'char',
       alwaysGreen: false, alwaysPerfect: false,
       showTrajectory: true, cutscenes: true, replays: true, vibrate: true,
@@ -1470,7 +1788,7 @@
   };
 
   function getDiff() { return DIFF_LEVELS.find(d => d.id === state.diffId) || DIFF_LEVELS[1]; }
-  function getChar(id) { return CHARACTERS.find(c => c.id === id) || CHARACTERS[0]; }
+  function getChar(id) { return CHARACTERS.find(c => c.id === id) || CHARACTERS[1]; }
   function getRub(id) { return RUBBERS.find(r => r.id === id) || RUBBERS[0]; }
   function getBlade(id) { return BLADES.find(b => b.id === id) || BLADES[4]; }
 
@@ -1560,7 +1878,6 @@
     b.squashTimer = 0.055;
     b.reticleFade = 1.0;
     b.trail = [];
-    // Velocidade realista em km/h (evita números irreais >105 km/h com curva absurda)
     const rawKmh = Math.hypot(b.vx, b.vy * 0.22, b.vz) * 14.8;
     state.currentKmh = Math.round(clamp(rawKmh, 28, 128));
     updateArenaScoreboard();
@@ -1568,61 +1885,61 @@
   }
 
   /* =========================================================================
-     4. ARENA WTT OFICIAL 3D, PISO TARAFLEX, HOLOFOTES VOLUMÉTRICOS E TELÃO AO VIVO
+     4. ARENA WTT OFICIAL 4K, 10 ARENAS CUSTOMIZÁVEIS, HOLOFOTES E TELÃO AO VIVO
      ========================================================================= */
   const c3d = document.getElementById('c3d'), c2d = document.getElementById('c2d'), ctx2d = c2d.getContext('2d');
   const renderer = new THREE.WebGLRenderer({ canvas: c3d, antialias: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.BasicShadowMap;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2.25));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.08;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0x04070f);
-  scene.fog = new THREE.FogExp2(0x04070f, 0.022);
+  scene.fog = new THREE.FogExp2(0x04070f, 0.020);
 
-  const camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.1, 80);
+  const camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.1, 85);
   const camPosTarget = new THREE.Vector3(0, 3.8, 3.8);
   const camLookTarget = new THREE.Vector3(0, TABLE_H, 0);
   const camLookCurr = new THREE.Vector3(0, TABLE_H, 0);
   const _tmpV1 = new THREE.Vector3();
 
-  // Iluminação de Arena WTT
-  scene.add(new THREE.HemisphereLight(0xdbeafe, 0x2b1222, 0.78));
-  const mainSpot = new THREE.DirectionalLight(0xffffff, 1.05);
+  const hemiLight = new THREE.HemisphereLight(0xdbeafe, 0x2b1222, 0.82);
+  scene.add(hemiLight);
+  const mainSpot = new THREE.DirectionalLight(0xffffff, 1.12);
   mainSpot.position.set(2.4, 10.5, 4.0); mainSpot.castShadow = true;
-  mainSpot.shadow.mapSize.set(512, 512);
+  mainSpot.shadow.mapSize.set(1024, 1024);
   mainSpot.shadow.camera.left = -4.2; mainSpot.shadow.camera.right = 4.2;
   mainSpot.shadow.camera.top = 5.2; mainSpot.shadow.camera.bottom = -5.2;
   scene.add(mainSpot);
 
-  const rimSpot1 = new THREE.PointLight(0x38bdf8, 0.65, 22); rimSpot1.position.set(-5.0, 6.2, -5.5); scene.add(rimSpot1);
-  const rimSpot2 = new THREE.PointLight(0xf43f5e, 0.55, 22); rimSpot2.position.set(5.0, 6.2, 5.5); scene.add(rimSpot2);
+  const rimSpot1 = new THREE.PointLight(0x38bdf8, 0.72, 24); rimSpot1.position.set(-5.0, 6.2, -5.5); scene.add(rimSpot1);
+  const rimSpot2 = new THREE.PointLight(0xf43f5e, 0.62, 24); rimSpot2.position.set(5.0, 6.2, 5.5); scene.add(rimSpot2);
 
-  // Piso Esportivo Taraflex Texturizado
-  function makeTaraflexTexture() {
+  function makeTaraflexTexture(hexFill = '#4c162b') {
     const cv = document.createElement('canvas'); cv.width = 512; cv.height = 512;
     const g = cv.getContext('2d');
-    g.fillStyle = '#4c162b'; g.fillRect(0, 0, 512, 512);
+    g.fillStyle = hexFill; g.fillRect(0, 0, 512, 512);
     for (let i = 0; i < 6500; i++) {
-      g.fillStyle = i % 2 === 0 ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.045)';
+      g.fillStyle = i % 2 === 0 ? 'rgba(255,255,255,0.032)' : 'rgba(0,0,0,0.048)';
       g.fillRect(Math.random() * 512, Math.random() * 512, 2, 2);
     }
-    g.strokeStyle = 'rgba(255,255,255,0.04)'; g.lineWidth = 1;
+    g.strokeStyle = 'rgba(255,255,255,0.045)'; g.lineWidth = 1;
     for (let y = 0; y < 512; y += 32) { g.beginPath(); g.moveTo(0, y); g.lineTo(512, y); g.stroke(); }
     const tex = new THREE.CanvasTexture(cv);
     tex.wrapS = THREE.RepeatWrapping; tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(8, 12);
     tex.needsUpdate = true; return tex;
   }
-  const floorMesh = new THREE.Mesh(new THREE.PlaneGeometry(28, 38), new THREE.MeshStandardMaterial({ map: makeTaraflexTexture(), roughness: 0.68, metalness: 0.06 }));
+  const floorMat = new THREE.MeshStandardMaterial({ map: makeTaraflexTexture('#4c162b'), roughness: 0.65, metalness: 0.08 });
+  const floorMesh = new THREE.Mesh(new THREE.PlaneGeometry(28, 38), floorMat);
   floorMesh.rotation.x = -Math.PI / 2; floorMesh.receiveShadow = true; scene.add(floorMesh);
 
-  // Linhas oficiais da quadra WTT
   const courtLineMat = new THREE.MeshBasicMaterial({ color: 0xf8fafc, transparent: true, opacity: 0.36 });
   [[9.4, 0.045, 0, -9.8], [9.4, 0.045, 0, 9.8], [0.045, 19.6, -4.7, 0], [0.045, 19.6, 4.7, 0]].forEach(([w, d, x, z]) => {
     const m = new THREE.Mesh(new THREE.BoxGeometry(w, 0.003, d), courtLineMat); m.position.set(x, 0.002, z); scene.add(m);
   });
 
-  // Feixes Volumétricos dos Holofotes da Arena
-  const beamMat = new THREE.MeshBasicMaterial({ color: 0xbae6fd, transparent: true, opacity: 0.045, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending });
+  const beamMat = new THREE.MeshBasicMaterial({ color: 0xbae6fd, transparent: true, opacity: 0.05, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending });
   [[-4.2, 10.5, -5.2, 0.32, 0.25], [4.2, 10.5, -5.2, 0.32, -0.25], [-4.2, 10.5, 5.2, -0.32, 0.25], [4.2, 10.5, 5.2, -0.32, -0.25]].forEach(([bx, by, bz, rx, rz]) => {
     const cone = new THREE.Mesh(new THREE.ConeGeometry(3.4, 12.5, 18, 1, true), beamMat);
     cone.position.set(bx, by - 5.2, bz);
@@ -1630,27 +1947,39 @@
     scene.add(cone);
   });
 
-  // Barreiras LED Animadas ao Redor da Quadra
   const ledCv = document.createElement('canvas'); ledCv.width = 512; ledCv.height = 64;
   const ledCtx = ledCv.getContext('2d');
   const ledTex = new THREE.CanvasTexture(ledCv); ledTex.wrapS = THREE.RepeatWrapping; ledTex.repeat.set(3, 1);
   function drawLedBanner(offset) {
+    const ar = ARENAS.find(a => a.id === state.arenaId) || ARENAS[0];
     ledCtx.fillStyle = '#070e1f'; ledCtx.fillRect(0, 0, 512, 64);
     const grad = ledCtx.createLinearGradient(0, 0, 512, 0);
-    grad.addColorStop(0, '#0284c7'); grad.addColorStop(0.5, '#f43f5e'); grad.addColorStop(1, '#0284c7');
+    grad.addColorStop(0, ar.bar1); grad.addColorStop(0.5, ar.bar2); grad.addColorStop(1, ar.bar1);
     ledCtx.fillStyle = grad; ledCtx.fillRect(0, 0, 512, 5); ledCtx.fillRect(0, 59, 512, 5);
-    ledCtx.fillStyle = '#f8fafc'; ledCtx.font = '900 21px sans-serif'; ledCtx.textAlign = 'center';
-    ledCtx.fillText('WTT GRAND SMASH ARENA  ·  OFFICIAL COURT  ·', (256 + offset) % 512, 40);
+    ledCtx.fillStyle = '#f8fafc'; ledCtx.font = '900 20px sans-serif'; ledCtx.textAlign = 'center';
+    ledCtx.fillText(ar.banner, (256 + offset) % 512, 40);
     ledTex.needsUpdate = true;
   }
   drawLedBanner(0);
+
+  function applyArenaTheme(arenaId) {
+    state.arenaId = arenaId;
+    const ar = ARENAS.find(a => a.id === arenaId) || ARENAS[0];
+    scene.background.setHex(ar.bg);
+    scene.fog.color.setHex(ar.bg);
+    floorMat.map = makeTaraflexTexture(ar.floor);
+    floorMat.needsUpdate = true;
+    rimSpot1.color.setHex(ar.spot1);
+    rimSpot2.color.setHex(ar.spot2);
+    beamMat.color.setHex(ar.spot1);
+    drawLedBanner(0);
+  }
 
   const barMat = new THREE.MeshStandardMaterial({ map: ledTex, roughness: 0.45 });
   [[10.8, 0.74, 0.10, 0, 0.37, -11.2], [10.8, 0.74, 0.10, 0, 0.37, 11.2], [0.10, 0.74, 22.4, -5.4, 0.37, 0], [0.10, 0.74, 22.4, 5.4, 0.37, 0]].forEach(([w, h, d, x, y, z]) => {
     const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), barMat); m.position.set(x, y, z); scene.add(m);
   });
 
-  // Arquibancadas em Múltiplos Níveis + Espectadores Estilizados + Estrutura Superior do Ginásio
   const standMat = new THREE.MeshStandardMaterial({ color: 0x09101f, roughness: 0.88 });
   const crowdGeo = new THREE.CylinderGeometry(0.14, 0.17, 0.42, 7);
   const crowdCols = [0x1e293b, 0x334155, 0x0f172a, 0x1d4ed8, 0x991b1b, 0x475569];
@@ -1667,7 +1996,6 @@
       }
     }
   }
-  // Arquibancadas laterais esquerda e direita
   for (let i = 0; i < 4; i++) {
     const yLvl = 0.85 + i * 0.78;
     const xOff = 8.2 + i * 1.15;
@@ -1675,14 +2003,13 @@
     const stR = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.68, 22), standMat); stR.position.set(xOff, yLvl, 0); scene.add(stR);
   }
 
-  // Treliça metálica do teto da arena
   const trussMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.7, roughness: 0.35 });
   [-6, 0, 6].forEach(tz => {
     const beam = new THREE.Mesh(new THREE.BoxGeometry(22, 0.25, 0.25), trussMat);
     beam.position.set(0, 10.6, tz); scene.add(beam);
   });
 
-  // TELÃO 3D AO VIVO NA ARENA (EXIBINDO PLACAR, SETS, VELOCIDADE E SAQUE EM TEMPO REAL)
+  // TELÃO 3D AO VIVO NA ARENA
   const jumbotronCv = document.createElement('canvas'); jumbotronCv.width = 1024; jumbotronCv.height = 512;
   const jbCtx = jumbotronCv.getContext('2d');
   const jumbotronTex = new THREE.CanvasTexture(jumbotronCv);
@@ -1690,21 +2017,18 @@
   function updateArenaScoreboard() {
     if (!jbCtx) return;
     const g = jbCtx;
-    // Fundo Broadcast Escuro
     const bg = g.createLinearGradient(0, 0, 1024, 512);
     bg.addColorStop(0, '#050a16'); bg.addColorStop(0.5, '#0c1830'); bg.addColorStop(1, '#050a16');
     g.fillStyle = bg; g.fillRect(0, 0, 1024, 512);
 
-    // Moldura Neon WTT
     g.strokeStyle = '#38bdf8'; g.lineWidth = 8; g.strokeRect(12, 12, 1000, 488);
     g.fillStyle = '#0284c7'; g.fillRect(16, 16, 992, 62);
     g.fillStyle = '#ffffff'; g.font = '900 28px sans-serif'; g.textAlign = 'center';
     g.fillText('WTT GRAND SMASH LIVE SCOREBOARD', 512, 56);
 
     const pName = getChar(state.charId).name.toUpperCase();
-    const oppName = state.online.active ? 'OPONENTE ONLINE' : (state.opponentMode === 'pure_ai' ? `IA ${getDiff().short}` : getChar(state.oppCharId).name.toUpperCase());
+    const oppName = state.robot.active ? 'ROBO LANCADOR' : (state.online.active ? 'OPONENTE ONLINE' : (state.opponentMode === 'pure_ai' ? `IA ${getDiff().short}` : getChar(state.oppCharId).name.toUpperCase()));
 
-    // Lado Esquerdo (Jogador)
     g.fillStyle = 'rgba(56, 189, 248, 0.14)'; g.fillRect(42, 105, 430, 295);
     g.fillStyle = '#7dd3fc'; g.font = '900 30px sans-serif'; g.fillText(pName.slice(0, 18), 257, 155);
     g.fillStyle = '#fbbf24'; g.font = '900 36px sans-serif'; g.fillText(`SETS: ${state.pSets}`, 257, 205);
@@ -1713,7 +2037,6 @@
       g.fillStyle = '#fbbf24'; g.font = '900 20px sans-serif'; g.fillText('SERVING', 257, 385);
     }
 
-    // Lado Direito (Adversário)
     g.fillStyle = 'rgba(244, 63, 94, 0.14)'; g.fillRect(552, 105, 430, 295);
     g.fillStyle = '#fda4af'; g.font = '900 30px sans-serif'; g.fillText(oppName.slice(0, 18), 767, 155);
     g.fillStyle = '#fbbf24'; g.font = '900 36px sans-serif'; g.fillText(`SETS: ${state.aiSets}`, 767, 205);
@@ -1722,7 +2045,6 @@
       g.fillStyle = '#fbbf24'; g.font = '900 20px sans-serif'; g.fillText('SERVING', 767, 385);
     }
 
-    // Rodapé Telemetria
     g.fillStyle = '#0f172a'; g.fillRect(42, 418, 940, 62);
     g.fillStyle = '#38bdf8'; g.font = '900 24px sans-serif';
     g.fillText(`RALLY: ${state.rallyCount}   |   VELOCIDADE: ${state.currentKmh} KM/H   |   MELHOR DE ${state.setsToWin * 2 - 1}`, 512, 457);
@@ -1734,7 +2056,6 @@
   const jbFrame = new THREE.Mesh(new THREE.BoxGeometry(6.8, 3.55, 0.35), new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.75, roughness: 0.3 }));
   const jbScreen = new THREE.Mesh(new THREE.PlaneGeometry(6.5, 3.25), new THREE.MeshBasicMaterial({ map: jumbotronTex }));
   jbScreen.position.z = 0.19;
-  // Cabos de sustentação do telão
   [-2.6, 2.6].forEach(cx => {
     const cable = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 4.5, 6), trussMat);
     cable.position.set(cx, 3.8, 0);
@@ -1754,13 +2075,11 @@
     flashTimer = 0.14;
   }
 
-  // Mesa do Árbitro + Placar Auxiliar de Mesa
   const umpDesk = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.74, 1.05), new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.55 }));
   umpDesk.position.set(-2.35, 0.37, 0); scene.add(umpDesk);
   const umpBoard = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.24, 0.56), new THREE.MeshBasicMaterial({ color: 0x0284c7 }));
   umpBoard.position.set(-2.35, 0.86, 0); scene.add(umpBoard);
 
-  // MESA WTT OFICIAL COM ESTRUTURA METÁLICA EM ARCO/X E REDE TEXTURIZADA
   function makeTableTexture(hexColor) {
     const cv = document.createElement('canvas'); cv.width = 512; cv.height = 512;
     const g = cv.getContext('2d');
@@ -1782,7 +2101,6 @@
   const tableTop = new THREE.Mesh(new THREE.BoxGeometry(HALF_W * 2, 0.052, HALF_L * 2), tableMat);
   tableTop.position.set(0, TABLE_H - 0.026, 0); tableTop.receiveShadow = true; scene.add(tableTop);
 
-  // Moldura inferior metálica da mesa WTT
   const frameMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.4, metalness: 0.55 });
   const underFrame = new THREE.Mesh(new THREE.BoxGeometry(HALF_W * 1.92, 0.06, HALF_L * 1.92), frameMat);
   underFrame.position.set(0, TABLE_H - 0.075, 0); scene.add(underFrame);
@@ -1793,7 +2111,6 @@
   addLine(0.02, HALF_L * 2, -HALF_W + 0.01, 0); addLine(0.02, HALF_L * 2, HALF_W - 0.01, 0);
   addLine(0.012, HALF_L * 2, 0, 0);
 
-  // Pernas arquitetônicas inclinadas em X estilo WTT Contender/Smash
   const accentLegMat = new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.35, metalness: 0.4 });
   [[-0.56, -0.82, 0.24], [0.56, -0.82, -0.24], [-0.56, 0.82, 0.24], [0.56, 0.82, -0.24]].forEach(([x, z, tilt]) => {
     const l = new THREE.Mesh(new THREE.BoxGeometry(0.075, TABLE_H - 0.06, 0.085), frameMat);
@@ -1802,7 +2119,6 @@
   const centerBridge = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.09, 0.24), accentLegMat);
   centerBridge.position.set(0, 0.18, 0); scene.add(centerBridge);
 
-  // Rede com textura de malha real + tensores metálicos
   function makeNetTexture() {
     const cv = document.createElement('canvas'); cv.width = 256; cv.height = 64;
     const g = cv.getContext('2d');
@@ -1826,23 +2142,37 @@
   });
   scene.add(netGrp);
 
-  // Textura da Bola 3★ de Alto Contraste para visualizar claramente o giro (Topspin / Backspin / Sidespin)
+  // Robô Lançador 3D (Visível apenas no Modo Treino)
+  const robotGrp = new THREE.Group();
+  const rbBody = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.18, 0.36, 16), new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.6, roughness: 0.3 }));
+  rbBody.position.y = TABLE_H + 0.18;
+  const rbHead = new THREE.Mesh(new THREE.SphereGeometry(0.12, 14, 12), new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.3 }));
+  rbHead.position.y = TABLE_H + 0.38;
+  const rbBarrel = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.048, 0.22, 12), new THREE.MeshStandardMaterial({ color: 0xfacc15, metalness: 0.5 }));
+  rbBarrel.rotation.x = Math.PI / 2.3;
+  rbBarrel.position.set(0, TABLE_H + 0.36, 0.12);
+  robotGrp.add(rbBody, rbHead, rbBarrel);
+  robotGrp.position.set(0, 0, -HALF_L - 0.18);
+  robotGrp.visible = false;
+  scene.add(robotGrp);
+
+  // Textura da Bola 3★ de Alto Contraste
   function makeBallTexture(bc) {
-    const cv = document.createElement('canvas'); cv.width = 256; cv.height = 128;
+    const cv = document.createElement('canvas'); cv.width = 512; cv.height = 256;
     const g = cv.getContext('2d');
-    g.fillStyle = bc.c1; g.fillRect(0, 0, 256, 64);
-    g.fillStyle = bc.c2; g.fillRect(0, 64, 256, 64);
-    // Faixa equatorial nítida + marcas polares para leitura imediata da rotação
-    g.fillStyle = bc.stripe; g.fillRect(0, 58, 256, 12);
+    g.fillStyle = bc.c1; g.fillRect(0, 0, 512, 128);
+    g.fillStyle = bc.c2; g.fillRect(0, 128, 512, 128);
+    g.fillStyle = bc.stripe; g.fillRect(0, 118, 512, 20);
     g.fillStyle = '#0f172a';
-    g.beginPath(); g.arc(64, 32, 12, 0, Math.PI * 2); g.fill();
-    g.beginPath(); g.arc(192, 96, 12, 0, Math.PI * 2); g.fill();
-    g.fillStyle = bc.stripe; g.font = '900 19px sans-serif'; g.textAlign = 'center';
-    g.fillText('WTT 3★', 165, 39); g.fillText('WTT 3★', 90, 103);
+    g.beginPath(); g.arc(128, 64, 22, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.arc(384, 192, 22, 0, Math.PI * 2); g.fill();
+    g.fillStyle = bc.stripe; g.font = '900 34px sans-serif'; g.textAlign = 'center';
+    g.fillText('WTT 3★', 320, 76); g.fillText('WTT 3★', 180, 204);
     const tex = new THREE.CanvasTexture(cv); tex.needsUpdate = true; return tex;
   }
-  const ballMat = new THREE.MeshStandardMaterial({ map: makeBallTexture(BALL_COLORS[0]), roughness: 0.22 });
-  const ballMesh = new THREE.Mesh(new THREE.SphereGeometry(BALL_R, 20, 16), ballMat);
+  const ballMat = new THREE.MeshStandardMaterial({ map: makeBallTexture(BALL_COLORS[0]), roughness: 0.24, metalness: 0.04 });
+  const ballMesh = new THREE.Mesh(new THREE.SphereGeometry(BALL_R, 28, 22), ballMat);
+  ballMesh.castShadow = true;
   scene.add(ballMesh);
 
   const shadowMat = new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.48, depthWrite: false });
@@ -2002,25 +2332,40 @@
   }
 
   /* =========================================================================
-     5. GEOMETRIA 3D ORGÂNICA DOS ATLETAS + RAQUETES ERGONOMICAS + +100 ANIMAÇÕES
+     5. GEOMETRIA 3D ORGÂNICA DOS ATLETAS + RAQUETES 4K + +32 CORTES DE CABELO
      ========================================================================= */
   function makeRubberTex(colorHex, rubObj) {
-    const cv = document.createElement('canvas'); cv.width = 256; cv.height = 256;
+    const cv = document.createElement('canvas'); cv.width = 512; cv.height = 512;
     const g = cv.getContext('2d');
-    g.fillStyle = colorHex; g.fillRect(0, 0, 256, 256);
-    if (rubObj.type === 'pips' || rubObj.type === 'lpips') {
-      g.fillStyle = 'rgba(0,0,0,0.32)';
-      for (let y = 12; y < 244; y += 14) for (let x = 12; x < 244; x += 14) { g.beginPath(); g.arc(x, y, 4, 0, Math.PI * 2); g.fill(); }
+    g.fillStyle = colorHex; g.fillRect(0, 0, 512, 512);
+    for (let i = 0; i < 4500; i++) {
+      g.fillStyle = i % 2 === 0 ? 'rgba(255,255,255,0.035)' : 'rgba(0,0,0,0.045)';
+      g.fillRect(Math.random() * 512, Math.random() * 512, 2, 2);
     }
-    g.fillStyle = '#ffffff'; g.font = 'bold 20px sans-serif'; g.textAlign = 'center';
-    g.fillText(rubObj.stamp, 128, 192);
-    g.fillStyle = rubObj.banned ? '#facc15' : 'rgba(255,255,255,0.85)';
-    g.font = 'bold 15px sans-serif';
-    g.fillText(rubObj.banned ? 'ITTF BANNED' : 'ITTF PRO', 128, 218);
+    if (rubObj.type === 'pips' || rubObj.type === 'lpips') {
+      g.fillStyle = 'rgba(0,0,0,0.34)';
+      for (let y = 20; y < 492; y += 22) for (let x = 20; x < 492; x += 22) { g.beginPath(); g.arc(x, y, 7, 0, Math.PI * 2); g.fill(); }
+    }
+    g.strokeStyle = 'rgba(255,255,255,0.22)'; g.lineWidth = 4; g.strokeRect(48, 340, 416, 110);
+    g.fillStyle = '#ffffff'; g.font = '900 36px sans-serif'; g.textAlign = 'center';
+    g.fillText(rubObj.stamp, 256, 392);
+    g.fillStyle = rubObj.banned ? '#facc15' : 'rgba(255,255,255,0.88)';
+    g.font = 'bold 26px sans-serif';
+    g.fillText(rubObj.banned ? 'ITTF BANNED' : 'ITTF APPROVED', 256, 434);
     const tex = new THREE.CanvasTexture(cv); tex.needsUpdate = true; return tex;
   }
 
-  // Perfil anatômico suave usando LatheGeometry para tronco, membros e cabo torneado da raquete
+  function makeEdgeTapeTex() {
+    const cv = document.createElement('canvas'); cv.width = 256; cv.height = 32;
+    const g = cv.getContext('2d');
+    g.fillStyle = '#0f172a'; g.fillRect(0, 0, 256, 32);
+    g.fillStyle = '#38bdf8'; g.fillRect(0, 0, 256, 4); g.fillRect(0, 28, 256, 4);
+    g.fillStyle = '#f8fafc'; g.font = '900 14px sans-serif'; g.textAlign = 'center';
+    g.fillText('WTT PRO CARBON BLADE', 128, 21);
+    const tex = new THREE.CanvasTexture(cv); tex.wrapS = THREE.RepeatWrapping; tex.repeat.set(3, 1); tex.needsUpdate = true; return tex;
+  }
+  const sharedEdgeTex = makeEdgeTapeTex();
+
   const torsoLathePts = [
     new THREE.Vector2(0.01, 0.00), new THREE.Vector2(0.155, 0.03), new THREE.Vector2(0.165, 0.14),
     new THREE.Vector2(0.150, 0.28), new THREE.Vector2(0.185, 0.44), new THREE.Vector2(0.195, 0.54),
@@ -2048,7 +2393,6 @@
     const shoeMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.48 });
     const soleMat = new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.6 });
 
-    // Pernas orgânicas articuladas (quadril + coxa cônica suave + joelho esférico + panturrilha + tênis esportivo com sola)
     const buildLeg = (xOff) => {
       const leg = new THREE.Group(); leg.position.set(xOff, 0.78, 0); root.add(leg);
       const hipJoint = new THREE.Mesh(new THREE.SphereGeometry(0.068, 10, 8), shortMat); leg.add(hipJoint);
@@ -2069,7 +2413,6 @@
     const rObj = buildLeg(0.13);
     const legL = lObj.leg, kneeL = lObj.knee, legR = rObj.leg, kneeR = rObj.knee;
 
-    // Tronco anatômico orgânico (LatheGeometry suave + gola + faixa WTT)
     const torso = new THREE.Group(); torso.position.set(0, 0.78, 0); root.add(torso);
     const pelvis = new THREE.Mesh(new THREE.SphereGeometry(0.17, 14, 10), shortMat); pelvis.scale.set(1.15, 0.65, 0.80); pelvis.position.y = 0.03; torso.add(pelvis);
     const chest = new THREE.Mesh(torsoOrganicGeo, shirtMat); chest.position.y = 0.04; torso.add(chest);
@@ -2078,7 +2421,6 @@
     const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.055, 0.018), new THREE.MeshBasicMaterial({ color: 0xf8fafc }));
     stripe.position.set(0, 0.44, 0.138); torso.add(stripe);
 
-    // Pescoço e Cabeça Esculpida (nariz, orelhas, olhos, sobrancelhas e cabelo volumétrico)
     const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.054, 0.062, 0.11, 12), skinMat);
     neck.position.set(0, 0.64, 0); torso.add(neck);
 
@@ -2088,8 +2430,17 @@
     [-0.122, 0.122].forEach(earX => {
       const ear = new THREE.Mesh(new THREE.SphereGeometry(0.024, 8, 8), skinMat); ear.scale.set(0.45, 0.9, 0.7); ear.position.set(earX, 0, -0.01); headGrp.add(ear);
     });
-    const hair = new THREE.Mesh(new THREE.SphereGeometry(0.134, 14, 12, 0, Math.PI * 2, 0, Math.PI * 0.56), hairMat);
-    hair.scale.set(0.97, 1.08, 1.02); hair.position.set(0, 0.018, -0.015); headGrp.add(hair);
+
+    const hairGrp = new THREE.Group();
+    headGrp.add(hairGrp);
+    const hair = new THREE.Mesh(new THREE.SphereGeometry(0.134, 16, 12, 0, Math.PI * 2, 0, Math.PI * 0.56), hairMat);
+    hair.scale.set(0.97, 1.08, 1.02); hair.position.set(0, 0.018, -0.015); hairGrp.add(hair);
+    const hairTopExtra = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.06, 0.16), hairMat);
+    hairTopExtra.position.set(0, 0.135, 0.01); hairTopExtra.visible = false; hairGrp.add(hairTopExtra);
+    const hairBackExtra = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.14, 0.22, 12), hairMat);
+    hairBackExtra.position.set(0, -0.04, -0.09); hairBackExtra.visible = false; hairGrp.add(hairBackExtra);
+    const hairBunExtra = new THREE.Mesh(new THREE.SphereGeometry(0.055, 10, 10), hairMat);
+    hairBunExtra.position.set(0, 0.16, -0.07); hairBunExtra.visible = false; hairGrp.add(hairBunExtra);
 
     const eyeMat = new THREE.MeshBasicMaterial({ color: 0x0f172a });
     [-0.044, 0.044].forEach(ex => {
@@ -2097,9 +2448,9 @@
       const brow = new THREE.Mesh(new THREE.BoxGeometry(0.032, 0.008, 0.01), hairMat); brow.position.set(ex, 0.045, 0.120); headGrp.add(brow);
     });
 
-    // Braço da Raquete com Ombro Esférico, Cotovelo Articulado, Antebraço Cônico e Mão com 5 Dedos
     const rArm = new THREE.Group(); rArm.position.set(0.23, 0.53, 0.02); torso.add(rArm);
     const rShoulder = new THREE.Mesh(new THREE.SphereGeometry(0.056, 10, 8), shirtMat); rArm.add(rShoulder);
+    const rSleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.048, 0.11, 10), shirtMat); rSleeve.rotation.x = Math.PI / 2; rSleeve.position.set(0, -0.01, 0.05); rArm.add(rSleeve);
     const rUpper = new THREE.Mesh(new THREE.CylinderGeometry(0.046, 0.040, 0.19, 10), skinMat); rUpper.rotation.x = Math.PI / 2; rUpper.position.set(0, -0.02, 0.09); rArm.add(rUpper);
 
     const rElbow = new THREE.Group(); rElbow.position.set(0, -0.02, 0.18); rArm.add(rElbow);
@@ -2112,30 +2463,33 @@
     const indexFinger = new THREE.Mesh(new THREE.BoxGeometry(0.020, 0.020, 0.066), skinMat); indexFinger.position.set(0.034, 0.024, 0.048); handGrp.add(indexFinger);
     const fingers = new THREE.Mesh(new THREE.BoxGeometry(0.064, 0.036, 0.046), skinMat); fingers.position.set(0.008, -0.022, 0.044); handGrp.add(fingers);
 
-    // Raquete WTT com Cabo Torneado Ergonômico + Lâmina com Espessura Real de Esponja e Fita de Borda
+    // Raquete WTT 4K com Cabo Torneado em Madeira Nobre + Fita Lateral Texturizada
     const racketGrp = new THREE.Group(); racketGrp.position.set(0, 0.01, 0.085); handGrp.add(racketGrp);
-    const handleMat = new THREE.MeshStandardMaterial({ color: 0xb45309, roughness: 0.55 });
+    const handleMat = new THREE.MeshStandardMaterial({ color: 0x92400e, roughness: 0.48, metalness: 0.08 });
     const handle = new THREE.Mesh(handleOrganicGeo, handleMat);
-    racketGrp.add(handle);
+    const handleStripe = new THREE.Mesh(new THREE.BoxGeometry(0.010, 0.085, 0.026), new THREE.MeshStandardMaterial({ color: 0x38bdf8 }));
+    handleStripe.position.set(0, -0.058, 0);
+    racketGrp.add(handle, handleStripe);
 
-    const fhMat = new THREE.MeshStandardMaterial({ roughness: 0.40 });
-    const bhMat = new THREE.MeshStandardMaterial({ roughness: 0.40 });
-    const edgeTapeMat = new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.45 });
-    const bladeCyl = new THREE.Mesh(new THREE.CylinderGeometry(0.086, 0.088, 0.013, 28), [edgeTapeMat, fhMat, bhMat]);
-    bladeCyl.rotation.x = Math.PI / 2; bladeCyl.scale.set(0.95, 1.0, 1.04); bladeCyl.position.y = 0.052; racketGrp.add(bladeCyl);
-    const bladeHex = new THREE.Mesh(new THREE.CylinderGeometry(0.092, 0.092, 0.013, 6), [edgeTapeMat, fhMat, bhMat]);
+    const fhMat = new THREE.MeshStandardMaterial({ roughness: 0.36, metalness: 0.05 });
+    const bhMat = new THREE.MeshStandardMaterial({ roughness: 0.36, metalness: 0.05 });
+    const edgeTapeMat = new THREE.MeshStandardMaterial({ map: sharedEdgeTex, color: 0xd97706, roughness: 0.42 });
+    const bladeCyl = new THREE.Mesh(new THREE.CylinderGeometry(0.088, 0.090, 0.015, 32), [edgeTapeMat, fhMat, bhMat]);
+    bladeCyl.rotation.x = Math.PI / 2; bladeCyl.scale.set(0.95, 1.0, 1.05); bladeCyl.position.y = 0.052; racketGrp.add(bladeCyl);
+    const bladeHex = new THREE.Mesh(new THREE.CylinderGeometry(0.093, 0.093, 0.015, 6), [edgeTapeMat, fhMat, bhMat]);
     bladeHex.rotation.x = Math.PI / 2; bladeHex.position.y = 0.052; bladeHex.visible = false; racketGrp.add(bladeHex);
 
-    // Braço Esquerdo de Equilíbrio
     const lArm = new THREE.Group(); lArm.position.set(-0.23, 0.53, 0.02); torso.add(lArm);
     const lShoulder = new THREE.Mesh(new THREE.SphereGeometry(0.056, 10, 8), shirtMat); lArm.add(lShoulder);
+    const lSleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.048, 0.11, 10), shirtMat); lSleeve.rotation.x = Math.PI / 2; lSleeve.position.set(0, -0.01, 0.05); lArm.add(lSleeve);
     const lUpper = new THREE.Mesh(new THREE.CylinderGeometry(0.044, 0.034, 0.34, 10), skinMat); lUpper.rotation.x = Math.PI / 2; lUpper.position.set(0, -0.05, 0.16); lArm.add(lUpper);
     const lHand = new THREE.Mesh(new THREE.BoxGeometry(0.062, 0.052, 0.068), skinMat); lHand.position.set(0, -0.05, 0.34); lArm.add(lHand);
 
     scene.add(root);
     return {
       root, baseYaw, legL, legR, kneeL, kneeR, torso, chest, headGrp,
-      rArm, rElbow, lArm, handGrp, thumb, indexFinger, fingers,
+      hairGrp, hair, hairTopExtra, hairBackExtra, hairBunExtra,
+      rArm, rElbow, rSleeve, lArm, lSleeve, handGrp, thumb, indexFinger, fingers,
       racketGrp, bladeCyl, bladeHex, fhMat, bhMat,
       shirtMat, skinMat, hairMat, shortMat, shoeMat, handleMat,
       isPlayer, lefty: false, grip: 'shakehand', currentSide: 'fh'
@@ -2178,12 +2532,45 @@
     }
   }
 
+  function applyHairStyleGeometry(rig, styleId) {
+    rig.hair.visible = true;
+    rig.hairTopExtra.visible = false;
+    rig.hairBackExtra.visible = false;
+    rig.hairBunExtra.visible = false;
+    rig.hair.scale.set(0.97, 1.08, 1.02);
+
+    if (styleId === 'buzzcut' || styleId === 'crew_cut') {
+      rig.hair.scale.set(0.95, 1.02, 0.99);
+    } else if (styleId === 'afro' || styleId === 'flat_top') {
+      rig.hair.scale.set(1.22, 1.25, 1.20);
+      if (styleId === 'flat_top') { rig.hairTopExtra.visible = true; rig.hairTopExtra.scale.set(1.4, 1.2, 1.2); }
+    } else if (styleId === 'mohawk' || styleId === 'faux_hawk' || styleId === 'spiky' || styleId === 'pompadour' || styleId === 'quiff') {
+      rig.hairTopExtra.visible = true;
+      rig.hairTopExtra.scale.set(styleId === 'mohawk' ? 0.35 : 0.95, 1.35, 1.05);
+    } else if (styleId === 'topknot' || styleId === 'man_bun' || styleId === 'ponytail') {
+      rig.hairBunExtra.visible = true;
+      rig.hairBunExtra.position.set(0, styleId === 'ponytail' ? 0.05 : 0.16, styleId === 'ponytail' ? -0.14 : -0.06);
+    } else if (styleId === 'mullet' || styleId === 'wolf_cut' || styleId === 'shaggy' || styleId === 'surfer' || styleId === 'dreadlocks' || styleId === 'braids' || styleId === 'bob_chanel' || styleId === 'long_straight' || styleId === 'long_wavy') {
+      rig.hairBackExtra.visible = true;
+      const isLong = styleId.startsWith('long_') || styleId === 'dreadlocks' || styleId === 'braids';
+      rig.hairBackExtra.scale.set(isLong ? 1.15 : 1.02, isLong ? 1.45 : 0.95, 1.0);
+      rig.hairBackExtra.position.y = isLong ? -0.08 : -0.03;
+    }
+  }
+
   function applyRigAppearance(rig, charId, grip, fhRubId, bhRubId, fhCol, bhCol) {
     const ch = getChar(charId);
-    const useCustom = rig.isPlayer && state.skinMode === 'custom';
+    const useCustom = (rig.isPlayer && state.skinMode === 'custom') || ch.isCustomSlot;
     rig.shirtMat.color.setHex(useCustom ? parseInt(state.customShirtCol.replace('#', ''), 16) : ch.shirt);
+    rig.shortMat.color.setHex(ch.shortCol || 0x0f172a);
+    rig.shoeMat.color.setHex(ch.shoeCol || 0xf8fafc);
     rig.skinMat.color.setHex(ch.skin);
     rig.hairMat.color.setHex(ch.hair);
+    applyHairStyleGeometry(rig, ch.hairStyle || 'fade');
+    const hasSleeves = !ch.sleeveless;
+    rig.rSleeve.visible = hasSleeves;
+    rig.lSleeve.visible = hasSleeves;
+
     rig.lefty = rig.isPlayer ? (useCustom ? state.customLefty : (state.customLefty || ch.lefty)) : ch.lefty;
     rig.grip = grip || ch.grip;
     rig.bladeCyl.visible = !ch.hex;
@@ -2209,9 +2596,13 @@
     rig.bhMat.map = makeRubberTex(bhCol, getRub(bhRubId)); rig.bhMat.needsUpdate = true;
 
     setRigOpacity(rig, (rig.isPlayer && state.playerTransparent) ? 0.34 : 1.0);
+    if (rig.isPlayer) {
+      const btnH = document.getElementById('btn-hand-toggle');
+      if (btnH) btnH.textContent = rig.lefty ? 'MAO: ESQ' : 'MAO: DIR';
+    }
   }
 
-  // MOTOR DE +100 ANIMAÇÕES PROCEDURAIS E FOOTWORK NATURAL (SHUFFLE STEPS, LUNGE, FINTA SNAKE, COZINHAR)
+  // MOTOR DE +100 ANIMAÇÕES PROCEDURAIS E FOOTWORK NATURAL
   const CELEBRATIONS = ['celebrate_cho', 'celebrate_fist', 'celebrate_jump', 'celebrate_roar', 'celebrate_point_sky', 'celebrate_bow', 'celebrate_hand_up'];
   function updateCharacterPose(rig, actor, dt) {
     clampCharacterOutsideTable(actor, rig.isPlayer ? 1 : -1);
@@ -2225,7 +2616,6 @@
     const vxLat = actor.vx * (rig.isPlayer ? -1 : 1);
     const moveSpd = Math.hypot(actor.vx, actor.vz);
 
-    // Footwork lateral realista (shuffle steps e crossover sem sensação de deslizar)
     if (moveSpd > 0.22) {
       actor.stepPhase += dt * Math.min(20, moveSpd * 4.4);
       actor.strideDir = Math.sign(vxLat || 1);
@@ -2253,7 +2643,6 @@
     rig.headGrp.rotation.y = clamp(dxBall * 0.36, -0.56, 0.56);
     rig.headGrp.rotation.x = clamp((b.y - 1.15) * 0.36, -0.36, 0.36);
 
-    // Esticada de perna e agachamento automático para alcançar bolas abertas/baixas
     const distLateral = Math.abs(b.x - actor.x);
     const isIncoming = (rig.isPlayer && b.vz > 0) || (!rig.isPlayer && b.vz < 0);
     const lowBall = b.y < TABLE_H + 0.17 && isIncoming;
@@ -2294,7 +2683,6 @@
       }
       else if (a === 'fh_flick') { kneeDrop -= 0.10 * sw; torsoPitch = 0.34 * sw; legLZ = 0.28 * sw; rX = -0.35 + p * 1.05; rY = -0.45 * s * sw; }
       else if (a === 'fh_lob') { kneeDrop -= 0.18 * (1 - p); kneeBend += 0.42 * (1 - p); torsoPitch = 0.34 - p * 0.44; rX = -0.85 + p * 1.75; }
-      // Animação dedicada do Snake: atleta abaixa bem o centro de gravidade, faz finta de corpo para um lado e chicoteia o pulso para o oposto
       else if (a === 'fh_snake_l' || a === 'fh_snake_r' || a === 'bh_snake_l' || a === 'bh_snake_r') {
         const d = a.endsWith('_r') ? 1 : -1;
         const feint = p < 0.45 ? -d * (p / 0.45) : d * ((p - 0.45) / 0.55);
@@ -2335,10 +2723,15 @@
 
       if (p >= 1) { actor.animName = 'idle_ready'; actor.animT = 0; }
     } else {
+      const armWave = Math.sin(performance.now() * 0.0052);
+      const armWave2 = Math.cos(performance.now() * 0.0038);
       torsoPitch += breath * 0.04;
       rig.chest.scale.y = 1.0 + breath * 0.022;
-      rX += breath * 0.032;
-      lX += breath * 0.028;
+      rX += breath * 0.045 + armWave * 0.042;
+      rY += armWave2 * 0.055 * s;
+      rElbowX += armWave * 0.045;
+      lX += breath * 0.040 - armWave * 0.038;
+      lY += armWave2 * 0.045 * s;
       if (Math.abs(actor.z - b.z) < 0.95 && isIncoming) torsoPitch = 0.28;
       if (isIncoming) {
         const incomingBH = (b.x * s) < -0.05;
@@ -2416,7 +2809,6 @@
     const p = clamp(ic.t / ic.dur, 0, 1);
     els.introBar.classList.add('show');
 
-    // Posiciona atletas em postura oficial de apresentação
     state.player.x = 0.25; state.player.z = 1.78; state.player.vx = 0; state.player.vz = 0;
     state.ai.x = -0.25; state.ai.z = -1.78; state.ai.vx = 0; state.ai.vz = 0;
     ballMesh.position.set(0, TABLE_H + BALL_R, 0);
@@ -2424,19 +2816,16 @@
     updateCharacterPose(aiRig, state.ai, dt);
 
     if (p < 0.36) {
-      // Fase 1: Panorâmica aérea pelo estádio iluminado e telão ao vivo
       const sp = p / 0.36;
       els.introSub.textContent = 'WTT GRAND SMASH ARENA — ESTÁDIO OFICIAL & TELÃO AO VIVO';
       camera.position.set(-5.8 + sp * 9.5, 7.6 - sp * 1.4, 8.2 - sp * 4.5);
       camera.lookAt(0, 4.2 - sp * 2.5, -6.5 + sp * 4.5);
     } else if (p < 0.68) {
-      // Fase 2: Descida suave até a mesa WTT e apresentação do adversário
       const sp = (p - 0.36) / 0.32;
       els.introSub.textContent = 'APRESENTANDO MESA WTT & ADVERSÁRIO';
       camera.position.set(3.7 - sp * 2.3, 6.2 - sp * 4.2, 3.7 - sp * 2.1);
       camera.lookAt(-0.15, TABLE_H + 0.55, -1.2);
     } else {
-      // Fase 3: Enquadramento do atleta do jogador e transição para o Menu
       const sp = (p - 0.68) / 0.32;
       els.introSub.textContent = `ATLETA SELECIONADO: ${getChar(state.charId).name.toUpperCase()}`;
       camera.position.set(1.4 - sp * 1.4, 2.0 + sp * 1.6, 1.6 + sp * 2.1);
@@ -2526,9 +2915,12 @@
     const spBoost = isP ? ((0.88 + (rub.spn / 100) * 0.18) * bladeSpn) : Math.min(1.12, getDiff().ballSpeed);
     if (isP) addSigCharge(1);
 
-    // Curva lateral realista e defensável (sem exagero irreal)
-    const srvAx = clamp(serveObj.ax * spBoost, -3.1, 3.1);
+    const isHidden = isP && state.serveHidden;
+    const isFeint = isP && state.serveFeint;
+    const feintInvert = isFeint ? -1 : 1;
+    const srvAx = clamp(serveObj.ax * spBoost * feintInvert, -3.1, 3.1);
     const srvAy = clamp(serveObj.ay, -12.6, -7.6);
+    const realTopSpin = isHidden ? (serveObj.sTop < 0 ? 18 : -26) : serveObj.sTop;
 
     const b = state.ball;
     b.lastHitter = who; b.bouncesP = 0; b.bouncesAi = 0;
@@ -2537,9 +2929,10 @@
     b.serveAx = srvAx; b.serveAy = srvAy;
     b.isSmash = serveObj.id === 'fast_long'; b.isPower = false; b.isPerfect = false;
     b.isSnake = 0; b.isTwoHand = false; b.isBehindBack = false; b.isLob = false; b.wobble = false;
-    b.lastShotName = serveObj.name; b.lastAnimName = 'serve_cutscene'; b.lastPowerPct = 90; state.ai.hasHit = false;
+    b.lastShotName = `${serveObj.name}${isHidden ? ' (Oculto)' : ''}${isFeint ? ' (Finta)' : ''}`;
+    b.lastAnimName = 'serve_cutscene'; b.lastPowerPct = 90; state.ai.hasHit = false;
 
-    launchCurvedBall(startX, TABLE_H + 0.24, startZ, firstBounceX, firstBounceZ, 0.22, srvAx * 0.4, srvAy, serveObj.sTop * spBoost, serveObj.sSide * spBoost, serveObj.sCork, 0.02, 0.84);
+    launchCurvedBall(startX, TABLE_H + 0.24, startZ, firstBounceX, firstBounceZ, 0.22, srvAx * 0.4, srvAy, realTopSpin * spBoost, serveObj.sSide * spBoost * feintInvert, serveObj.sCork, 0.02, 0.84);
 
     if (isP) {
       state.player.x = startX; state.player.z = 1.74;
@@ -2552,7 +2945,7 @@
     }
 
     state.phase = 'RALLY';
-    Sound.playHit('serve', rub.type, Math.abs(serveObj.sTop) + Math.abs(serveObj.sSide), 0.95);
+    Sound.playHit('serve', rub.type, Math.abs(realTopSpin) + Math.abs(serveObj.sSide), 0.95);
     updateSpinWidget(); updateScoreUI();
     if (state.online.active && isP) sendNet({ type: 'serve', serveId: serveObj.id, target: tk });
   }
@@ -2563,33 +2956,48 @@
     const dir = isP ? -1 : 1, srvZ = isP ? 1.74 : -1.74, srvX = isP ? -0.20 : 0.20, s = rig.lefty ? -1 : 1;
 
     rig.root.position.set(srvX, 0, srvZ);
-    rig.root.rotation.y = rig.baseYaw + (0.18 * s * (isP ? 1 : -1));
-    rig.torso.rotation.set(0.18, 0, 0);
+    rig.root.rotation.y = rig.baseYaw;
+    rig.torso.position.y = 0.78;
+    rig.torso.rotation.set(0.20, 0, 0);
 
-    const camSide = isP ? 1.18 : -1.18, zoom = cs.t > cs.dur * 0.72 ? 0.85 : 1.0;
-    camera.position.set(srvX + camSide * zoom, TABLE_H + 0.82, srvZ + dir * 1.48 * zoom);
-    camera.lookAt(srvX, TABLE_H + 0.25, srvZ + dir * 0.25);
+    rig.racketGrp.visible = true;
+    updateGripVisuals(rig, 'fh');
 
-    const p = cs.t / cs.dur, ballX = srvX + (isP ? 0.14 : -0.14), ballZ = srvZ + dir * 0.30;
-    if (p < 0.32) {
-      const sub = (p / 0.32) * 2;
-      ballMesh.position.set(ballX, TABLE_H + BALL_R + Math.abs(Math.sin(sub * Math.PI)) * 0.22, ballZ);
+    const camSide = isP ? 1.24 : -1.24, zoom = cs.t > cs.dur * 0.72 ? 0.88 : 1.0;
+    camera.position.set(srvX + camSide * zoom, TABLE_H + 0.86, srvZ + dir * 1.54 * zoom);
+    camera.lookAt(srvX, TABLE_H + 0.32, srvZ + dir * 0.32);
+
+    const p = cs.t / cs.dur;
+    const ballX = srvX + (isP ? -0.22 * s : 0.22 * s);
+    const ballZ = srvZ + dir * 0.36;
+
+    if (p < 0.30) {
+      const sub = (p / 0.30) * 2;
+      ballMesh.position.set(ballX, TABLE_H + BALL_R + Math.abs(Math.sin(sub * Math.PI)) * 0.20, ballZ);
       if (sub > 0.95 && !cs.bounced1) { cs.bounced1 = true; Sound.playBounce(0.7, 0); }
       if (sub > 1.92 && !cs.bounced2) { cs.bounced2 = true; Sound.playBounce(0.7, 0); }
-      rig.lArm.rotation.set(-0.2, 0, 0); rig.rArm.rotation.set(-0.2, 0, 0);
-    } else if (p < 0.50) {
-      ballMesh.position.set(ballX, TABLE_H + 0.16, ballZ);
-      rig.lArm.rotation.set(0.05, 0, 0); rig.rArm.rotation.set(-0.45, -0.3 * s, 0);
-    } else if (p < 0.86) {
-      const tp = (p - 0.50) / 0.36;
-      ballMesh.position.set(ballX, TABLE_H + 0.16 + Math.sin(tp * Math.PI) * (cs.serveObj.highToss ? 1.45 : 0.68), ballZ);
-      ballMesh.rotation.x += dt * 14;
+      rig.lArm.rotation.set(-0.25, 0, 0);
+      rig.rArm.rotation.set(-0.18, -0.25 * s, 0);
+      rig.rElbow.rotation.set(-0.45, 0, 0);
+    } else if (p < 0.48) {
+      ballMesh.position.set(ballX, TABLE_H + 0.18, ballZ);
+      rig.lArm.rotation.set(0.10, 0, 0);
+      rig.rArm.rotation.set(-0.55, -0.45 * s, 0);
+      rig.rElbow.rotation.set(-0.55, 0, 0);
+    } else if (p < 0.84) {
+      const tp = (p - 0.48) / 0.36;
+      ballMesh.position.set(ballX, TABLE_H + 0.18 + Math.sin(tp * Math.PI) * (cs.serveObj.highToss ? 1.40 : 0.65), ballZ);
+      ballMesh.rotation.x += dt * 16;
       rig.lArm.rotation.set(0.65 * Math.sin(tp * Math.PI), 0, 0);
-      rig.rArm.rotation.set(-0.5 + tp * 0.95, 0.2 * s, 0);
+      rig.rArm.rotation.set(-0.62 + tp * 0.55, -0.35 * s, 0);
+      rig.rElbow.rotation.set(-0.50, 0, 0);
     } else {
+      const hitP = (p - 0.84) / 0.16;
       ballMesh.position.set(ballX, TABLE_H + 0.22, ballZ);
       sparkMesh.position.copy(ballMesh.position); sparkMesh.visible = true;
-      rig.rArm.rotation.set(0.75, 0.45 * s, 0);
+      rig.torso.rotation.set(0.22, 0.35 * s * hitP, 0);
+      rig.rArm.rotation.set(-0.05 + hitP * 0.45, 0.18 * s, 0);
+      rig.rElbow.rotation.set(-0.25, 0, 0);
       if (!cs.struck) { cs.struck = true; Sound.playHit('serve', 'smooth', 32, 1.0); }
     }
     if (cs.t >= cs.dur) launchServeBall(cs.who, cs.serveObj);
@@ -2604,7 +3012,7 @@
   }
 
   /* =========================================================================
-     7. FÍSICA REALISTA DE DEVOLUÇÃO DE EFEITO, SISTEMA COZINHAR E IA TÁTICA (+100 COMBINAÇÕES)
+     7. FÍSICA REALISTA DE DEVOLUÇÃO DE EFEITO, SISTEMA COZINHAR E IA TÁTICA
      ========================================================================= */
   function applyPlayerStroke(gData) {
     try {
@@ -2614,8 +3022,8 @@
       const rub = getRub(side === 'fh' ? state.fhRubId : state.bhRubId);
       const blade = getBlade(state.bladeId);
 
-      const incomingTopSpin = b.spinTop;   // > 0: topspin vindo | < 0: backspin vindo
-      const incomingSideSpin = b.spinSide; // > 0: curva direita | < 0: curva esquerda
+      const incomingTopSpin = b.spinTop;
+      const incomingSideSpin = b.spinSide;
 
       const power = Math.max(0.05, Number(gData.power) || 0.72);
       const g = gData.gesture || 'topspin';
@@ -2631,7 +3039,6 @@
       else if (state.dev.alwaysGreen && (zone === 'red' || zone === 'orange')) zone = 'green';
 
       const ctlBonus = (blade.ctl - 90) * 0.0035;
-      // Se DEV "100% Acerto em Qualquer Força" estiver ligado, anula erro por potência!
       const greenHitChance = state.dev.godLuck ? 1.0 : clamp(1.0 - (Math.max(0, powerPct - 100) / 80) * 0.05 + ctlBonus, 0.12, 1.0);
 
       let hitOk = true;
@@ -2653,16 +3060,25 @@
 
       const sideBuff = side === 'fh' ? ch.fhBuff : ch.bhBuff;
       const rallyPace = getRallySpeedMultiplier();
-      const rubSpd = 0.86 + (rub.spd / 100) * 0.26;
-      const rubSpn = 0.85 + (rub.spn / 100) * 0.24;
+      const boosterMul = state.boosterPoints > 0 ? 1.15 : 1.0;
+      const wearVal = side === 'fh' ? state.wearFH : state.wearBH;
+      const wearMul = 0.86 + (wearVal / 100) * 0.14;
+      const statSpd = ch.stats ? (0.90 + (ch.stats.vel / 100) * 0.15) : 1.0;
+      const statSpin = ch.stats ? (0.90 + (ch.stats.spin / 100) * 0.15) : 1.0;
+
+      const rubSpd = (0.86 + (rub.spd / 100) * 0.26) * wearMul * boosterMul * statSpd;
+      const rubSpn = (0.85 + (rub.spn / 100) * 0.24) * wearMul * boosterMul * statSpin;
       const bladeSpd = 0.88 + (blade.spd / 100) * 0.20;
       const bladeSpn = 0.88 + (blade.spn / 100) * 0.18;
       const powerSpdFactor = power <= 1.0 ? (0.88 + power * 0.20) : (1.08 + overPower * 0.22);
       const baseT = 0.56 / Math.max(0.28, (rubSpd * bladeSpd * Math.sqrt(rallyPace) * powerSpdFactor * (0.88 + sideBuff * 0.12)));
 
+      if (side === 'fh') state.wearFH = Math.max(40, state.wearFH - 0.35);
+      else state.wearBH = Math.max(40, state.wearBH - 0.35);
+
       let ax = clamp((gData.dx || 0) * 0.80 * pScale, -2.2, 2.2);
-      let ay = -(11.5 + Math.min(2.2, power * 1.7) + overPower * 2.2);
-      let sTop = 32 * rubSpn * bladeSpn * pScale, sSide = ax * 7.0 * bladeSpn, sCork = 0;
+      let ay = -(12.2 + Math.min(2.6, power * 1.9) + overPower * 2.4);
+      let sTop = 34 * rubSpn * bladeSpn * pScale, sSide = ax * 7.0 * bladeSpn, sCork = 0;
       let flightT = baseT, rowPref = clamp(8 + Math.min(3.5, power * 2.4), 2, 11.4), netClear = 0.11;
       let rest = clamp(0.82 + overPower * 0.03, 0.72, 0.95);
       let isSmash = powerPct >= 260, isPower = powerPct >= 140, isSnake = 0, isLob = false;
@@ -2670,23 +3086,22 @@
       let spinMismatchError = '';
 
       if (g === 'power_topspin') {
-        isPower = true; ay = -(13.2 + Math.min(2.5, power * 2.0) + overPower * 2.4); ax = clamp((gData.dx || 0) * 0.95 * pScale, -2.3, 2.3);
-        sTop = 44 * rubSpn * bladeSpn * (isPerfect ? ch.perfBuff : 1) * (1 + overPower * 0.16); flightT = baseT * 0.87; rowPref = 10.6; netClear = 0.10;
+        isPower = true; ay = -(14.2 + Math.min(2.8, power * 2.2) + overPower * 2.6); ax = clamp((gData.dx || 0) * 0.95 * pScale, -2.3, 2.3);
+        sTop = 48 * rubSpn * bladeSpn * (isPerfect ? ch.perfBuff : 1) * (1 + overPower * 0.16); flightT = baseT * 0.87; rowPref = 10.6; netClear = 0.10;
         shotName = 'Power Topspin'; anim = `${side}_power_topspin`;
       } else if (g === 'smash') {
         isSmash = true; ay = -(13.4 + Math.min(2.5, power * 1.8) + overPower * 2.5); ax = clamp((gData.dx || 0) * 0.45, -1.1, 1.1);
         sTop = 18 * bladeSpn; flightT = baseT * 0.73; rowPref = 10.8; netClear = 0.055; rest = clamp(0.86 + overPower * 0.03, 0.84, 0.96);
         shotName = 'Smash Direto'; anim = `${side}_smash`;
       } else if (g === 'cozinhar' || g === 'push') {
-        // SISTEMA DE COZINHAR (AMORTECER E NEUTRALIZAR EFEITOS NA RECEPÇÃO DE SAQUE OU BOLA CURTA)
         ax = clamp((gData.dx || 0) * 0.35 - incomingSideSpin * 0.025, -0.8, 0.8);
         ay = -9.4;
         sTop = -14 * rubSpn * bladeSpn;
         sSide = 0;
         flightT = Math.max(0.56, baseT * 1.12);
-        rowPref = 2.6; // Devolve curto e seguro perto da rede
+        rowPref = 2.6;
         netClear = 0.075;
-        rest = 0.70; // Amortece o quique
+        rest = 0.70;
         isSmash = false; isPower = false;
         shotName = 'Cozinhar (Toque Curto)';
         anim = `${side}_cozinhar`;
@@ -2704,7 +3119,6 @@
         sTop = 34 * rubSpn * bladeSpn; sSide = ax * 7.2; sCork = 12; flightT = baseT * 0.90; rowPref = 8.5; netClear = 0.11;
         shotName = side === 'bh' ? 'Strawberry Flick' : 'Banana Flick'; anim = side === 'bh' ? 'bh_banana_flick' : 'fh_flick';
       } else if (g === 'sidespin' || g === 'sidespin_l' || g === 'sidespin_r') {
-        // Curva lateral realista e defensável (sem exagero >100km/h com curva absurda)
         const sDir = g === 'sidespin_l' ? -1 : (g === 'sidespin_r' ? 1 : ((gData.dx || (side === 'bh' ? -1 : 1)) >= 0 ? 1 : -1));
         ax = sDir * clamp(2.1 + Math.min(1.6, power * 0.95), 1.8, 3.7);
         ay = -10.8;
@@ -2714,7 +3128,6 @@
         shotName = sDir < 0 ? 'Curva Esquerda' : 'Curva Direita';
         anim = side === 'fh' ? (sDir < 0 ? 'fh_sidespin_l' : 'fh_sidespin_r') : (sDir < 0 ? 'bh_sidespin_l' : 'bh_sidespin_r');
       } else if (g === 'snake' || g === 'snake_l' || g === 'snake_r') {
-        // Snake realista: curva acentuada mas dentro de velocidade humanamente defensável (55-88 km/h)
         isSnake = g === 'snake_l' ? -1 : (g === 'snake_r' ? 1 : ((gData.dx || (side === 'bh' ? -1 : 1)) >= 0 ? 1 : -1));
         ax = isSnake * clamp(3.4 + Math.min(1.4, power * 0.75), 3.0, 4.8);
         ay = -8.8;
@@ -2735,8 +3148,6 @@
         anim = `${side}_drive`;
       }
 
-      // FÍSICA REAL DE REAÇÃO AO EFEITO RECEBIDO (SPIN RESPONSE)
-      // 1) Smash direto ou batida reta contra Backspin pesado puxa a bola para baixo (rede) se não houver compensação
       if (!state.dev.godLuck && !ch.antiChop && incomingTopSpin < -18 && (g === 'smash' || (g === 'topspin' && power < 0.48))) {
         const backspinDrag = Math.abs(incomingTopSpin) / 35;
         if (Math.random() < clamp(backspinDrag * 0.78, 0.25, 0.88)) {
@@ -2744,14 +3155,12 @@
           spinMismatchError = 'Backspin puxou a bola na rede (use Cozinhar ou Topspin)!';
         }
       }
-      // 2) Bloqueio passivo ou drive alto contra Topspin muito pesado faz a bola subir demais (para fora)
       if (!state.dev.godLuck && incomingTopSpin > 36 && (g === 'chop' || (g === 'block' && power > 1.35))) {
         if (Math.random() < 0.58) {
           hitOk = false;
           spinMismatchError = 'Topspin pesado levantou a bola para fora!';
         }
       }
-      // 3) Cozinhar neutraliza backspin e sidespin perfeitamente
       if (g === 'cozinhar' && (incomingTopSpin < -12 || Math.abs(incomingSideSpin) > 14)) {
         hitOk = true;
       }
@@ -2791,7 +3200,7 @@
       let targetX = zPick.x, targetZ = zPick.z;
       if (!hitOk) {
         if (spinMismatchError && spinMismatchError.includes('rede')) {
-          targetZ = -0.05; // Vai direto na rede pelo excesso de backspin
+          targetZ = -0.05;
         } else if (powerPct > 100 && zone !== 'red') {
           if (Math.random() < 0.65) targetZ = -HALF_L - 0.16 - Math.random() * 0.24;
           else targetX = (Math.random() > 0.5 ? 1 : -1) * (HALF_W + 0.14);
@@ -2812,7 +3221,6 @@
 
       launchCurvedBall(b.x, Math.max(TABLE_H + 0.12, b.y), b.z, targetX, targetZ, flightT, ax, ay, sTop, sSide, sCork, targetZ === -0.05 ? -0.08 : netClear, rest);
 
-      // Para Snake e Curvas Laterais, mantém velocidade realista (48-92 km/h) para ser humanamente defensável
       if (isSnake !== 0 || g === 'sidespin_l' || g === 'sidespin_r') {
         state.currentKmh = clamp(state.currentKmh, 48, 92);
       } else if (power > 1.0 && !state.dev.godLuck) {
@@ -2846,7 +3254,6 @@
     }
   }
 
-  // IA PROFISSIONAL VARIADA (+100 COMBINAÇÕES TÁTICAS) COM DOIS MODOS SEPARADOS (IA PURA VS CONTRA ATLETA)
   function aiHitBall() {
     const b = state.ball, diff = getDiff();
     const isAthleteMode = state.opponentMode === 'athlete' && !state.online.active;
@@ -2875,7 +3282,6 @@
 
     const willFail = Math.random() < failChance;
 
-    // Seleção Tática Dinâmica (+100 combinações de padrões: cruzada, paralela, chop/cozinhar, snake, bloqueio, contra-loop)
     let colPref = 4.5 + (Math.random() - 0.5) * 8;
     const pX = state.player.x;
     if (state.diffId === 'adaptive' && Math.random() < 0.78) {
@@ -2883,11 +3289,10 @@
       els.adaptBadge.style.display = 'block';
       els.adaptBadge.textContent = `IA ADAPTATIVA: MIRANDO ${state.adapt.weakSide.toUpperCase()}`;
     } else if (Math.random() < diff.smartAim) {
-      // Alterna organicamente entre atacar o lado aberto ou surpreender no contrapé
       if (Math.random() < 0.74) {
         colPref = Math.abs(pX) > 0.22 ? (pX > 0 ? 0.8 + Math.random() * 2.2 : 6.8 + Math.random() * 2.2) : (Math.random() > 0.5 ? 1.2 : 7.8);
       } else {
-        colPref = clamp(4.5 + pX * 4.5, 1.0, 8.0); // Contrape no corpo
+        colPref = clamp(4.5 + pX * 4.5, 1.0, 8.0);
       }
     }
     let rowPref = 7.2 + Math.random() * 4.0;
@@ -2901,11 +3306,9 @@
     let isSmash = false, isPower = false, isSnake = 0, isTwoHand = false, isLob = false;
     let anim = aiSide === 'bh' ? 'bh_topspin' : 'fh_topspin';
 
-    // Matriz tática variada evitando repetição consecutiva
     const roll = Math.random();
     if (wasServe) {
       if (b.spinTop < -16 && roll < 0.38) {
-        // Cozinha curto na recepção de saque cortado
         ax = 0; ay = -9.5; sTop = -14; rowPref = 2.6; flightT = baseT * 1.12; rest = 0.72; anim = aiSide === 'bh' ? 'bh_cozinhar' : 'fh_cozinhar';
       } else if (b.z > -0.78 && (roll < diff.flickProb || (oppCh && oppCh.style === 'flick'))) {
         ax = (b.x >= 0 ? -2.4 : 2.4); ay = -12.0; sTop = 34; sSide = ax * 7.0; flightT = baseT * 0.90; anim = 'bh_banana_flick';
@@ -2930,11 +3333,9 @@
       isPower = true; ay = -13.8; sTop = 42 * diff.ballSpeed; flightT = baseT * 0.87;
       if (aiSide === 'bh' && Math.random() < 0.45) { isTwoHand = true; anim = 'bh_two_hand'; } else anim = aiSide === 'bh' ? 'bh_power_topspin' : 'fh_power_topspin';
     } else if (roll < diff.powerProb * 0.65 + 0.16 && state.ai.lastAiTactic !== 'chop') {
-      // Variação repentina para chop / corte pesado
       ax = (Math.random() - 0.5) * 1.2; ay = -8.2; sTop = -28; rowPref = 7.8; flightT = baseT * 1.18; rest = 0.78; anim = aiSide === 'bh' ? 'bh_chop' : 'fh_chop';
       state.ai.lastAiTactic = 'chop';
     } else if (roll < diff.powerProb * 0.65 + 0.28 && state.ai.lastAiTactic !== 'short') {
-      // Variação curta (cozinhar) para quebrar o ritmo
       ax = 0; ay = -9.6; sTop = -16; rowPref = 2.6; flightT = baseT * 1.10; rest = 0.72; anim = aiSide === 'bh' ? 'bh_cozinhar' : 'fh_cozinhar';
       state.ai.lastAiTactic = 'short';
     } else {
@@ -3007,10 +3408,28 @@
     addFeed(`${winner === 'player' ? 'PONTO SEU' : 'PONTO ADV.'} — ${reason}`, winner === 'player' ? '#22c55e' : '#f43f5e');
 
     const p = state.pPts, a = state.aiPts;
+    if (state.boosterPoints > 0) state.boosterPoints--;
+
+    if ((p === 10 || a === 10) && p !== a) {
+      const isMatchPt = (p === 10 && state.pSets === state.setsToWin - 1) || (a === 10 && state.aiSets === state.setsToWin - 1);
+      Sound.announce(isMatchPt ? `Match Point! ${p} a ${a}` : `Set Point! ${p} a ${a}`);
+    } else {
+      Sound.announce(`${p} a ${a}`);
+    }
+
     if ((p >= 11 || a >= 11) && Math.abs(p - a) >= 2) {
       if (p > a) state.pSets++; else state.aiSets++;
       if (state.pSets >= state.setsToWin || state.aiSets >= state.setsToWin) {
         updateScoreUI(); state.phase = 'MATCH_OVER';
+        Sound.announce(state.pSets >= state.setsToWin ? 'Fim de jogo! Vitoria!' : 'Fim de partida!');
+        if (state.pSets >= state.setsToWin && state.career.activeEventId) {
+          const ev = CAREER_EVENTS.find(x => x.id === state.career.activeEventId);
+          if (ev) {
+            state.career.rank = Math.min(state.career.rank, ev.rewardRank);
+            if (!state.career.titles.includes(ev.trophy)) state.career.titles.push(ev.trophy);
+            savePrefs();
+          }
+        }
         setTimeout(() => {
           document.getElementById('over-title').textContent = state.pSets >= state.setsToWin ? 'VITÓRIA NA PARTIDA' : 'FIM DE PARTIDA';
           document.getElementById('over-score').textContent = `${state.pSets} - ${state.aiSets}`;
@@ -3019,7 +3438,7 @@
         }, 900);
         return;
       } else {
-        state.pPts = 0; state.aiPts = 0;
+        state.pPts = 0; state.aiPts = 0; state.lastTowelSum = 0;
         state.firstServer = state.firstServer === 'player' ? 'ai' : 'player';
         state.server = state.firstServer; state.serveInTurn = 1;
       }
@@ -3030,6 +3449,18 @@
     }
     updateScoreUI();
 
+    const curSum = state.pPts + state.aiPts;
+    if (!state.online.active && !state.robot.active && curSum > 0 && curSum % 6 === 0 && curSum !== state.lastTowelSum) {
+      state.lastTowelSum = curSum;
+      state.phase = 'TOWEL_BREAK';
+      document.getElementById('tw-wear-fh').textContent = `${Math.round(state.wearFH)}%`;
+      document.getElementById('tw-wear-bh').textContent = `${Math.round(state.wearBH)}%`;
+      document.getElementById('tw-booster-st').textContent = state.boosterPoints > 0 ? `Ativo (${state.boosterPoints} pts)` : 'Inativo';
+      document.getElementById('modal-towel').classList.add('open');
+      Sound.announce('Pausa para toalha');
+      return;
+    }
+
     if (winner === 'player' && (state.rallyCount <= 3 || state.ball.isSmash || state.ball.isPerfect)) {
       const rps = Math.round(Math.abs(state.ball.spinTop) + Math.abs(state.ball.spinSide));
       if (startSlowMoReplay(`${state.currentKmh} km/h · ${rps} rps · ${state.ball.lastShotName} · ${state.ball.lastZoneName}`)) return;
@@ -3039,6 +3470,11 @@
 
   function startNextPoint() {
     state.pendingShot = null;
+    if (state.robot.active) {
+      state.phase = 'RALLY';
+      state.robot.timer = 0.2;
+      return;
+    }
     if (state.server === 'player') {
       if (state.dev.autoplay && !state.online.active) { startServeSequence('player', SERVES[Math.floor(Math.random() * SERVES.length)]); return; }
       state.phase = 'SERVE_SELECT';
@@ -3136,9 +3572,35 @@
     if (state.phase === 'AI_SERVE_PREP') { if (!state.online.active) { state.aiServeTimer -= dt; if (state.aiServeTimer <= 0) startServeSequence('ai', SERVES[Math.floor(Math.random() * SERVES.length)]); } return; }
     if (state.phase !== 'RALLY') return;
 
+    // Lógica do Modo Treino: Robô Lançador WTT
+    if (state.robot.active && b.vz >= 0 && (b.y <= BALL_R + 0.02 || b.bouncesP >= 2 || b.z > 2.2 || state.rallyCount === 0)) {
+      state.robot.timer -= dt;
+      if (state.robot.timer <= 0) {
+        const interval = 60 / Math.max(15, state.robot.freq);
+        state.robot.timer = interval;
+        const dirMode = state.robot.dir;
+        let colPref = 4.5;
+        if (dirMode === 'fh') colPref = 7.5;
+        else if (dirMode === 'bh') colPref = 1.5;
+        else if (dirMode === 'alt') { colPref = (state.robot.altIdx++ % 2 === 0) ? 7.5 : 1.5; }
+        else if (dirMode === 'rand') colPref = 1 + Math.random() * 7.5;
+        const zPick = pickTableZone(1, colPref, 8.2);
+        const sp = state.robot.spinType === 'mixed' ? ['topspin', 'backspin', 'sidespin_l', 'sidespin_r', 'dead'][Math.floor(Math.random() * 5)] : state.robot.spinType;
+        let sTop = 32, sSide = 0, ax = 0;
+        if (sp === 'backspin') { sTop = -28; }
+        else if (sp === 'sidespin_l') { sTop = 10; sSide = -26; ax = -2.2; }
+        else if (sp === 'sidespin_r') { sTop = 10; sSide = 26; ax = 2.2; }
+        else if (sp === 'dead') { sTop = 0; sSide = 0; }
+        const fT = 0.58 / (state.robot.speedPct / 100);
+        b.lastHitter = 'ai'; b.bouncesP = 0; b.bouncesAi = 0; b.isServe = false; b.serveStage = 0;
+        launchCurvedBall(0, TABLE_H + 0.36, -HALF_L - 0.05, zPick.x, zPick.z, fT, ax, -11.8, sTop, sSide, 0, 0.11, 0.82);
+        Sound.playHit('topspin', 'smooth', 25, 0.85);
+        updateSpinWidget();
+      }
+    }
+
     const diff = getDiff(), rallyPace = getRallySpeedMultiplier();
 
-    // Footwork suave com interpolação amortecida (zero teleporte)
     const pInt = computeInterceptionPoint(1);
     const oldPx = state.player.x, oldPz = state.player.z;
     const pDampX = 1 - Math.exp(-10.5 * Math.sqrt(rallyPace) * dt);
@@ -3175,7 +3637,6 @@
       b.vx *= drag; b.vz *= drag;
       b.x += b.vx * sDt; b.y += b.vy * sDt; b.z += b.vz * sDt;
 
-      // Rotação visual real da bola 3★ (topspin gira para frente, backspin para trás, sidespin lateralmente)
       ballMesh.rotation.x += b.spinTop * sDt * 1.15;
       ballMesh.rotation.y += b.spinSide * sDt * 1.15;
       ballMesh.rotation.z += b.spinCork * sDt * 0.85;
@@ -3208,19 +3669,28 @@
             break;
           }
 
-          const zKick = b.spinTop > 10 ? clamp(1.0 + (b.spinTop / 45) * 0.15, 1.08, 1.15)
-                      : (b.spinTop < -10 ? clamp(1.0 + (b.spinTop / 36) * 0.20, 0.80, 0.90) : 1.0);
+          const zKick = b.spinTop > 10 ? clamp(1.0 + (b.spinTop / 45) * 0.16, 1.08, 1.18)
+                      : (b.spinTop < -10 ? clamp(1.0 + (b.spinTop / 36) * 0.22, 0.78, 0.90) : 1.0);
           b.vy = Math.abs(b.vy) * b.restitution;
           b.vz *= zKick;
           b.vx += clamp(b.spinSide * 0.028, -1.25, 1.25);
           b.isSnake = 0;
+
+          const nearEdgeX = Math.abs(Math.abs(b.x) - HALF_W) < 0.022;
+          const nearEdgeZ = Math.abs(Math.abs(b.z) - HALF_L) < 0.025;
+          if (!b.isServe && (nearEdgeX || nearEdgeZ) && Math.random() < 0.22) {
+            b.vx += (Math.random() - 0.5) * 2.4;
+            b.vy *= 0.65;
+            addFeed('BOLA NA QUINA (EDGE BALL)!', '#facc15');
+            if (b.lastHitter === 'player') { state.player.animName = 'celebrate_hand_up'; state.player.animT = 0; state.player.animDur = 0.7; }
+          }
 
           if (b.z > 0) { b.bouncesP++; if (b.bouncesP >= 2) { awardPoint('ai', 'Dois quiques no seu lado'); return; } }
           else { b.bouncesAi++; if (b.bouncesAi >= 2) { awardPoint('player', 'Dois quiques no lado adversário'); return; } }
         }
       }
 
-      if (!state.online.active && b.vz < 0 && b.bouncesAi === 1 && !state.ai.hasHit) {
+      if (!state.online.active && !state.robot.active && b.vz < 0 && b.bouncesAi === 1 && !state.ai.hasHit) {
         const aiContactZ = state.ai.z + 0.42;
         if (b.z <= aiContactZ || (b.y < TABLE_H + 0.14 && b.vy < 0 && b.z < -0.5)) { aiHitBall(); break; }
       }
@@ -3247,6 +3717,10 @@
       } else if (b.vz < 0) state.timing.active = false;
 
       if (b.y <= BALL_R || Math.abs(b.x) > 4.8 || b.z > 11.2 || b.z < -11.2) {
+        if (state.robot.active) {
+          b.y = BALL_R; b.vz = 0; state.rallyCount = 0;
+          break;
+        }
         if (b.lastHitter === 'player') awardPoint(b.bouncesAi >= 1 ? 'player' : 'ai', b.bouncesAi >= 1 ? 'Winner' : 'Bola para fora');
         else awardPoint(b.bouncesP >= 1 ? 'ai' : 'player', b.bouncesP >= 1 ? 'Bola não alcançada' : 'Bola adversária para fora');
         return;
@@ -3494,13 +3968,15 @@
   });
 
   /* =========================================================================
-     11. UI, INDICADOR TÁTICO DE EFEITO, MODOS DE OPONENTE E LOOP PRINCIPAL
+     11. UI, INDICADOR TÁTICO DE EFEITO, CRIADOR, ROBÔ, CARREIRA E LOOP PRINCIPAL
      ========================================================================= */
   function updateScoreUI() {
     els.pSets.textContent = state.pSets; els.aiSets.textContent = state.aiSets;
     els.pPts.textContent = state.pPts; els.aiPts.textContent = state.aiPts;
     els.lblP.textContent = getChar(state.charId).name.split(' ')[0].toUpperCase();
-    if (state.online.active) {
+    if (state.robot.active) {
+      els.lblAi.textContent = 'ROBO';
+    } else if (state.online.active) {
       els.lblAi.textContent = 'ONLINE';
     } else if (state.opponentMode === 'pure_ai') {
       els.lblAi.textContent = `IA ${getDiff().short}`;
@@ -3516,7 +3992,6 @@
     updateArenaScoreboard();
   }
 
-  // Indicador tático compacto superior esquerdo: mostra o efeito atual e o golpe ideal para devolver
   function updateSpinWidget() {
     const b = state.ball;
     if (state.phase !== 'RALLY' || b.vz <= 0) {
@@ -3558,7 +4033,6 @@
   function applyOpponentAppearance() {
     if (state.online.active) return;
     if (state.opponentMode === 'pure_ai') {
-      // Visual neutro/técnico para o Modo IA Pura
       state.ai.charId = 'pure_ai';
       aiRig.shirtMat.color.setHex(0x1e293b);
       aiRig.skinMat.color.setHex(0x94a3b8);
@@ -3590,6 +4064,7 @@
     Sound.stopLobbyMusic();
     els.demoBadge.style.display = 'none';
     state.pSets = 0; state.aiSets = 0; state.pPts = 0; state.aiPts = 0;
+    state.wearFH = 100; state.wearBH = 100; state.boosterPoints = 0; state.lastTowelSum = 0;
     state.server = state.online.active ? (state.online.isHost ? 'player' : 'ai') : 'player';
     state.firstServer = state.server; state.serveInTurn = 1; state.rallyCount = 0; state.matchStarted = true;
     state.sigCharge = 0; state.sigArmed = false; updateSignatureUI();
@@ -3602,27 +4077,33 @@
 
   function savePrefs() {
     try {
-      localStorage.setItem('wtt3d_v7_studio', JSON.stringify({
+      const customCh = getChar('custom_pro');
+      localStorage.setItem('wtt3d_v8_studio4k', JSON.stringify({
         charId: state.charId, opponentMode: state.opponentMode, oppCharId: state.oppCharId, grip: state.grip,
-        fhRubId: state.fhRubId, bhRubId: state.bhRubId, bladeId: state.bladeId,
+        arenaId: state.arenaId, fhRubId: state.fhRubId, bhRubId: state.bhRubId, bladeId: state.bladeId,
         sigVariant: state.sigVariant, fhCol: state.fhCol, bhCol: state.bhCol,
         tblCol: state.tblCol, ballCol: state.ballCol, controlMode: state.controlMode,
         btnChargeMs: state.btnChargeMs, setsToWin: state.setsToWin, diffId: state.diffId,
         camIndex: state.camIndex, showTrajectory: state.dev.showTrajectory,
         skinMode: state.skinMode, customShirtCol: state.customShirtCol, customLefty: state.customLefty,
         bodyProps: state.bodyProps, playerTransparent: state.playerTransparent,
-        bgmEnabled: Sound.bgmEnabled, hideUpdateLog: state.hideUpdateLog
+        bgmEnabled: Sound.bgmEnabled, narratorEnabled: Sound.narratorEnabled, hideUpdateLog: state.hideUpdateLog,
+        career: state.career,
+        customChar: { name: customCh.name, hair: customCh.hair, skin: customCh.skin, shirt: customCh.shirt, shortCol: customCh.shortCol, shoeCol: customCh.shoeCol, hairStyle: customCh.hairStyle, sleeveless: customCh.sleeveless, grip: customCh.grip, lefty: customCh.lefty, stats: customCh.stats }
       }));
     } catch (_) {}
   }
   function loadPrefs() {
     try {
-      const p = JSON.parse(localStorage.getItem('wtt3d_v7_studio') || 'null');
+      const p = JSON.parse(localStorage.getItem('wtt3d_v8_studio4k') || 'null');
       if (!p) return;
       Object.keys(p).forEach(k => {
         if (k === 'showTrajectory') state.dev.showTrajectory = !!p[k];
         else if (k === 'bgmEnabled') Sound.bgmEnabled = !!p[k];
+        else if (k === 'narratorEnabled') Sound.narratorEnabled = !!p[k];
         else if (k === 'bodyProps' && p[k]) Object.assign(state.bodyProps, p[k]);
+        else if (k === 'career' && p[k]) Object.assign(state.career, p[k]);
+        else if (k === 'customChar' && p[k]) Object.assign(getChar('custom_pro'), p[k]);
         else if (p[k] !== undefined) state[k] = p[k];
       });
     } catch (_) {}
@@ -3675,7 +4156,7 @@
     state.charId = c.id;
     state.grip = c.grip;
     devChar.value = c.id;
-    if (autoEquipOfficial) {
+    if (autoEquipOfficial && !c.isCustomSlot) {
       state.bladeId = c.bladeId || 'viscaria';
       state.fhRubId = c.fhRubId || 'h3neo';
       state.bhRubId = c.bhRubId || 'tenergy05';
@@ -3895,6 +4376,143 @@
     els.modalUlog.classList.remove('open');
   });
 
+  // BOTÃO TROCA RÁPIDA DE MÃO DOMINANTE NO CANTO SUPERIOR ESQUERDO (MAO: DIR / MAO: ESQ)
+  document.getElementById('btn-hand-toggle').addEventListener('click', () => {
+    Sound.init();
+    state.customLefty = !playerRig.lefty;
+    state.skinMode = 'custom';
+    applyRigAppearance(playerRig, state.charId, state.grip, state.fhRubId, state.bhRubId, state.fhCol, state.bhCol);
+    addFeed(`Mao da raquete: ${playerRig.lefty ? 'ESQUERDA (CANHOTO)' : 'DIREITA (DESTRO)'}`, '#facc15');
+    savePrefs();
+  });
+
+  document.getElementById('srv-hidden').addEventListener('change', e => state.serveHidden = e.target.checked);
+  document.getElementById('srv-feint').addEventListener('change', e => state.serveFeint = e.target.checked);
+
+  document.getElementById('btn-apply-booster').addEventListener('click', () => {
+    state.wearFH = 100; state.wearBH = 100; state.boosterPoints = 6;
+    document.getElementById('tw-wear-fh').textContent = '100%';
+    document.getElementById('tw-wear-bh').textContent = '100%';
+    document.getElementById('tw-booster-st').textContent = 'Ativo (6 pts)';
+    addFeed('BOOSTER APLICADO (+15% Spin e Velocidade)', '#22c55e');
+  });
+  const resumeFromTowel = () => {
+    document.getElementById('modal-towel').classList.remove('open');
+    state.phase = 'POINT_OVER';
+    state.pointTimer = 0.35;
+  };
+  document.getElementById('close-towel').addEventListener('click', resumeFromTowel);
+  document.getElementById('btn-resume-towel').addEventListener('click', resumeFromTowel);
+
+  const menuArena = document.getElementById('menu-arena');
+  ARENAS.forEach(a => menuArena.add(new Option(a.name, a.id)));
+  menuArena.addEventListener('change', e => { applyArenaTheme(e.target.value); savePrefs(); });
+
+  document.getElementById('menu-narrator').addEventListener('change', e => { Sound.narratorEnabled = e.target.checked; savePrefs(); });
+
+  document.getElementById('start-robot-btn').addEventListener('click', () => {
+    state.robot.active = true;
+    aiRig.root.visible = false;
+    robotGrp.visible = true;
+    document.getElementById('robot-hud').classList.add('show');
+    startNewMatch();
+    addFeed('MODO TREINO: Robo Lancador Ativado', '#38bdf8');
+  });
+  document.getElementById('btn-stop-robot').addEventListener('click', () => {
+    state.robot.active = false;
+    robotGrp.visible = false;
+    aiRig.root.visible = true;
+    document.getElementById('robot-hud').classList.remove('show');
+    els.modalMenu.classList.add('open');
+  });
+  document.getElementById('rb-spin').addEventListener('change', e => state.robot.spinType = e.target.value);
+  document.getElementById('rb-dir').addEventListener('change', e => state.robot.dir = e.target.value);
+  document.getElementById('rb-freq').addEventListener('input', e => { state.robot.freq = +e.target.value; document.getElementById('rb-freq-lbl').textContent = `${state.robot.freq} bolas/min`; });
+  document.getElementById('rb-spd').addEventListener('input', e => { state.robot.speedPct = +e.target.value; document.getElementById('rb-spd-lbl').textContent = `${state.robot.speedPct}%`; });
+
+  function renderCareerModal() {
+    document.getElementById('car-rank').textContent = `#${state.career.rank} WTT`;
+    document.getElementById('car-titles').textContent = `${state.career.titles.length} Trofeus`;
+    const list = document.getElementById('career-list'); list.innerHTML = '';
+    CAREER_EVENTS.forEach(ev => {
+      const won = state.career.titles.includes(ev.trophy);
+      const opp = getChar(ev.oppId);
+      const d = document.createElement('div'); d.className = `item-card ${won ? 'sel' : ''}`;
+      d.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;"><strong>${ev.name} (${ev.tier})</strong><span class="badge">${won ? 'CAMPEAO' : `Meta Top #${ev.rewardRank}`}</span></div><div style="font-size:10px;color:var(--muted);margin-top:3px;">Final contra ${opp.name} · Premio: ${ev.trophy}</div>`;
+      d.addEventListener('click', () => {
+        state.career.activeEventId = ev.id;
+        state.opponentMode = 'athlete';
+        state.oppCharId = ev.oppId;
+        state.diffId = ev.diffId;
+        syncOpponentModeUI();
+        document.getElementById('modal-career').classList.remove('open');
+        startNewMatch();
+      });
+      list.appendChild(d);
+    });
+  }
+  document.getElementById('open-career').addEventListener('click', () => { renderCareerModal(); document.getElementById('modal-career').classList.add('open'); });
+  document.getElementById('close-career').addEventListener('click', () => document.getElementById('modal-career').classList.remove('open'));
+  document.getElementById('mode-match-btn').addEventListener('click', () => {
+    state.career.activeEventId = null;
+    state.robot.active = false;
+    robotGrp.visible = false;
+    aiRig.root.visible = true;
+    document.getElementById('robot-hud').classList.remove('show');
+  });
+
+  const crHairSel = document.getElementById('cr-hair-style');
+  HAIR_STYLES.forEach(h => crHairSel.add(new Option(h.name, h.id)));
+  function renderCreatorSwatches() {
+    const customCh = getChar('custom_pro');
+    const buildSw = (elId, cols, curHex, onPick) => {
+      const box = document.getElementById(elId); box.innerHTML = '';
+      cols.forEach(c => {
+        const s = document.createElement('div');
+        s.className = `swatch ${curHex.toLowerCase() === c.toLowerCase() ? 'active' : ''}`;
+        s.style.background = c;
+        s.addEventListener('click', () => { onPick(c); renderCreatorSwatches(); });
+        box.appendChild(s);
+      });
+    };
+    buildSw('cr-sw-hair', HAIR_COLORS, '#' + customCh.hair.toString(16).padStart(6, '0'), c => { customCh.hair = parseInt(c.replace('#', ''), 16); });
+    buildSw('cr-sw-skin', SKIN_COLORS, '#' + customCh.skin.toString(16).padStart(6, '0'), c => { customCh.skin = parseInt(c.replace('#', ''), 16); });
+    buildSw('cr-sw-shirt', SHIRT_COLORS, state.customShirtCol, c => { state.customShirtCol = c; customCh.shirt = parseInt(c.replace('#', ''), 16); });
+    buildSw('cr-sw-short', SHORT_COLORS, '#' + customCh.shortCol.toString(16).padStart(6, '0'), c => { customCh.shortCol = parseInt(c.replace('#', ''), 16); });
+    buildSw('cr-sw-shoe', SHOE_COLORS, '#' + customCh.shoeCol.toString(16).padStart(6, '0'), c => { customCh.shoeCol = parseInt(c.replace('#', ''), 16); });
+  }
+  document.querySelectorAll('#cr-hand-pills .pill').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('#cr-hand-pills .pill').forEach(x => x.classList.remove('active')); b.classList.add('active');
+    state.customLefty = b.dataset.h === 'left';
+  }));
+  document.querySelectorAll('#cr-sleeve-pills .pill').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('#cr-sleeve-pills .pill').forEach(x => x.classList.remove('active')); b.classList.add('active');
+    getChar('custom_pro').sleeveless = b.dataset.sl === 'sleeveless';
+  }));
+  document.querySelectorAll('.cr-stat').forEach(sl => sl.addEventListener('input', e => {
+    const k = e.target.dataset.k, v = +e.target.value;
+    getChar('custom_pro').stats[k] = v;
+    document.getElementById(`cr-v-${k}`).textContent = v;
+  }));
+  document.getElementById('open-creator').addEventListener('click', () => { renderCreatorSwatches(); document.getElementById('modal-creator').classList.add('open'); });
+  document.getElementById('close-creator').addEventListener('click', () => document.getElementById('modal-creator').classList.remove('open'));
+  document.getElementById('btn-save-custom-char').addEventListener('click', () => {
+    const c = getChar('custom_pro');
+    c.name = document.getElementById('cr-name').value.trim() || 'Meu Atleta Pro';
+    c.grip = document.getElementById('cr-grip').value;
+    c.hairStyle = crHairSel.value;
+    c.lefty = state.customLefty;
+    c.fhBuff = 1.15 + (c.stats.forca / 100) * 0.38;
+    c.bhBuff = 1.15 + (c.stats.agi / 100) * 0.38;
+    state.charId = 'custom_pro';
+    state.grip = c.grip;
+    state.skinMode = 'custom';
+    applyRigAppearance(playerRig, 'custom_pro', c.grip, state.fhRubId, state.bhRubId, state.fhCol, state.bhCol);
+    updateScoreUI(); updateSignatureUI(); savePrefs();
+    document.getElementById('modal-creator').classList.remove('open');
+    addFeed(`Atleta ${c.name} equipado!`, '#22c55e');
+  });
+
   document.getElementById('btn-start').addEventListener('click', startNewMatch);
   document.getElementById('btn-rematch').addEventListener('click', startNewMatch);
   document.getElementById('btn-over-menu').addEventListener('click', () => { els.modalOver.classList.remove('open'); els.modalMenu.classList.add('open'); Sound.startLobbyMusic(); });
@@ -3953,7 +4571,6 @@
   document.getElementById('btn-skip-cs').addEventListener('click', () => { if (state.phase === 'SERVE_CUTSCENE') launchServeBall(state.cutscene.who, state.cutscene.serveObj); });
   document.getElementById('btn-skip-rp').addEventListener('click', () => { if (state.phase === 'REPLAY') { els.rpHud.classList.remove('show'); setControlsVisible(true); state.phase = 'POINT_OVER'; state.pointTimer = 0.25; } });
 
-  // PAINEL DEV EXPANDIDO (INCLUINDO 100% ACERTO EM QUALQUER FORÇA)
   document.getElementById('btn-dev').addEventListener('click', () => els.devPanel.classList.toggle('open'));
   document.getElementById('close-dev').addEventListener('click', () => els.devPanel.classList.remove('open'));
   document.getElementById('dev-god-luck').addEventListener('change', e => {
@@ -3994,7 +4611,7 @@
 
   window.addEventListener('pointerdown', () => {
     Sound.init();
-    const inLobby = els.modalMenu.classList.contains('open') || els.modalChars.classList.contains('open') || els.modalRubs.classList.contains('open') || els.modalUlog.classList.contains('open');
+    const inLobby = els.modalMenu.classList.contains('open') || els.modalChars.classList.contains('open') || els.modalRubs.classList.contains('open') || els.modalUlog.classList.contains('open') || document.getElementById('modal-creator').classList.contains('open') || document.getElementById('modal-career').classList.contains('open');
     if (inLobby && Sound.bgmEnabled && !Sound.bgmPlaying) Sound.startLobbyMusic();
   }, { once: false });
 
@@ -4017,7 +4634,7 @@
       els.demoBadge.style.display = 'none';
       updateIntroCutscene(dt);
     } else {
-      const paused = els.modalMenu.classList.contains('open') || els.modalChars.classList.contains('open') || els.modalRubs.classList.contains('open') || els.modalUlog.classList.contains('open');
+      const paused = els.modalMenu.classList.contains('open') || els.modalChars.classList.contains('open') || els.modalRubs.classList.contains('open') || els.modalUlog.classList.contains('open') || document.getElementById('modal-creator').classList.contains('open') || document.getElementById('modal-career').classList.contains('open');
       if (!state.matchStarted && paused) {
         els.demoBadge.style.display = 'block';
         updateLobbyDemo(dt, now);
@@ -4065,13 +4682,15 @@
     syncGripPillsUI(); syncBodySlidersUI();
     document.getElementById('menu-ghost').checked = !!state.playerTransparent;
     document.getElementById('menu-bgm').checked = !!Sound.bgmEnabled;
+    document.getElementById('menu-narrator').checked = !!Sound.narratorEnabled;
     devChar.value = state.charId; document.getElementById('dev-cam').value = state.camIndex;
+    menuArena.value = state.arenaId || 'wtt_smash';
+    applyArenaTheme(menuArena.value);
     tableMat.map = makeTableTexture(state.tblCol); tableMat.needsUpdate = true;
     ballMat.map = makeBallTexture(BALL_COLORS.find(x => x.id === state.ballCol) || BALL_COLORS[0]); ballMat.needsUpdate = true;
     applyRigAppearance(playerRig, state.charId, state.grip, state.fhRubId, state.bhRubId, state.fhCol, state.bhCol);
     applyOpponentAppearance();
     updateScoreUI(); updateSignatureUI(); updateSpinWidget();
-    // Inicia com a cutscene cinematográfica da arena antes de abrir o menu
     state.phase = 'INTRO_CUTSCENE';
     state.intro.t = 0;
     requestAnimationFrame(animate);
