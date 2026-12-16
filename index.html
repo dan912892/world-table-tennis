@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Tênis de Mesa 3D WTT Pro — Studio 4K Edition</title>
+<title>Tênis de Mesa 3D WTT Pro — Studio 4K & Anti-Lag Edition</title>
 <style>
   :root {
     --bg: #050811;
@@ -46,6 +46,9 @@
   .hud-btn.tac-btn { border-color: rgba(148, 163, 184, 0.35); color: #cbd5e1; background: rgba(12, 19, 36, 0.92); font-size: 8.8px; padding: 4px 8px; }
   .hud-btn.tac-btn.on-purple { border-color: #c084fc; color: #f3e8ff; background: rgba(88, 28, 135, 0.52); box-shadow: 0 0 8px rgba(168, 85, 247, 0.4); }
   .hud-btn.tac-btn.on-cyan { border-color: #38bdf8; color: #e0f2fe; background: rgba(3, 105, 161, 0.52); box-shadow: 0 0 8px rgba(56, 189, 248, 0.4); }
+  .lite-btn { background: rgba(15, 23, 42, 0.95); border: 1px solid rgba(148, 163, 184, 0.42); color: #e2e8f0; padding: 5px 11px; border-radius: 7px; font-size: 10px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.4px; cursor: pointer; white-space: nowrap; }
+  .lite-btn.on { border-color: #22c55e; color: #bbf7d0; background: rgba(20, 83, 45, 0.85); box-shadow: 0 0 10px rgba(34, 197, 94, 0.45); }
+  .menu-section.lite-highlight { border-color: rgba(34, 197, 94, 0.45); background: rgba(20, 83, 45, 0.16); }
 
   /* PLACAR WTT BROADCAST */
   #scoreboard { pointer-events: auto; background: linear-gradient(180deg, rgba(12, 20, 38, 0.96), rgba(6, 11, 22, 0.96)); border: 1px solid rgba(56, 189, 248, 0.4); border-radius: 10px; padding: 4px 12px; display: flex; align-items: center; gap: 12px; box-shadow: 0 6px 20px rgba(0,0,0,0.45); }
@@ -81,9 +84,9 @@
   .rb-title { font-size: 9.5px; font-weight: 900; color: var(--accent); letter-spacing: 0.6px; text-transform: uppercase; display: flex; justify-content: space-between; align-items: center; }
 
   /* CUTSCENES, REPLAY & MENSAGENS TÁTICAS ONLINE */
-  #intro-bar { position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%); z-index: 45; display: none; align-items: center; gap: 12px; background: rgba(6, 11, 22, 0.94); border: 1px solid rgba(56, 189, 248, 0.55); padding: 8px 16px; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.7); }
+  #intro-bar { position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%); z-index: 45; display: none; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; background: rgba(6, 11, 22, 0.94); border: 1px solid rgba(56, 189, 248, 0.55); padding: 8px 14px; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.7); max-width: calc(100vw - 20px); }
   #intro-bar.show { display: flex; }
-  #intro-sub { font-size: 11px; font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase; color: #e2e8f0; }
+  #intro-sub { font-size: 10.5px; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase; color: #e2e8f0; text-align: center; }
 
   #cutscene-bar { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 26; display: none; align-items: center; gap: 10px; background: rgba(8, 14, 26, 0.94); border: 1px solid var(--gold); padding: 7px 14px; border-radius: 10px; }
   #cutscene-bar.show { display: flex; }
@@ -328,6 +331,7 @@
   <!-- BARRA DE CUTSCENE DE INTRODUÇÃO AO ABRIR O APLICATIVO -->
   <div id="intro-bar">
     <span id="intro-sub">ARENA WTT CHAMPIONSHIP — APRESENTANDO ESTÁDIO E ATLETAS</span>
+    <button class="lite-btn" id="btn-intro-antilag">ANTI-TRAVAMENTO: OFF</button>
     <button class="skip-btn" id="btn-skip-intro">PULAR INTRODUÇÃO</button>
   </div>
 
@@ -464,23 +468,26 @@
         <button class="x-btn" id="close-towel">X</button>
       </div>
       <div class="card-bd">
-        <p style="font-size:11px;color:#cbd5e1;line-height:1.4;">Intervalo oficial a cada 6 pontos somados no set. Aproveite para secar o suor, verificar o desgaste das borrachas e aplicar Booster.</p>
         <div class="prop-box">
-          <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:800;">
-            <span>Integridade Borracha FH:</span>
-            <span id="tw-wear-fh" style="color:var(--green);">100%</span>
+          <div style="font-size:10.5px;font-weight:900;color:var(--accent);text-transform:uppercase;">Estado das Borrachas & Booster</div>
+          <div class="grid-3">
+            <div style="background:rgba(15,23,42,0.85);padding:8px;border-radius:8px;text-align:center;">
+              <div class="sec-lbl">Aderencia FH</div>
+              <div id="tw-wear-fh" style="font-size:16px;font-weight:900;color:#f8fafc;margin-top:2px;">100%</div>
+            </div>
+            <div style="background:rgba(15,23,42,0.85);padding:8px;border-radius:8px;text-align:center;">
+              <div class="sec-lbl">Aderencia BH</div>
+              <div id="tw-wear-bh" style="font-size:16px;font-weight:900;color:#f8fafc;margin-top:2px;">100%</div>
+            </div>
+            <div style="background:rgba(15,23,42,0.85);padding:8px;border-radius:8px;text-align:center;">
+              <div class="sec-lbl">Booster</div>
+              <div id="tw-booster-st" style="font-size:12px;font-weight:900;color:var(--gold);margin-top:4px;">Inativo</div>
+            </div>
           </div>
-          <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:800;">
-            <span>Integridade Borracha BH:</span>
-            <span id="tw-wear-bh" style="color:var(--green);">100%</span>
-          </div>
-          <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:800;color:var(--accent);">
-            <span>Status Booster Ativo:</span>
-            <span id="tw-booster-st">Inativo</span>
-          </div>
+          <p style="font-size:10px;color:var(--muted);line-height:1.35;">Aplique camada de Booster na pausa da toalha para restaurar 100% da aderencia e ganhar +15% de efeito e velocidade pelos proximos 6 pontos.</p>
+          <button class="pri-btn green" id="btn-apply-booster" style="padding:10px;">APLICAR BOOSTER (+15% SPIN/VEL)</button>
         </div>
-        <button class="pri-btn green" id="btn-apply-booster">APLICAR BOOSTER (+15% SPIN/VEL & RESTAURA BORRACHA)</button>
-        <button class="pri-btn" id="btn-resume-towel">VOLTAR PARA A MESA</button>
+        <button class="pri-btn" id="btn-resume-towel">CONTINUAR PARTIDA</button>
       </div>
     </div>
   </div>
@@ -496,6 +503,14 @@
         </div>
       </div>
       <div class="card-bd">
+        <div class="menu-section lite-highlight">
+          <label class="dev-chk" style="background:rgba(15,23,42,0.85);border:1px solid rgba(34,197,94,0.35);">
+            <span>Modo Anti-Travamento (Moto G7 Play / Celulares Leves)</span>
+            <input type="checkbox" id="menu-antilag">
+          </label>
+          <div style="font-size:9.5px;color:#86efac;line-height:1.3;">Otimiza GPU/RAM removendo sombras pesadas, figurantes de fundo e excesso de particulas sem deixar o jogo feio.</div>
+        </div>
+
         <div class="menu-section">
           <div class="sec-lbl">Modo de Jogo</div>
           <div class="grid-3">
@@ -850,28 +865,27 @@
   <div class="modal" id="modal-ulog">
     <div class="card" style="max-width:540px;">
       <div class="card-hd">
-        <h2 style="color:var(--gold);">STUDIO 4K UPDATE — NOVIDADES</h2>
+        <h2 style="color:var(--gold);">STUDIO 4K & ANTI-LAG — NOVIDADES</h2>
         <button class="x-btn" id="close-ulog">X</button>
       </div>
       <div class="card-bd">
         <div class="ulog-sec">
-          <h4>1. Fisica de Quique no Chao, Auto-Save Total & Sem Pull-to-Refresh</h4>
+          <h4>1. Modo Anti-Travamento (Moto G7 Play / Celulares Leves)</h4>
           <ul>
-            <li>Quando a bola cai fora da mesa, ela quica no piso Taraflex com perda realista de energia, atrito e som de impacto antes do proximo ponto.</li>
-            <li>Bloqueio total contra atualizacao acidental ao arrastar o dedo de cima para baixo no celular.</li>
-            <li>Auto-Save automatico a cada alteracao e ao sair/fechar o aplicativo em qualquer momento.</li>
+            <li>Botao <strong>ANTI-TRAVAMENTO: ON/OFF</strong> direto na tela inicial, no topo do Menu Principal e no Painel DEV para rodar liso sem perder nitidez visual.</li>
+            <li>Bloqueio total contra atualizacao acidental ao arrastar o dedo de cima para baixo no celular e Auto-Save permanente em qualquer saida.</li>
           </ul>
         </div>
         <div class="ulog-sec">
-          <h4>2. Saque do Adversario na Camera Normal, Ambidestro & Finta</h4>
+          <h4>2. Fisica de Quique no Chao, Saque ao Vivo & Ambidestro</h4>
           <ul>
-            <li>Cutscene cinematografica exibida apenas no seu saque; quando o adversario saca, voce acompanha o movimento completo pela camera normal da partida.</li>
+            <li>Quando a bola cai fora da mesa, ela quica no piso Taraflex com perda realista de energia antes do proximo ponto.</li>
+            <li>Cutscene exibida apenas no seu saque; o saque do adversario acontece diretamente na camera normal da partida.</li>
             <li>Opcao <strong>AMBIDESTRO</strong> no Criador e no HUD (<code>MAO: DIR / ESQ / AMBIDESTRO</code>) que troca a raquete de mao automaticamente conforme o lado da bola.</li>
-            <li>Opcao de <strong>Finta nos Golpes</strong> no Criador com animacao dedicada de recuo e giro de raquete no Snake e Topspin.</li>
           </ul>
         </div>
         <div class="ulog-sec">
-          <h4>3. Mira Circular Roxa na Mesa & Modo Contra-Pe</h4>
+          <h4>3. Mira Circular Roxa na Mesa, Contra-Pe & Finta</h4>
           <ul>
             <li>Toque na mesa do adversario para mover a zona circular roxa (<code>MIRA MESA: ON/OFF</code>) e focar seus golpes naquela regiao com variacao natural.</li>
             <li>Ative <code>CONTRA-PE: ON</code> no canto superior esquerdo para atacar automaticamente o canto oposto ao deslocamento do rival.</li>
@@ -952,6 +966,7 @@
       </div>
 
       <div class="dev-sec-title">Visual, Câmera & Controle de Partida</div>
+      <label class="dev-chk highlight"><span>Modo Anti-Travamento (Lite GPU / RAM)</span><input type="checkbox" id="dev-antilag"></label>
       <label class="dev-chk"><span>Linha de Trajetória e Quique</span><input type="checkbox" id="dev-traj" checked></label>
       <label class="dev-chk"><span>Cutscenes de Saque (Seu Saque)</span><input type="checkbox" id="dev-cs" checked></label>
       <label class="dev-chk"><span>Replay Câmera Lenta</span><input type="checkbox" id="dev-rp" checked></label>
@@ -1766,6 +1781,7 @@
     srvTarget: 'short_m', serveHidden: false, serveFeint: false,
 
     // Novas funções táticas e de jogabilidade
+    antiLag: false,
     handMode: 'right', // 'right' | 'left' | 'ambi'
     useFeint: true,
     tacticalZone: { enabled: false, x: -0.32, z: -0.92, radius: 0.36 },
@@ -1811,7 +1827,6 @@
 
     timing: { active: false, progress: 0, zone: 'red' },
     pendingShot: null,
-    // Saque do adversário agora roda com cutscene: false (câmera normal da partida!)
     cutscene: { active: false, t: 0, dur: 1.65, who: 'player', serveObj: null, bounced1: false, bounced2: false, struck: false },
     aiLiveServe: { active: false, t: 0, dur: 1.35, serveObj: null, bounced1: false, bounced2: false, struck: false },
     replay: { active: false, frames: [], timer: 0 },
@@ -1915,7 +1930,7 @@
     b.trail = [];
     const rawKmh = Math.hypot(b.vx, b.vy * 0.22, b.vz) * 14.8;
     state.currentKmh = Math.round(clamp(rawKmh, 28, 128));
-    updateArenaScoreboard();
+    if (!state.antiLag) updateArenaScoreboard();
     return sol;
   }
 
@@ -1924,10 +1939,10 @@
      ========================================================================= */
   const c3d = document.getElementById('c3d'), c2d = document.getElementById('c2d'), ctx2d = c2d.getContext('2d');
   const renderer = new THREE.WebGLRenderer({ canvas: c3d, antialias: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2.25));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.08;
-  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.BasicShadowMap;
 
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0x04070f);
@@ -1965,21 +1980,27 @@
     tex.wrapS = THREE.RepeatWrapping; tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(8, 12);
     tex.needsUpdate = true; return tex;
   }
-  const floorMat = new THREE.MeshStandardMaterial({ map: makeTaraflexTexture('#4c162b'), roughness: 0.65, metalness: 0.08 });
+  const floorMat = new THREE.MeshStandardMaterial({ map: makeTaraflexTexture('#4c162b'), roughness: 0.68, metalness: 0.06 });
   const floorMesh = new THREE.Mesh(new THREE.PlaneGeometry(28, 38), floorMat);
   floorMesh.rotation.x = -Math.PI / 2; floorMesh.receiveShadow = true; scene.add(floorMesh);
 
+  // Linhas oficiais da quadra WTT
   const courtLineMat = new THREE.MeshBasicMaterial({ color: 0xf8fafc, transparent: true, opacity: 0.36 });
   [[9.4, 0.045, 0, -9.8], [9.4, 0.045, 0, 9.8], [0.045, 19.6, -4.7, 0], [0.045, 19.6, 4.7, 0]].forEach(([w, d, x, z]) => {
-    const m = new THREE.Mesh(new THREE.BoxGeometry(w, 0.003, d), courtLineMat); m.position.set(x, 0.002, z); scene.add(m);
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, 0.003, d), courtLineMat);
+    m.position.set(x, 0.002, z);
+    scene.add(m);
   });
 
+  // Feixes Volumétricos dos Holofotes da Arena
   const beamMat = new THREE.MeshBasicMaterial({ color: 0xbae6fd, transparent: true, opacity: 0.05, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending });
+  const volCones = [];
   [[-4.2, 10.5, -5.2, 0.32, 0.25], [4.2, 10.5, -5.2, 0.32, -0.25], [-4.2, 10.5, 5.2, -0.32, 0.25], [4.2, 10.5, 5.2, -0.32, -0.25]].forEach(([bx, by, bz, rx, rz]) => {
     const cone = new THREE.Mesh(new THREE.ConeGeometry(3.4, 12.5, 18, 1, true), beamMat);
     cone.position.set(bx, by - 5.2, bz);
     cone.rotation.set(rx, 0, rz);
     scene.add(cone);
+    volCones.push(cone);
   });
 
   const ledCv = document.createElement('canvas'); ledCv.width = 512; ledCv.height = 64;
@@ -2018,6 +2039,7 @@
   const standMat = new THREE.MeshStandardMaterial({ color: 0x09101f, roughness: 0.88 });
   const crowdGeo = new THREE.CylinderGeometry(0.14, 0.17, 0.42, 7);
   const crowdCols = [0x1e293b, 0x334155, 0x0f172a, 0x1d4ed8, 0x991b1b, 0x475569];
+  const crowdMeshes = [];
   for (let i = 0; i < 5; i++) {
     const yLvl = 0.85 + i * 0.78;
     const zLvl = -13.2 - i * 1.15;
@@ -2028,6 +2050,7 @@
         const fan = new THREE.Mesh(crowdGeo, new THREE.MeshStandardMaterial({ color: crowdCols[Math.floor(Math.random() * crowdCols.length)], roughness: 0.8 }));
         fan.position.set(s + (Math.random() - 0.5) * 0.3, yLvl + 0.52, zLvl + 0.15);
         scene.add(fan);
+        crowdMeshes.push(fan);
       }
     }
   }
@@ -2048,9 +2071,13 @@
   const jumbotronCv = document.createElement('canvas'); jumbotronCv.width = 1024; jumbotronCv.height = 512;
   const jbCtx = jumbotronCv.getContext('2d');
   const jumbotronTex = new THREE.CanvasTexture(jumbotronCv);
+  let lastScoreboardSig = '';
 
-  function updateArenaScoreboard() {
+  function updateArenaScoreboard(force = false) {
     if (!jbCtx) return;
+    const sig = `${state.pSets}-${state.aiSets}-${state.pPts}-${state.aiPts}-${state.server}-${state.charId}-${state.oppCharId}-${state.opponentMode}-${state.antiLag ? Math.floor(state.rallyCount / 3) : state.rallyCount}`;
+    if (!force && sig === lastScoreboardSig) return;
+    lastScoreboardSig = sig;
     const g = jbCtx;
     const bg = g.createLinearGradient(0, 0, 1024, 512);
     bg.addColorStop(0, '#050a16'); bg.addColorStop(0.5, '#0c1830'); bg.addColorStop(1, '#050a16');
@@ -2166,7 +2193,6 @@
     const hits = raycaster.intersectObject(tableTop, false);
     if (hits.length > 0) {
       const pt = hits[0].point;
-      // Lado do adversário é z < 0
       if (pt.z < -0.08 && pt.z >= -HALF_L) {
         state.tacticalZone.enabled = true;
         state.tacticalZone.x = clamp(pt.x, -HALF_W + 0.28, HALF_W - 0.28);
@@ -2269,8 +2295,10 @@
     particles.push({ mesh, mat, vx: 0, vy: 0, vz: 0, life: 0, maxLife: 0.3 });
   }
   function spawnBurst(x, y, z, colHex, count = 8, speed = 1.2) {
+    const cap = state.antiLag ? 8 : PARTICLE_POOL;
+    const targetCount = state.antiLag ? Math.min(3, count) : count;
     let spawned = 0;
-    for (let i = 0; i < PARTICLE_POOL && spawned < count; i++) {
+    for (let i = 0; i < cap && spawned < targetCount; i++) {
       const p = particles[i];
       if (p.life <= 0) {
         p.mesh.position.set(x, y, z); p.mesh.visible = true; p.mat.color.setHex(colHex);
@@ -2283,6 +2311,10 @@
     }
   }
   function triggerBounceFX(x, z, colHex, isHeavy) {
+    if (state.antiLag) {
+      spawnBurst(x, TABLE_H + 0.015, z, colHex, 2, 0.8);
+      return;
+    }
     rippleRing.position.set(x, TABLE_H + 0.004, z);
     rippleMat.color.setHex(colHex); rippleT = 1.0;
     spawnBurst(x, TABLE_H + 0.015, z, colHex, isHeavy ? 10 : 5, isHeavy ? 1.5 : 0.9);
@@ -2307,7 +2339,8 @@
     if (tr.length < 2 || (state.phase !== 'RALLY' && state.phase !== 'POINT_OVER' && state.phase !== 'REPLAY')) { ribbonMesh.visible = false; return; }
     ribbonMesh.visible = true;
     ribbonMat.color.setHex(getSpinHexColor(state.ball));
-    const n = Math.min(RIBBON_MAX, tr.length);
+    const maxSegs = state.antiLag ? 10 : RIBBON_MAX;
+    const n = Math.min(maxSegs, tr.length);
     for (let i = 0; i < RIBBON_MAX; i++) {
       const idx = Math.min(i, n - 1);
       const pt = tr[tr.length - n + idx];
@@ -2364,12 +2397,12 @@
     const colHex = getSpinHexColor(b);
     trajMat.color.setHex(colHex); ringMat.color.setHex(colHex);
     ringMat.opacity = 0.92; innerDotMat.opacity = 0.92;
-
-    const simDt = 0.008;
+    const simDt = state.antiLag ? 0.014 : 0.008;
     let sx = b.x, sy = b.y, sz = b.z, svx = b.vx, svy = b.vy, svz = b.vz;
     let sax = b.ax, say = b.ay;
     let stage = b.isServe ? b.serveStage : 2;
     let count = 0, landingX = b.predX, landingZ = b.predZ, foundLanding = false;
+    const maxPtsLoop = state.antiLag ? 95 : (MAX_TRAJ_PTS - 2);
 
     const pushPt = (px, py, pz) => {
       if (count >= MAX_TRAJ_PTS) return;
@@ -2377,7 +2410,7 @@
     };
     pushPt(sx, Math.max(TABLE_H + BALL_R, sy), sz);
 
-    for (let i = 0; i < MAX_TRAJ_PTS - 2; i++) {
+    for (let i = 0; i < maxPtsLoop; i++) {
       const px = sx, py = sy, pz = sz;
       svy += say * simDt; svx += sax * simDt;
       sx += svx * simDt; sy += svy * simDt; sz += svz * simDt;
@@ -2607,7 +2640,6 @@
     }
   }
 
-  // Troca dinâmica de mão para atleta AMBIDESTRO (troca raquete entre mão esquerda e direita conforme o lado da bola!)
   function setRigHandedness(rig, isLefty) {
     if (rig.lefty === isLefty) return;
     rig.lefty = isLefty;
@@ -2704,7 +2736,6 @@
     const faceTableYaw = rig.baseYaw + clamp(-actor.x * 0.14 * (rig.isPlayer ? 1 : -1), -0.28, 0.28);
     rig.root.rotation.y = faceTableYaw;
 
-    // Se o jogador é AMBIDESTRO, troca a raquete automaticamente para a mão esquerda quando a bola vem na esquerda (b.x < -0.05) e direita quando b.x >= -0.05!
     if (rig.isPlayer && state.handMode === 'ambi' && b.vz > 0) {
       const wantLefty = b.x < -0.05;
       setRigHandedness(rig, wantLefty);
@@ -2771,7 +2802,6 @@
       else if (a === 'wide_lunge_bh') { kneeDrop -= 0.24 * sw; kneeBend += 0.62 * sw; legRZ = -0.42 * sw; torsoRoll = 0.24 * s * sw; rX = -0.42 + p * 0.98; rY = 0.48 * s; }
       else if (a === 'fh_drive') { torsoYaw = (-0.36 + p * 0.78) * s; rX = -0.35 + p * 0.85; rY = -0.15 * s; }
       else if (a === 'fh_topspin') { kneeDrop -= 0.12 * (1 - p); kneeBend += 0.28 * (1 - p); torsoYaw = (-0.54 + p * 1.14) * s; torsoPitch = 0.24 - p * 0.10; rX = -0.68 + p * 1.44; rZ = 0.24 * s; rElbowX = -0.45 + p * 0.25; }
-      // Animação dedicada de Topspin com Finta: vai para trás um pouco, gira a raquete e dispara o topspin!
       else if (a === 'fh_topspin_feint' || a === 'bh_topspin_feint') {
         const isBHFeint = a.startsWith('bh_');
         if (p < 0.45) {
@@ -2781,7 +2811,7 @@
           torsoPitch = 0.28;
           torsoYaw = (isBHFeint ? 0.65 : -0.65) * s * fp;
           rX = -0.78 * fp;
-          racketSpinRoll = fp * Math.PI * 2; // Giro completo da raquete antes de bater
+          racketSpinRoll = fp * Math.PI * 2;
         } else {
           const sp = (p - 0.45) / 0.55;
           kneeDrop -= 0.15 * (1 - sp);
@@ -2801,7 +2831,6 @@
       }
       else if (a === 'fh_flick') { kneeDrop -= 0.10 * sw; torsoPitch = 0.34 * sw; legLZ = 0.28 * sw; rX = -0.35 + p * 1.05; rY = -0.45 * s * sw; }
       else if (a === 'fh_lob') { kneeDrop -= 0.18 * (1 - p); kneeBend += 0.42 * (1 - p); torsoPitch = 0.34 - p * 0.44; rX = -0.85 + p * 1.75; }
-      // Snake com Finta e Giro de Raquete antes de bater!
       else if (a === 'fh_snake_l' || a === 'fh_snake_r' || a === 'bh_snake_l' || a === 'bh_snake_r') {
         const d = a.endsWith('_r') ? 1 : -1;
         if (p < 0.45) {
@@ -2812,7 +2841,7 @@
           torsoRoll = -d * 0.28 * fp;
           torsoYaw = -d * 0.85 * fp;
           rX = -0.68 * fp;
-          racketSpinRoll = fp * Math.PI * 2; // Gira a raquete na finta do Snake
+          racketSpinRoll = fp * Math.PI * 2;
         } else {
           const sp = (p - 0.45) / 0.55;
           kneeDrop -= 0.22 * (1 - sp);
@@ -2865,7 +2894,7 @@
       if (Math.abs(actor.z - b.z) < 0.95 && isIncoming) torsoPitch = 0.28;
       if (isIncoming) {
         if (rig.isPlayer && state.handMode === 'ambi') {
-          activeSide = 'fh'; // No modo ambidestro sempre usa o forehand natural da mão ativa!
+          activeSide = 'fh';
         } else {
           const incomingBH = (b.x * s) < -0.05;
           activeSide = incomingBH ? 'bh' : 'fh';
@@ -3026,7 +3055,6 @@
       els.csBar.classList.add('show');
       setControlsVisible(false);
     } else if (who === 'ai') {
-      // Adversário executa toda a animação completa de saque (quicar, jogar pra cima e golpear) vista pela câmera normal!
       state.phase = 'AI_LIVE_SERVE';
       state.aiLiveServe = { active: true, t: 0, dur: serveObj.highToss ? 1.55 : 1.25, serveObj, bounced1: false, bounced2: false, struck: false };
       setControlsVisible(true);
@@ -3154,7 +3182,6 @@
   function updateAiLiveServe(dt) {
     const cs = state.aiLiveServe;
     animateServeMotion(cs, false, dt);
-    // Mantém o jogador respirando/pronto e a câmera normal da partida!
     updateCharacterPose(playerRig, state.player, dt);
     updateCamera(dt);
     if (cs.t >= cs.dur) {
@@ -3199,7 +3226,6 @@
       else if (state.dev.alwaysGreen && (zone === 'red' || zone === 'orange')) zone = 'green';
 
       const ctlBonus = (blade.ctl - 90) * 0.0035;
-      // Atleta Ambidestro recebe bônus de precisão (+8%) por sempre usar o forehand natural
       const ambiBonus = state.handMode === 'ambi' ? 0.08 : 0.0;
       const greenHitChance = state.dev.godLuck ? 1.0 : clamp(1.0 - (Math.max(0, powerPct - 100) / 80) * 0.05 + ctlBonus + ambiBonus, 0.12, 1.0);
 
@@ -3362,21 +3388,19 @@
       const zPick = pickTableZone(-1, colPref, rowPref);
       let targetX = zPick.x, targetZ = zPick.z;
 
-      // 1) Se a MIRA ROXA CIRCULAR estiver ON, foca dentro do círculo roxo com variação orgânica (nunca no mesmo ponto!)
       if (state.tacticalZone.enabled && hitOk) {
         const ang = Math.random() * Math.PI * 2;
         const dist = (0.20 + Math.random() * 0.75) * state.tacticalZone.radius;
         targetX = clamp(state.tacticalZone.x + Math.cos(ang) * dist, -HALF_W + 0.05, HALF_W - 0.05);
         targetZ = clamp(state.tacticalZone.z + Math.sin(ang) * dist, -HALF_L + 0.06, -0.22);
       }
-      // 2) Se o MODO CONTRA-PÉ estiver ON, joga no canto que o adversário menos espera para desestabilizá-lo
       else if (state.wrongFootMode && hitOk) {
         const oppMovingRight = state.ai.vx > 0.25;
         const oppMovingLeft = state.ai.vx < -0.25;
         let wfSide = 0;
-        if (oppMovingRight) wfSide = -1; // Rival indo p/ direita -> joga no fundo esquerdo!
-        else if (oppMovingLeft) wfSide = 1; // Rival indo p/ esquerda -> joga no fundo direito!
-        else wfSide = state.ai.x >= 0 ? -1 : 1; // Lado mais distante do centro de gravidade dele
+        if (oppMovingRight) wfSide = -1;
+        else if (oppMovingLeft) wfSide = 1;
+        else wfSide = state.ai.x >= 0 ? -1 : 1;
         targetX = clamp(wfSide * (0.48 + Math.random() * 0.22), -HALF_W + 0.05, HALF_W - 0.05);
         targetZ = clamp(-(0.92 + Math.random() * 0.34), -HALF_L + 0.06, -0.35);
       }
@@ -3718,7 +3742,6 @@
     camera.lookAt(0, TABLE_H + 0.15, 0);
   }
 
-  // Física realista de quique contínuo da bola no piso Taraflex após o ponto ser definido
   function stepBallFloorBounce(dt) {
     const b = state.ball;
     if (Math.abs(b.vx) < 0.03 && Math.abs(b.vy) < 0.03 && Math.abs(b.vz) < 0.03 && b.y <= BALL_R + 0.004) return;
@@ -3742,7 +3765,6 @@
       b.vz *= 0.84;
       if (b.vy < 0.28) b.vy = 0;
     }
-    // Colisão suave com as barreiras LED da arena
     if (Math.abs(b.x) > 5.25) { b.x = Math.sign(b.x) * 5.25; b.vx *= -0.6; }
     if (Math.abs(b.z) > 10.9) { b.z = Math.sign(b.z) * 10.9; b.vz *= -0.6; }
   }
@@ -3843,12 +3865,13 @@
     }
 
     const ballSpd = Math.hypot(b.vx, b.vy, b.vz);
-    const subSteps = Math.max(6, Math.min(12, Math.ceil((ballSpd * dt) / 0.06)));
+    const maxSub = state.antiLag ? 6 : 12;
+    const minSub = state.antiLag ? 4 : 6;
+    const subSteps = Math.max(minSub, Math.min(maxSub, Math.ceil((ballSpd * dt) / 0.06)));
     const sDt = dt / subSteps;
 
     for (let s = 0; s < subSteps; s++) {
       const prevZ = b.z, prevY = b.y;
-      // Efeito Magnus aerodinâmico proporcional à rotação
       const magnusY = b.spinTop > 0 ? -b.spinTop * 0.022 : -b.spinTop * 0.015;
       b.vy += (b.ay + magnusY) * sDt;
       b.vx += b.ax * sDt;
@@ -3937,7 +3960,6 @@
         }
       } else if (b.vz < 0) state.timing.active = false;
 
-      // Física de Quique Real no Chão (Taraflex): quando a bola bate no piso (y <= BALL_R), ela quica de volta para cima antes de finalizar!
       if (b.y <= BALL_R && b.vy < 0) {
         b.y = BALL_R;
         const impactV = Math.abs(b.vy);
@@ -3965,9 +3987,11 @@
     }
 
     b.trail.push({ x: b.x, y: b.y, z: b.z });
-    if (b.trail.length > RIBBON_MAX) b.trail.shift();
+    const trailCap = state.antiLag ? 10 : RIBBON_MAX;
+    while (b.trail.length > trailCap) b.trail.shift();
     state.replayBuf.push({ bx: b.x, by: b.y, bz: b.z, px: state.player.x, pz: state.player.z, ax: state.ai.x, az: state.ai.z });
-    if (state.replayBuf.length > 150) state.replayBuf.shift();
+    const rpCap = state.antiLag ? 90 : 150;
+    if (state.replayBuf.length > rpCap) state.replayBuf.shift();
   }
 
   function updateCamera(dt) {
@@ -4325,7 +4349,6 @@
     updateScoreUI(); savePrefs(); startNextPoint();
   }
 
-  // SALVAMENTO AUTOMÁTICO PERMANENTE EM QUALQUER SAÍDA
   function savePrefs() {
     try {
       const customCh = getChar('custom_pro');
@@ -4336,6 +4359,7 @@
         tblCol: state.tblCol, ballCol: state.ballCol, controlMode: state.controlMode,
         btnChargeMs: state.btnChargeMs, setsToWin: state.setsToWin, diffId: state.diffId,
         camIndex: state.camIndex, showTrajectory: state.dev.showTrajectory,
+        antiLag: state.antiLag,
         handMode: state.handMode, useFeint: state.useFeint,
         tacticalZone: state.tacticalZone, wrongFootMode: state.wrongFootMode,
         skinMode: state.skinMode, customShirtCol: state.customShirtCol, customLefty: state.customLefty,
@@ -4363,7 +4387,6 @@
     } catch (_) {}
   }
 
-  // Salva automaticamente se o usuário minimizar, trocar de aba, fechar o app ou navegar para fora
   window.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') savePrefs(); });
   window.addEventListener('pagehide', savePrefs);
   window.addEventListener('beforeunload', savePrefs);
@@ -4632,6 +4655,42 @@
   });
 
   document.getElementById('btn-skip-intro').addEventListener('click', finishIntroCutscene);
+  function setAntiLagMode(enabled, notify = true) {
+    state.antiLag = !!enabled;
+    const introBtn = document.getElementById('btn-intro-antilag');
+    if (introBtn) {
+      introBtn.textContent = state.antiLag ? 'ANTI-TRAVAMENTO: ON' : 'ANTI-TRAVAMENTO: OFF';
+      introBtn.classList.toggle('on', state.antiLag);
+    }
+    const menuChk = document.getElementById('menu-antilag');
+    if (menuChk) menuChk.checked = state.antiLag;
+    const devChk = document.getElementById('dev-antilag');
+    if (devChk) devChk.checked = state.antiLag;
+
+    renderer.shadowMap.enabled = !state.antiLag;
+    mainSpot.castShadow = !state.antiLag;
+    ballMesh.castShadow = !state.antiLag;
+    volCones.forEach(c => { c.visible = !state.antiLag; });
+    crowdMeshes.forEach(f => { f.visible = !state.antiLag; });
+    if (state.antiLag) {
+      rippleMat.opacity = 0;
+      rippleT = 0;
+      for (let i = 8; i < PARTICLE_POOL; i++) { particles[i].life = 0; particles[i].mesh.visible = false; }
+    }
+    onResize();
+    updateArenaScoreboard(true);
+    savePrefs();
+    if (notify) {
+      addFeed(state.antiLag ? 'Modo Anti-Travamento (Lite GPU): ATIVADO' : 'Modo Anti-Travamento: DESATIVADO', state.antiLag ? '#22c55e' : '#38bdf8');
+    }
+  }
+  document.getElementById('btn-intro-antilag').addEventListener('click', () => {
+    Sound.init();
+    setAntiLagMode(!state.antiLag, true);
+  });
+  document.getElementById('menu-antilag').addEventListener('change', e => setAntiLagMode(e.target.checked, true));
+  document.getElementById('dev-antilag').addEventListener('change', e => setAntiLagMode(e.target.checked, true));
+
   document.getElementById('btn-open-ulog').addEventListener('click', () => els.modalUlog.classList.add('open'));
   document.getElementById('close-ulog').addEventListener('click', () => els.modalUlog.classList.remove('open'));
   document.getElementById('btn-ulog-ok').addEventListener('click', () => els.modalUlog.classList.remove('open'));
@@ -4641,7 +4700,6 @@
     els.modalUlog.classList.remove('open');
   });
 
-  // TROCA RÁPIDA DE MÃO NO HUD: MAO: DIR -> MAO: ESQ -> MAO: AMBIDESTRO
   document.getElementById('btn-hand-toggle').addEventListener('click', () => {
     Sound.init();
     state.handMode = state.handMode === 'right' ? 'left' : (state.handMode === 'left' ? 'ambi' : 'right');
@@ -4652,7 +4710,6 @@
     savePrefs();
   });
 
-  // TOGGLE DA MIRA CIRCULAR ROXA NA MESA DO ADVERSÁRIO (ON/OFF)
   document.getElementById('btn-zone-toggle').addEventListener('click', () => {
     Sound.init();
     state.tacticalZone.enabled = !state.tacticalZone.enabled;
@@ -4662,7 +4719,6 @@
     addFeed(state.tacticalZone.enabled ? 'Mira Roxa na Mesa: ON (Toque na mesa para mover)' : 'Mira Roxa na Mesa: OFF', '#c084fc');
   });
 
-  // TOGGLE DO MODO CONTRA-PÉ AUTOMÁTICO (ON/OFF)
   document.getElementById('btn-wf-toggle').addEventListener('click', () => {
     Sound.init();
     state.wrongFootMode = !state.wrongFootMode;
@@ -4924,6 +4980,8 @@
     const w = window.innerWidth, h = window.innerHeight;
     state.isPortrait = h > w; camera.fov = state.isPortrait ? 56 : 46;
     camera.aspect = w / h; camera.updateProjectionMatrix();
+    const pr = state.antiLag ? 1.0 : Math.min(window.devicePixelRatio || 1, 1.5);
+    renderer.setPixelRatio(pr);
     renderer.setSize(w, h, false); c2d.width = w; c2d.height = h;
   }
   window.addEventListener('resize', onResize);
@@ -4933,7 +4991,8 @@
     const dt = Math.min(0.04, (now - lastT) / 1000);
     lastT = now;
 
-    if (++ledFrame % 6 === 0) ledTex.offset.x = (ledTex.offset.x + 0.004) % 1;
+    const ledStep = state.antiLag ? 24 : 6;
+    if (++ledFrame % ledStep === 0) ledTex.offset.x = (ledTex.offset.x + (state.antiLag ? 0.016 : 0.004)) % 1;
     if (purpleZoneGrp.visible) {
       purpleRing.scale.setScalar(1.0 + Math.sin(now * 0.006) * 0.03);
     }
@@ -4982,7 +5041,8 @@
   }
 
   window.onload = () => {
-    loadPrefs(); onResize();
+    loadPrefs();
+    setAntiLagMode(!!state.antiLag, false);
     menuOppChar.value = state.oppCharId || 'calderano';
     syncOpponentModeUI();
     setControlMode(state.controlMode || 'analog');
