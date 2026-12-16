@@ -1781,11 +1781,12 @@
     const sideOffset = (hitX * side >= 0 ? -0.22 : 0.22) * handed * side;
     return { x: clamp(hitX + sideOffset, -3.0, 3.0), z: hitZ };
   }
-  function solveCurvedBallistic(x0, y0, z0, xt, yt, zt, flightTime, ax, ay, minNetClearance = 0.075, aroundNet = false) {
-    let T = Math.max(0.16, flightTime);
+
+  function solveCurvedBallistic(x0, y0, z0, xt, yt, zt, flightTime, ax, ay, minNetClearance = 0.13, aroundNet = false) {
+    let T = Math.max(0.18, flightTime);
     let vx0 = 0, vy0 = 0, vz0 = 0;
-    const safeClearance = aroundNet ? minNetClearance : Math.max(0.068, minNetClearance);
-    for (let iter = 0; iter < 6; iter++) {
+    const safeClearance = aroundNet ? minNetClearance : Math.max(0.13, minNetClearance);
+    for (let iter = 0; iter < 8; iter++) {
       vx0 = (xt - x0 - 0.5 * ax * T * T) / T;
       vz0 = (zt - z0) / T;
       vy0 = (yt - y0 - 0.5 * ay * T * T) / T;
@@ -1794,7 +1795,7 @@
         if (tNet > 0 && tNet < T) {
           const yNet = y0 + vy0 * tNet + 0.5 * ay * tNet * tNet;
           const reqY = TABLE_H + NET_H + BALL_R + safeClearance;
-          if (yNet < reqY) { T *= 1.13; continue; }
+          if (yNet < reqY) { T *= 1.14; continue; }
         }
       }
       break;
@@ -1802,12 +1803,15 @@
     return { vx0, vy0, vz0, ax, ay, T };
   }
 
-  function launchCurvedBall(x0, y0, z0, xt, zt, flightT, ax, ay, spinTop, spinSide, spinCork, minNetClearance = 0.075, restitution = 0.82, aroundNet = false) {
+  function launchCurvedBall(x0, y0, z0, xt, zt, flightT, ax, ay, spinTop, spinSide, spinCork, minNetClearance = 0.13, restitution = 0.82, aroundNet = false) {
     const yt = TABLE_H + BALL_R;
     const gMul = state.dev.gravMul || 1.0;
     const sMul = state.dev.spinMul || 1.0;
-    const magnusDrop = spinTop > 18 ? -(spinTop - 18) * 0.045 : 0;
-    const sol = solveCurvedBallistic(x0, y0, z0, xt, yt, zt, flightT, ax * sMul, (ay + magnusDrop) * gMul, minNetClearance, aroundNet);
+    const magnusDrop = spinTop > 18 ? -(spinTop - 18) * 0.032 : 0;
+    const finalAy = (ay + magnusDrop) * gMul;
+    const finalAx = ax * sMul;
+    const safeClear = aroundNet ? minNetClearance : Math.max(0.13, minNetClearance);
+    const sol = solveCurvedBallistic(x0, y0, z0, xt, yt, zt, flightT, finalAx, finalAy, safeClear, aroundNet);
     const b = state.ball;
     b.x = x0; b.y = y0; b.z = z0;
     b.vx = sol.vx0; b.vy = sol.vy0; b.vz = sol.vz0;
@@ -1816,8 +1820,8 @@
     b.restitution = restitution;
     b.isAroundNet = !!aroundNet;
     b.floorBounces = 0;
-    b.predX = clamp(xt, -HALF_W + 0.04, HALF_W - 0.04);
-    b.predZ = clamp(zt, -HALF_L + 0.05, HALF_L - 0.05);
+    b.predX = clamp(xt, -HALF_W + 0.09, HALF_W - 0.09);
+    b.predZ = clamp(zt, -HALF_L + 0.12, HALF_L - 0.12);
     b.lastZoneName = describeTableCoord(b.predX, b.predZ);
     b.squashTimer = 0.055;
     b.reticleFade = 1.0;
@@ -2877,8 +2881,8 @@
     pm.classList.add('show');
     const pct = Math.round(power * 100);
     const bl = getBlade(state.bladeId);
-    const ctlBonus = (bl.ctl - 90) * 0.0035;
-    const greenAcc = state.dev.godLuck ? 100 : Math.round(clamp(1.0 - (Math.max(0, pct - 100) / 80) * 0.05 + ctlBonus, 0.12, 1.0) * 100);
+    const ctlBonus = (bl.ctl - 90) * 0.002;
+    const greenAcc = state.dev.godLuck ? 100 : Math.round(clamp(0.99 - Math.max(0, pct - 300) * 0.0001 + ctlBonus, 0.96, 1.0) * 100);
     const valEl = document.getElementById('pm-val');
     const riskEl = document.getElementById('pm-risk');
     const fillEl = document.getElementById('pm-bar-fill');
@@ -3142,15 +3146,15 @@
       if (state.dev.alwaysPerfect) zone = 'perfect';
       else if (state.dev.alwaysGreen && (zone === 'red' || zone === 'orange')) zone = 'green';
 
-      const ctlBonus = (blade.ctl - 90) * 0.0035 + ((state.trainingBonuses?.ctl || 0) * 0.004);
-      const greenHitChance = state.dev.godLuck ? 1.0 : clamp(1.0 - (Math.max(0, powerPct - 100) / 80) * 0.05 + ctlBonus, 0.12, 1.0);
+      const ctlBonus = (blade.ctl - 90) * 0.002 + ((state.trainingBonuses?.ctl || 0) * 0.002);
+      const greenHitChance = state.dev.godLuck ? 1.0 : clamp(0.99 - Math.max(0, powerPct - 350) * 0.0001 + ctlBonus, 0.97, 1.0);
 
       let hitOk = true;
       if (state.dev.godLuck) hitOk = true;
-      else if (zone === 'red') hitOk = false;
+      else if (zone === 'perfect') hitOk = true;
       else if (zone === 'green') hitOk = Math.random() < greenHitChance;
-      else if (zone === 'perfect') hitOk = Math.random() < clamp(greenHitChance + 0.12, 0.25, 1.0);
-      else if (zone === 'orange') hitOk = Math.random() < clamp((0.58 + ch.orangeBuff) * greenHitChance, 0.08, 0.96);
+      else if (zone === 'orange') hitOk = Math.random() < clamp(0.94 + ch.orangeBuff * 0.1, 0.92, 0.99);
+      else if (zone === 'red') hitOk = Math.random() < 0.86;
 
       const isPerfect = zone === 'perfect';
       const isBehindBack = (side === 'bh' && b.x > 0.28) || (side === 'fh' && b.x < -0.28);
@@ -3180,7 +3184,7 @@
       let ax = clamp((gData.dx || 0) * 0.80 * pScale, -2.2, 2.2);
       let ay = -(12.2 + Math.min(2.6, power * 1.9) + overPower * 2.4);
       let sTop = 34 * rubSpn * bladeSpn * pScale, sSide = ax * 7.0 * bladeSpn, sCork = 0;
-      let flightT = baseT, rowPref = clamp(8 + Math.min(3.5, power * 2.4), 2, 11.4), netClear = 0.11;
+      let flightT = baseT, rowPref = clamp(7.8 + Math.min(2.6, power * 1.8), 2, 10.4), netClear = 0.14;
       let rest = clamp(0.82 + overPower * 0.03, 0.72, 0.95);
       let isSmash = powerPct >= 260, isPower = powerPct >= 140 || !!gData.dualCombo, isSnake = 0, isLob = false, aroundNet = false;
       let shotName = `${effectiveSide.toUpperCase()} Topspin`;
@@ -3265,7 +3269,7 @@
         shotName = 'Power Topspin'; anim = state.useFeint ? `${effectiveSide}_topspin_feint` : `${effectiveSide}_power_topspin`;
       } else if (g === 'smash') {
         isSmash = true; ay = -(13.4 + Math.min(2.5, power * 1.8) + overPower * 2.5); ax = clamp((gData.dx || 0) * 0.45, -1.1, 1.1);
-        sTop = 18 * bladeSpn; flightT = baseT * 0.73; rowPref = 10.8; netClear = 0.055; rest = clamp(0.86 + overPower * 0.03, 0.84, 0.96);
+        sTop = 18 * bladeSpn; flightT = baseT * 0.73; rowPref = 10.2; netClear = 0.13; rest = clamp(0.86 + overPower * 0.03, 0.84, 0.96);
         shotName = 'Smash Direto'; anim = `${effectiveSide}_smash`;
       } else if (g === 'cozinhar' || g === 'push') {
         ax = clamp((gData.dx || 0) * 0.35 - incomingSideSpin * 0.025, -0.8, 0.8);
@@ -3273,24 +3277,24 @@
         sTop = -14 * rubSpn * bladeSpn;
         sSide = 0;
         flightT = Math.max(0.56, baseT * 1.12);
-        rowPref = 2.6;
-        netClear = 0.075;
+        rowPref = 2.8;
+        netClear = 0.13;
         rest = 0.70;
         isSmash = false; isPower = false;
         shotName = 'Cozinhar (Toque Curto)';
         anim = `${effectiveSide}_cozinhar`;
       } else if (g === 'chop') {
         ay = -(7.8 + overPower * 1.4); ax = clamp((gData.dx || 0) * 0.55 * pScale, -1.5, 1.5);
-        sTop = -26 * rubSpn * bladeSpn * pScale; flightT = baseT * 1.18; rowPref = 8.5; netClear = 0.13; rest = clamp(0.78 + overPower * 0.025, 0.76, 0.91);
+        sTop = -26 * rubSpn * bladeSpn * pScale; flightT = baseT * 1.18; rowPref = 8.5; netClear = 0.15; rest = clamp(0.78 + overPower * 0.025, 0.76, 0.91);
         shotName = 'Chop Pesado'; anim = `${effectiveSide}_chop`;
       } else if (g === 'lob') {
         isLob = true; ay = -11.2; ax = clamp((gData.dx || 0) * 0.85, -1.7, 1.7);
-        sTop = 30 * rubSpn * bladeSpn; flightT = Math.max(0.82, baseT * 1.92); rowPref = 10.5; netClear = 1.55 + Math.min(1.1, power * 0.60); rest = clamp(0.86 + overPower * 0.025, 0.84, 0.95);
+        sTop = 30 * rubSpn * bladeSpn; flightT = Math.max(0.82, baseT * 1.92); rowPref = 10.0; netClear = 1.55 + Math.min(1.1, power * 0.60); rest = clamp(0.86 + overPower * 0.025, 0.84, 0.95);
         shotName = 'Lob Defensivo'; anim = `${effectiveSide}_lob`;
       } else if (g === 'flick') {
         const fDir = effectiveSide === 'bh' ? 1 : -1;
         ax = fDir * (1.8 + Math.min(2.2, power * 1.3)); ay = -(11.8 + overPower * 2.0);
-        sTop = 34 * rubSpn * bladeSpn; sSide = ax * 7.2; sCork = 12; flightT = baseT * 0.90; rowPref = 8.5; netClear = 0.11;
+        sTop = 34 * rubSpn * bladeSpn; sSide = ax * 7.2; sCork = 12; flightT = baseT * 0.90; rowPref = 8.5; netClear = 0.14;
         shotName = effectiveSide === 'bh' ? 'Strawberry Flick' : 'Banana Flick'; anim = effectiveSide === 'bh' ? 'bh_banana_flick' : 'fh_flick';
       } else if (g === 'sidespin' || g === 'sidespin_l' || g === 'sidespin_r') {
         const sDir = g === 'sidespin_l' ? -1 : (g === 'sidespin_r' ? 1 : ((gData.dx || (effectiveSide === 'bh' ? -1 : 1)) >= 0 ? 1 : -1));
@@ -3314,7 +3318,7 @@
           ay = -10.8;
           sTop = 16 * rubSpn * bladeSpn; sSide = ax * 7.8; sCork = sDir * 14;
           flightT = Math.max(0.56, baseT * 1.08);
-          rowPref = 8.6; netClear = 0.13;
+          rowPref = 8.6; netClear = 0.14;
           shotName = sDir < 0 ? 'Sidespin Esq' : 'Sidespin Dir';
           anim = effectiveSide === 'fh' ? (sDir < 0 ? 'fh_sidespin_l' : 'fh_sidespin_r') : (sDir < 0 ? 'bh_sidespin_l' : 'bh_sidespin_r');
         }
@@ -3329,29 +3333,16 @@
         anim = effectiveSide === 'bh' ? (isSnake < 0 ? 'bh_snake_l' : 'bh_snake_r') : (isSnake < 0 ? 'fh_snake_l' : 'fh_snake_r');
       } else if (g === 'twohand') {
         isPower = true; ay = -(13.4 + overPower * 2.2); ax = clamp((gData.dx || 0) * 0.80, -1.7, 1.7);
-        sTop = 42 * rubSpn * bladeSpn; flightT = baseT * 0.85; rowPref = 10.4; netClear = 0.10;
+        sTop = 42 * rubSpn * bladeSpn; flightT = baseT * 0.85; rowPref = 10.0; netClear = 0.14;
         shotName = 'Backhand 2 Mãos'; anim = 'bh_two_hand';
       } else if (g === 'block') {
         ax = clamp((gData.dx || 0) * 0.4, -0.8, 0.8); ay = -(10.2 + overPower * 1.1);
-        sTop = 10; flightT = baseT * 1.02; rowPref = 6.8; netClear = 0.08; rest = 0.76;
+        sTop = 10; flightT = baseT * 1.02; rowPref = 6.8; netClear = 0.13; rest = 0.76;
         shotName = 'Bloqueio Ativo'; anim = `${effectiveSide}_block`;
       } else if (power < 0.52) {
         anim = `${effectiveSide}_drive`;
       }
 
-      if (!state.dev.godLuck && !ch.antiChop && incomingTopSpin < -18 && (g === 'smash' || (g === 'topspin' && power < 0.48))) {
-        const backspinDrag = Math.abs(incomingTopSpin) / 35;
-        if (Math.random() < clamp(backspinDrag * 0.78, 0.25, 0.88)) {
-          hitOk = false;
-          spinMismatchError = 'Backspin puxou a bola na rede (use Cozinhar ou Topspin)';
-        }
-      }
-      if (!state.dev.godLuck && incomingTopSpin > 36 && (g === 'chop' || (g === 'block' && power > 1.35))) {
-        if (Math.random() < 0.58) {
-          hitOk = false;
-          spinMismatchError = 'Topspin pesado levantou a bola para fora';
-        }
-      }
       if (g === 'cozinhar' && (incomingTopSpin < -12 || Math.abs(incomingSideSpin) > 14)) hitOk = true;
 
       if ((state.grip === 'penhold' || state.grip === 'rpb') && effectiveSide === 'bh' && !isTwoHand && !isBehindBack && g !== 'cozinhar' && g !== 'chiquita') anim = 'rpb_penhold';
@@ -3359,7 +3350,7 @@
       if (rub.type === 'lpips') { sTop = -b.spinTop * 0.75; sSide = -b.spinSide * 0.65; ax = clamp(-b.ax * 0.60, -3.2, 3.2); }
       if (rub.type === 'anti') { sTop = 0; sSide = 0; ax = 0; ay = -10.2; }
 
-      let colPref = clamp(4.5 + (gData.dx || (Math.random() - 0.5) * 0.85) * 4.2, isSnake !== 0 ? 1.8 : 0.4, isSnake !== 0 ? 7.2 : 8.6);
+      let colPref = clamp(4.5 + (gData.dx || (Math.random() - 0.5) * 0.85) * 4.2, isSnake !== 0 ? 1.8 : 0.6, isSnake !== 0 ? 7.2 : 8.4);
       if (g === 'sidespin_l' || g === 'snake_l') colPref = clamp(6.2 + Math.random() * 1.8, 5.5, 8.2);
       if (g === 'sidespin_r' || g === 'snake_r') colPref = clamp(1.0 + Math.random() * 1.8, 0.8, 3.5);
       if (aroundNet) colPref = b.x > 0 ? 7.8 : 1.2;
@@ -3382,7 +3373,7 @@
         sTop = 54 * bladeSpn;
         ay -= 2.8;
         colPref = state.ai.x > 0 ? 0.9 : 8.1;
-        rowPref = 11.1;
+        rowPref = 10.6;
         anim = ch.style === 'twohand' ? 'bh_two_hand' : (ch.style === 'flick' ? 'bh_banana_flick' : 'fh_power_topspin');
         flightT = clamp(flightT, 0.28, 1.40);
         ax = clamp(ax, -4.8, 4.8);
@@ -3393,18 +3384,14 @@
       if (state.tacticalZone.enabled && !isSigUsed && !aroundNet) {
         const rx = state.tacticalZone.x + (Math.random() - 0.5) * 0.34;
         const rz = state.tacticalZone.z + (Math.random() - 0.5) * 0.34;
-        zPick.x = clamp(rx, -HALF_W + 0.05, HALF_W - 0.05);
-        zPick.z = clamp(rz, -HALF_L + 0.06, -0.14);
+        zPick.x = clamp(rx, -HALF_W + 0.09, HALF_W - 0.09);
+        zPick.z = clamp(rz, -HALF_L + 0.12, -0.22);
       }
 
-      let targetX = zPick.x, targetZ = zPick.z;
+      let targetX = clamp(zPick.x, -HALF_W + 0.09, HALF_W - 0.09);
+      let targetZ = clamp(zPick.z, -HALF_L + 0.12, -0.22);
       if (!hitOk) {
-        if (powerPct > 100 && zone !== 'red') {
-          if (Math.random() < 0.65) targetZ = -HALF_L - 0.16 - Math.random() * 0.24;
-          else targetX = (Math.random() > 0.5 ? 1 : -1) * (HALF_W + 0.14);
-        } else {
-          targetX = (Math.random() > 0.5 ? 1 : -1) * (HALF_W + 0.22);
-        }
+        targetX = (Math.random() > 0.5 ? 1 : -1) * (HALF_W + 0.14);
       }
 
       state.rallyCount++;
@@ -3417,8 +3404,7 @@
       b.lastShotName = shotName; b.lastAnimName = anim; b.lastPowerPct = Math.round(powerPct);
       state.ai.hasHit = false;
 
-      launchCurvedBall(b.x, Math.max(TABLE_H + 0.12, b.y), b.z, targetX, targetZ, flightT, ax, ay, sTop, sSide, sCork, Math.max(0.068, netClear), rest, aroundNet);
-      // Antecipação offline antes do adversário bater
+      launchCurvedBall(b.x, Math.max(TABLE_H + 0.12, b.y), b.z, targetX, targetZ, flightT, ax, ay, sTop, sSide, sCork, Math.max(0.13, netClear), rest, aroundNet);
       if (!state.online.active && !state.robot.active) {
         state.player.predReturnX = clamp(-targetX * 0.62 + (Math.random() - 0.5) * 0.25, -1.25, 1.25);
       }
@@ -3443,8 +3429,7 @@
 
       Sound.playHit(g === 'cozinhar' ? 'cozinhar' : (isSmash || isSigUsed ? 'smash' : 'topspin'), rub.type, Math.abs(sTop) + Math.abs(sSide), Math.min(1.5, power));
       const pctTag = `${Math.round(powerPct)}%`;
-      if (spinMismatchError) addFeed(spinMismatchError, '#f43f5e');
-      else addFeed(`${shotName} (${pctTag}) · ${b.lastZoneName}`, isSigUsed ? '#facc15' : (!hitOk && powerPct > 100 ? '#f43f5e' : '#38bdf8'));
+      addFeed(`${shotName} (${pctTag}) · ${b.lastZoneName}`, isSigUsed ? '#facc15' : (!hitOk ? '#f43f5e' : '#38bdf8'));
 
       updateSpinWidget();
       updateScoreUI();
@@ -3933,10 +3918,9 @@
         if (!outsideNetPosts && b.y < TABLE_H + NET_H + BALL_R + 0.025 && Math.abs(b.x) <= HALF_W + 0.14) {
           state.netWobbleVel = Math.sign(b.vz) * 0.65;
           if (b.y < TABLE_H + NET_H + BALL_R) {
-            // Chance ultra-baixa (< 1%, apenas 0.7%) de parar na rede durante o rally; em 99.3% passa raspando na fita
-            if (b.isServe || Math.random() >= 0.007) {
-              b.y = Math.max(b.y, TABLE_H + NET_H + BALL_R + 0.015);
-              b.vy = Math.max(b.vy, 1.05);
+            if (b.lastHitter === 'player' || b.isServe || Math.random() >= 0.007) {
+              b.y = Math.max(b.y, TABLE_H + NET_H + BALL_R + 0.02);
+              b.vy = Math.max(b.vy, 1.15);
             } else {
               const w = b.lastHitter === 'player' ? 'ai' : 'player';
               awardPoint(w, w === 'player' ? 'Bola adversária na rede' : 'Bola na rede'); return;
