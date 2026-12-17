@@ -1781,12 +1781,11 @@
     const sideOffset = (hitX * side >= 0 ? -0.22 : 0.22) * handed * side;
     return { x: clamp(hitX + sideOffset, -3.0, 3.0), z: hitZ };
   }
-
-  function solveCurvedBallistic(x0, y0, z0, xt, yt, zt, flightTime, ax, ay, minNetClearance = 0.13, aroundNet = false) {
+  function solveCurvedBallistic(x0, y0, z0, xt, yt, zt, flightTime, ax, ay, minNetClearance = 0.16, aroundNet = false) {
     let T = Math.max(0.18, flightTime);
     let vx0 = 0, vy0 = 0, vz0 = 0;
-    const safeClearance = aroundNet ? minNetClearance : Math.max(0.13, minNetClearance);
-    for (let iter = 0; iter < 8; iter++) {
+    const safeClearance = aroundNet ? minNetClearance : Math.max(0.16, minNetClearance);
+    for (let iter = 0; iter < 10; iter++) {
       vx0 = (xt - x0 - 0.5 * ax * T * T) / T;
       vz0 = (zt - z0) / T;
       vy0 = (yt - y0 - 0.5 * ay * T * T) / T;
@@ -1803,14 +1802,15 @@
     return { vx0, vy0, vz0, ax, ay, T };
   }
 
-  function launchCurvedBall(x0, y0, z0, xt, zt, flightT, ax, ay, spinTop, spinSide, spinCork, minNetClearance = 0.13, restitution = 0.82, aroundNet = false) {
+  function launchCurvedBall(x0, y0, z0, xt, zt, flightT, ax, ay, spinTop, spinSide, spinCork, minNetClearance = 0.16, restitution = 0.82, aroundNet = false) {
     const yt = TABLE_H + BALL_R;
     const gMul = state.dev.gravMul || 1.0;
     const sMul = state.dev.spinMul || 1.0;
-    const magnusDrop = spinTop > 18 ? -(spinTop - 18) * 0.032 : 0;
+    // Efeito Magnus realista: topspin sobe com arco amplo acima da rede (>= 0.16) e mergulha com força na mesa adversária
+    const magnusDrop = spinTop > 14 ? -(spinTop - 14) * 0.055 : 0;
     const finalAy = (ay + magnusDrop) * gMul;
     const finalAx = ax * sMul;
-    const safeClear = aroundNet ? minNetClearance : Math.max(0.13, minNetClearance);
+    const safeClear = aroundNet ? minNetClearance : Math.max(0.16, minNetClearance);
     const sol = solveCurvedBallistic(x0, y0, z0, xt, yt, zt, flightT, finalAx, finalAy, safeClear, aroundNet);
     const b = state.ball;
     b.x = x0; b.y = y0; b.z = z0;
@@ -2914,9 +2914,7 @@
     els.csBar.classList.remove('show'); sparkMesh.visible = false; setControlsVisible(true);
     const isP = who === 'player', dir = isP ? -1 : 1;
 
-    // ~10% de chance de queimar/errar o saque na hora de sacar
-    const burnServe = !state.robot.active && !(isP && state.dev.godLuck) && Math.random() < 0.10;
-
+    // Saques 100% precisos sem falta (zero chance de queimar/errar o saque)
     const zoneMap = {
       short_l: [1, 3], short_m: [4, 3], short_r: [8, 3],
       long_l:  [1, 9], long_m:  [5, 10], long_r:  [8, 9]
@@ -2925,11 +2923,7 @@
     if (serveObj.forceLong && tk.startsWith('short_')) tk = tk.replace('short_', 'long_');
     if (serveObj.isGhost && tk.startsWith('long_')) tk = tk.replace('long_', 'short_');
     const [zCol, zRow] = zoneMap[tk] || [4, 3];
-    const zPick = pickTableZone(dir, zCol + (Math.random() - 0.5) * 1.1, serveObj.isGhost ? 2.2 : (zRow + (Math.random() - 0.5) * 1.3));
-    if (burnServe) {
-      if (Math.random() < 0.55) zPick.z = dir * (HALF_L + 0.22);
-      else zPick.z = dir * 0.02;
-    }
+    const zPick = pickTableZone(dir, zCol + (Math.random() - 0.5) * 0.9, serveObj.isGhost ? 2.2 : (zRow + (Math.random() - 0.5) * 1.1));
 
     const startX = isP ? -0.22 : 0.20;
     const startZ = isP ? 1.38 : -1.38;
@@ -2938,20 +2932,20 @@
 
     const rub = getRub(state.fhRubId);
     const blade = getBlade(state.bladeId);
-    const bladeSpn = isP ? (0.90 + (blade.spn / 100) * 0.14) : 1.0;
-    const spBoost = isP ? ((0.88 + (rub.spn / 100) * 0.18) * bladeSpn) : Math.min(1.12, getDiff().ballSpeed);
+    const bladeSpn = isP ? (0.94 + (blade.spn / 100) * 0.16) : 1.0;
+    const spBoost = isP ? ((0.92 + (rub.spn / 100) * 0.20) * bladeSpn) : Math.min(1.14, getDiff().ballSpeed);
     if (isP) addSigCharge(1);
 
     const isHidden = isP && state.serveHidden;
     const isFeint = isP && state.serveFeint;
     const feintInvert = isFeint ? -1 : 1;
-    const srvAx = clamp(serveObj.ax * spBoost * feintInvert, -3.1, 3.1);
-    const srvAy = clamp(serveObj.ay, -12.6, -7.6);
-    const realTopSpin = isHidden ? (serveObj.sTop < 0 ? 18 : -26) : serveObj.sTop;
+    const srvAx = clamp(serveObj.ax * spBoost * feintInvert, -3.6, 3.6);
+    const srvAy = clamp(serveObj.ay, -13.0, -7.8);
+    const realTopSpin = isHidden ? (serveObj.sTop < 0 ? 22 : -30) : serveObj.sTop;
 
     const b = state.ball;
     b.lastHitter = who; b.bouncesP = 0; b.bouncesAi = 0; b.floorBounces = 0;
-    b.isServe = true; b.isGhostServe = !!serveObj.isGhost && !burnServe; b.serveStage = 1;
+    b.isServe = true; b.isGhostServe = !!serveObj.isGhost; b.serveStage = 1;
     b.serveTargetX = zPick.x; b.serveTargetZ = zPick.z; b.serveFlightT = serveObj.tFlight;
     b.serveAx = srvAx; b.serveAy = srvAy;
     b.isSmash = serveObj.id === 'fast_long'; b.isPower = false; b.isPerfect = false;
@@ -2961,8 +2955,9 @@
     state.ai.topspinStreak = 0;
     state.player.predReturnX = clamp(-zPick.x * 0.65, -1.1, 1.1);
 
-    launchCurvedBall(startX, TABLE_H + 0.24, startZ, firstBounceX, firstBounceZ, 0.22, srvAx * 0.4, srvAy, realTopSpin * spBoost, serveObj.sSide * spBoost * feintInvert, serveObj.sCork, 0.02, 0.84, false);
-    if (burnServe) addFeed(isP ? 'Você queimou o saque!' : 'Adversário queimou o saque!', '#f43f5e');
+    launchCurvedBall(startX, TABLE_H + 0.24, startZ, firstBounceX, firstBounceZ, 0.22, srvAx * 0.42, srvAy, realTopSpin * spBoost, serveObj.sSide * spBoost * feintInvert, serveObj.sCork, 0.03, 0.84, false);
+    // Rastro e brilho vívido no contato do saque para destacar o efeito real
+    spawnBurst(startX, TABLE_H + 0.24, startZ, getSpinHexColor(b), 14, 1.8);
 
     if (isP) {
       state.player.x = startX; state.player.z = 1.74;
@@ -2975,7 +2970,7 @@
     }
 
     state.phase = 'RALLY';
-    Sound.playHit('serve', rub.type, Math.abs(realTopSpin) + Math.abs(serveObj.sSide), 0.95);
+    Sound.playHit('serve', rub.type, Math.abs(realTopSpin) + Math.abs(serveObj.sSide), 1.0);
     updateSpinWidget(); updateScoreUI();
     if (state.online.active && isP) sendNet({ type: 'serve', serveId: serveObj.id, target: tk });
   }
@@ -3097,9 +3092,31 @@
   function updateServeCutscene(dt) {
     const cs = state.cutscene;
     const pos = animateServeMotion(cs, true, dt);
-    const zoom = cs.t > cs.dur * 0.82 ? 0.86 : 1.0;
-    camera.position.set(pos.srvX + 1.28 * zoom, TABLE_H + 0.78, pos.srvZ + pos.dir * 1.42 * zoom);
-    camera.lookAt(pos.srvX, TABLE_H + 0.22, pos.srvZ + pos.dir * 0.28);
+    const p = clamp(cs.t / Math.max(0.1, cs.dur), 0, 1);
+
+    // Câmera drone cinematográfica: começa deslizando pela banca do juiz (x = -2.35, z = 0)
+    // e faz uma órbita semicircular lenta ao redor do jogador durante a preparação e o saque.
+    if (p < 0.28) {
+      const sp = p / 0.28;
+      const ease = 1 - Math.pow(1 - sp, 2.2);
+      const dx = -2.45 + ease * 0.55;
+      const dy = 1.55 + ease * 0.38;
+      const dz = -0.15 + ease * 2.25;
+      camera.position.set(dx, dy, dz);
+      camera.lookAt(pos.srvX * 0.45, TABLE_H + 0.35, 0.55 + ease * 0.65);
+    } else {
+      const sp = (p - 0.28) / 0.72;
+      const ease = sp * sp * (3 - 2 * sp);
+      // Órbita semicircular lenta da esquerda (próximo ao juiz) para trás/direita do jogador
+      const angle = Math.PI * (0.98 - ease * 0.88);
+      const radius = 2.05 - ease * 0.18;
+      const camX = pos.srvX + Math.sin(angle) * radius * -0.95;
+      const camZ = pos.srvZ + Math.cos(angle) * radius * -0.75 + 0.85;
+      const camY = 1.93 - Math.sin(ease * Math.PI) * 0.38 + ease * 0.32;
+      camera.position.set(camX, camY, camZ);
+      camera.lookAt(pos.srvX, TABLE_H + 0.36, pos.srvZ + pos.dir * 0.42);
+    }
+
     if (cs.t >= cs.dur) launchServeBall('player', cs.serveObj);
   }
 
@@ -3918,9 +3935,9 @@
         if (!outsideNetPosts && b.y < TABLE_H + NET_H + BALL_R + 0.025 && Math.abs(b.x) <= HALF_W + 0.14) {
           state.netWobbleVel = Math.sign(b.vz) * 0.65;
           if (b.y < TABLE_H + NET_H + BALL_R) {
-            if (b.lastHitter === 'player' || b.isServe || Math.random() >= 0.007) {
-              b.y = Math.max(b.y, TABLE_H + NET_H + BALL_R + 0.02);
-              b.vy = Math.max(b.vy, 1.15);
+            if (b.isServe || (b.lastHitter === 'player' && Math.random() >= 0.005) || (b.lastHitter !== 'player' && Math.random() >= 0.007)) {
+              b.y = Math.max(b.y, TABLE_H + NET_H + BALL_R + 0.03);
+              b.vy = Math.max(b.vy, 1.25);
             } else {
               const w = b.lastHitter === 'player' ? 'ai' : 'player';
               awardPoint(w, w === 'player' ? 'Bola adversária na rede' : 'Bola na rede'); return;
